@@ -5,7 +5,7 @@ from pygame.locals import QUIT
 import cv2
 import numpy as np
 from datetime import datetime
-
+from math import floor, ceil
 
 def calculate_average(float_list):
     # Check if the list is empty to avoid division by zero
@@ -21,97 +21,79 @@ Video_Path = r"E:\Coding\KaraokeMaker\Output.mp4"
 Window_Height = 600
 Window_Width = 1200
 Window_Size = (Window_Width, Window_Height)
+Sound_Enabled = False
+Sound_Enabled = True
+Sampling_Rate = 1000.0
 
 class Waveform:
     """ Shows a music waveform using amplitudes of an audio file. """
 
     def __init__(self, audio_path):
 
-        self.audio_data, self.sample_rate = librosa.load(audio_path)
+        self.amplitudes, self.sample_rate = librosa.load(audio_path)
         self.color = (255, 255, 255)
         self.width_in_seconds = 5.0
         self.index_delta = int(self.width_in_seconds * self.sample_rate)
         self.pixels_per_index = 1.0 * Window_Width / self.index_delta
         self.last_render_time = -1
-        # self.duration_seconds = librosa.get_duration(y=audio_data, sr=sample_rate)
-        # sample_count = len(self.audio_data)
-        self.get_all_points()
+        self.duration = librosa.get_duration(
+            y=self.amplitudes, sr=self.sample_rate)
+        self.sample_count = len(self.amplitudes)
+        self.downsample_to_dict()
 
     def update(self):
         # Handle user input for scrolling here (e.g., arrow keys, mouse scroll)
         # Update self.start_frame and self.end_frame accordingly
         pass
 
+    def downsample_to_dict(self):
 
-    def get_all_points(self):
-        time_delta = 1.0 / self.sample_rate
-        indices = np.arange(0, len(self.audio_data), 21)
-        times = indices * time_delta
-        amplitudes = ((Window_Height / 2.0) *
-                    (1 + self.audio_data[indices])).astype(int)
-        points = list(zip(times, amplitudes))
-        return points
+        # Get indexes to take sample each ms
+        indexes = []
+        # Multiply by 0.5 in order to make sure that no integer is left out
+        increment = 0.5 * self.sample_rate / Sampling_Rate
+        for i in range(int(Sampling_Rate * self.duration / 0.5)):
+            indexes.append(int(i * increment))
 
-    def render(self, screen, current_time_seconds):
-        
-        # Return if just rendered
-        if current_time_seconds < self.last_render_time + 0.1:
+        # Take samples
+        self.y_by_ms = {}
+        ms_per_sample = Sampling_Rate / self.sample_rate  # Milliseconds per audio sample
+        for index in indexes:
+            time_ms = int(index * ms_per_sample)
+            amplitude = self.amplitudes[index]
+            self.y_by_ms[time_ms] = (Window_Height / 2.0) * (1 + amplitude)
+        x=0
+
+    def render(self, screen, current_time, duration):
+
+        # line_x = int((current_time / duration) * Window_Width)
+        # pygame.draw.line(screen, (255, 0, 0), (line_x, 0), (line_x, Window_Height), 2)
+
+        if current_time <= self.last_render_time + 5:
             return
-        self.last_render_time = current_time_seconds
-
-        screen.fill((0, 0, 0))  # Clear the screen
-
-        start_index = int(current_time_seconds * self.sample_rate)
-        start_index = max(start_index, 0)  # Clamp start_frame at 0
-
-        end_index = int((current_time_seconds + self.width_in_seconds) * self.sample_rate)
-        end_index = min(end_index, len(self.audio_data))  # Clamp end_frame at the length of audio_data
-
-        # Extract the current segment of waveform amplitudes for rendering
-        amplitudes = self.audio_data[start_index : end_index]
-
-        # Render the waveform
-        print(datetime.now())
-        # previous_x = -1
-        # for index_in_segment, amplitude in enumerate(segment):
-        #     if amplitude != 0:
-        #         x = int(index_in_segment * self.pixels_per_index)  # Adjust x-coordinate for rendering
-
-        #         if x == previous_x:
-        #             continue
-
-        #         y = int((Window_Height / 2.0) * (1 + amplitude))
-        #         pygame.draw.line(screen,
-        #                         self.color,
-        #                         start_pos=(x, Window_Height / 2.0),
-        #                         end_pos=(x, y),
-        #                         width = 1)
-        #         # print("Draw line at", x, "to", y)
-        #         previous_x = x
-
-        # previous_x = -1
-        # points = []
-        # amps = []
-        # for index, amplitude in enumerate(amplitudes):
-        #     x = int(index * self.pixels_per_index)
-
-        #     amps.append(abs(float(amplitude)))
-        #     # Add a point only each one/two pixels
-        #     if x >= previous_x + 1: 
-        #         y = int((Window_Height / 2.0) * (1 + calculate_average(amps)))
-        #         amps.clear()
-        #         points.append((x, y))
-        #     previous_x = x
+        
+        screen.fill((0, 0, 0))
 
         points = []
-        for index, amplitude in enumerate(amplitudes):
-            if index % 10 == 0:
-                x = int(index * self.pixels_per_index)
-                y = int((Window_Height / 2.0) * (1 + amplitude))
-                points.append((x, y))
-        pygame.draw.lines(screen, self.color, False, points, 1)  
+        for x in range(Window_Width):
+            portion = x / Window_Width
+            time = current_time + portion * duration
+            
+            time_ms = Sampling_Rate * time
+            lower_ms = floor(time_ms)
+            upper_ms = ceil(time_ms)
+            lower_y = self.y_by_ms[lower_ms]
+            upper_y = self.y_by_ms[upper_ms]
 
-        print(datetime.now(), "\n\n")
+            ratio = time_ms - lower_ms
+            y = ratio * lower_y + (1 - ratio) * upper_y
+
+            points.append((x, y))
+
+        pygame.draw.lines(screen, self.color, False, points, 1)
+
+        self.last_render_time = current_time
+        # print(datetime.now(), "\n\n")
 
 
 
@@ -133,7 +115,8 @@ class KaraokerMakerGui:
         # Initialize audio playback
         pygame.mixer.init()
         pygame.mixer.music.load(Audio_Path)
-        pygame.mixer.music.set_volume(0.5)  # Adjust audio volume here
+        # Adjust audio volume here
+        pygame.mixer.music.set_volume(0.5 if Sound_Enabled else 0.0)
         pygame.mixer.music.play()
 
         self.last_frame_index = -1  # Initialize to an invalid index
@@ -170,7 +153,7 @@ class KaraokerMakerGui:
 
     def draw(self):
         # Call the render method of the waveform
-        self.waveform.render(self.screen,  self.current_time)
+        self.waveform.render(self.screen, max(0, self.current_time), 5)
 
 
 # # Create a waveform image
