@@ -6,6 +6,7 @@ from moviepy.editor import VideoFileClip
 
 from KaraokerMakerGui import KaraokerMakerGui
 
+import kysplitter
 
 # Constants
 Black_Video_Path = r"E:\Coding\KaraokeMaker\Black.mp4"
@@ -62,7 +63,7 @@ Hotobashiru atsui patosu de
 Omoide wo uragiru nara
 O-zora wo daite kagayaku
 Shonen yo, shinwa ni nare"""
-
+# Lyrics = "Deshou hindo shinwa sotto you noo tatai" # For testing 
 
 
 def create_black_video(output_path, length_seconds):
@@ -109,21 +110,4 @@ def create_lyrics_video(output_path, lyricsChunks: list[LyricsChunk]):
         output_path, fps=30, codec='libx264')
 
 
-# chunks = []
-# lines = Lyrics.split('\n')
-
-# chunks.append(LyricsChunk("Za", 2))
-# chunks.append(LyricsChunk("n", 0.65))
-# chunks.append(LyricsChunk("ko", 0.5))
-# chunks.append(LyricsChunk("ku", 0.5))
-# chunks.append(LyricsChunk("na", 0.4))
-# chunks.append(LyricsChunk("te", 0.4))
-# chunks.append(LyricsChunk("n", 0.4))
-# chunks.append(LyricsChunk("shi", 0.45))
-# chunks.append(LyricsChunk("no", 0.25))
-# chunks.append(LyricsChunk("you", 0.7))
-# chunks.append(LyricsChunk("ni", 1))
-
-# create_lyrics_video(Video_Output_Path, chunks)
-
-gui = KaraokerMakerGui()
+gui = KaraokerMakerGui(Lyrics)
