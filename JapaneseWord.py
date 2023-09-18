@@ -1,7 +1,14 @@
+from cihai.core import Cihai
 import kysplitter
 from random import randint
+from romajiToHiragana import romajiToHiragana, romajiToKatakana
 
-Consonants = ["b", "d", "f", "g", "h", "k", "m", "n", "p", "r", "sh", "s", "t", "w", "y", "z"]
+from jamdict import Jamdict
+jam = Jamdict(r"E:\Coding\KaraokeMaker\jamdict.db")
+result = jam.lookup('食べ%る')
+
+Consonants = ["b", "d", "f", "g", "h", "k", "m",
+              "n", "p", "r", "sh", "s", "t", "w", "y", "z"]
 Vowels = ["a", "e", "i", "o", "u"]
 
 Chōonpu_By_Vowels = {
@@ -14,10 +21,16 @@ Chōonpu_By_Vowels = {
     ("o", "u"): "ō"
 }
 
+
+cihai = Cihai()
+if not cihai.unihan.is_bootstrapped:  # download and install Unihan to db
+    cihai.unihan.bootstrap()
+
+
 def get_chōonpu(syllable, next_syllable):
     if next_syllable not in Vowels:
         return None
-    
+
     for consonant in Consonants:
         if syllable.startswith(consonant):
             vowel = syllable[len(consonant):]
@@ -29,15 +42,41 @@ def get_chōonpu(syllable, next_syllable):
 
     return None
 
+
 def get_random_color():
     return (randint(0, 255), randint(0, 255), randint(0, 255))
 
+
 class JapaneseWord:
-    def __init__(self, word):
-        self.value = word
-        self.syllables = self.get_syllables(word)
+    def __init__(self, romaji):
+        self.romaji = romaji
+        self.syllables = self.get_syllables(romaji)
         self.syllable_count = len(self.syllables)
         self.color = get_random_color()
+
+        entries = []
+
+        # Hiragana
+        result = jam.lookup(romajiToHiragana(romaji))
+        entries.extend(result.entries)
+
+        if len(entries) == 0:
+            # Katakana
+            result = jam.lookup(romajiToKatakana(romaji))
+            entries.extend(result.entries)
+
+        # for line in English_Lines:
+        #     for word in line.split(' '):
+        self.translations = []
+        for entry in entries:
+            for sense in entry.senses:
+                # for form in sense.gloss:
+                self.translations.extend([gloss.text for gloss in sense.gloss])
+
+        x = 0
+
+    def has_meanining(self, english_word):
+        return english_word in self.translations
 
     def get_syllables(self, word):
         """ Splits the word into syllables. """
@@ -45,14 +84,15 @@ class JapaneseWord:
         syllables = kysplitter.k_array_syl(word)
 
         # Only use splits with alphabetic characters
-        syllables = [split for split in syllables if any(char.isalpha() for char in split)]
+        syllables = [split for split in syllables if any(
+            char.isalpha() for char in split)]
 
         # Remove empty splits
         syllables = [split for split in syllables if split.strip()]
 
         if len(syllables) <= 1:
             return syllables
-        
+
         # Convert 'so k ka' to 'so kka'
         merged_syllables = []
         index = 0
@@ -77,8 +117,6 @@ class JapaneseWord:
             index += 1
 
         return merged_syllables
-    
 
-    
     def __str__(self) -> str:
-        return self.value
+        return self.romaji
