@@ -6,11 +6,12 @@ import cv2
 import numpy as np
 from datetime import datetime
 from math import floor, ceil
-from JapaneseWord import JapaneseWord
+from JapaneseTerm import JapaneseTerm
 from LyricsWalker import LyricsWalker
 import os
 from os import path
 from Waveform import Waveform
+from LyricsDisplay import LyricsDisplay
 
 # Get the directory of the current Python file
 Current_Directory = os.path.dirname(os.path.abspath(__file__))
@@ -45,12 +46,9 @@ Video_Enabled = False
 class KaraokerMakerGui:
 
     def __init__(self, verses):
-        self.verses = verses
-        self.line_index = -1
-        # self.show_next_line()
-        self.show_lyrics = True
-        self.walker = LyricsWalker(verses)
 
+        self.show_lyrics_right_from_start = True
+        self.show_lyrics = True
         self.running = True
 
         pygame.init()
@@ -73,8 +71,12 @@ class KaraokerMakerGui:
 
         self.last_frame_index = -1  # Initialize to an invalid index
 
+        self.lyrics_drawer = LyricsDisplay(verses, Window_Width, Window_Height)
         self.waveform = Waveform(
             Audio_Path, Window_Width, Quarter_Window_Height)
+
+        if self.show_lyrics_right_from_start:
+            self.lyrics_drawer.update()
 
         while self.running:
             self.handle_events()
@@ -99,7 +101,7 @@ class KaraokerMakerGui:
             elif event.type == KEYDOWN:
                 if event.key == K_LEFT:
                     # Reset
-                    self.walker.reset()
+                    self.lyrics_drawer.walker.reset()
                 if event.key == K_RIGHT:
                     self.advance_syllable()
                 if event.key == K_DOWN:
@@ -107,12 +109,15 @@ class KaraokerMakerGui:
                 if event.key == K_UP:
                     # Go to next line immediatly
                     self.show_lyrics = True
-                    self.walker.advance_verse()
+                    self.lyrics_drawer.walker.advance_verse()
 
     def advance_syllable(self):
         # Go one step forward
         self.show_lyrics = True
-        self.walker.advance_syllable()
+        self.lyrics_drawer.walker.advance_syllable()
+
+        # Update lyrics_drawer
+        self.lyrics_drawer.update()
 
     # Disable lyrics visually
     def toggle_lyrics_visibility(self):
@@ -126,34 +131,14 @@ class KaraokerMakerGui:
         # Reset the screen to black
         self.screen.fill(Black)
 
-        surface = Font.render(
-            ' '.join(self.walker.get_all_syllables()), True, White)
-        rect = surface.get_rect()
-
         if self.show_lyrics:
-            self.draw_lyrics(Half_Window_Width - rect.width //
-                             2, Half_Window_Height)
+            self.lyrics_drawer.draw(self.screen)
 
         # Draw the waveform
         self.waveform.draw(self.screen, max(0, self.current_time), 5)
 
         if Video_Enabled:
             self.draw_video_frame()
-
-    def draw_lyrics(self, x, y):
-        for word_index, word in enumerate(self.walker.current_verse.words):
-            for syllable_index, syllable in enumerate(word.syllables):
-                surface = Font.render(syllable, True, word.color)
-                rect = surface.get_rect()
-                (pos_x, pos_y) = (x, y)
-                if self.walker.word_index == word_index and self.walker.syllable_index == syllable_index:
-                    surface = BigFont.render(syllable, True, word.color)
-                    big_rect = surface.get_rect()
-                    pos_x += (rect.width - big_rect.width) / 2.0
-                    pos_y += (rect.height - big_rect.height) / 2.0
-                self.screen.blit(surface, (pos_x, pos_y))
-                x += rect.width + 9
-            x += 18
 
     def draw_video_frame(self):
         # Calculate the current frame index based on audio playback position

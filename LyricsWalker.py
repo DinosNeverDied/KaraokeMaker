@@ -1,6 +1,6 @@
-from JapaneseWord import JapaneseWord
+from JapaneseTerm import JapaneseTerm
 from JapaneseSong import JapaneseSong
-from Lyrics import Verse
+from Verse import Verse
 
 
 class LyricsWalker:
@@ -16,7 +16,7 @@ class LyricsWalker:
     @property
     def current_word(self):
         if 0 <= self.word_index < self.current_verse.word_count:
-            return self.current_verse.words[self.word_index]
+            return self.current_verse.japanese_terms[self.word_index]
         else:
             return None
 
@@ -62,6 +62,6 @@ class LyricsWalker:
 
     def get_all_syllables(self):
         syllables = []
-        for word in self.current_verse.words:
+        for word in self.current_verse.japanese_terms:
             syllables.extend(word.syllables)
         return syllables
