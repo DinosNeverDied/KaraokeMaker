@@ -1,74 +1,80 @@
-Translation = """Like a cruel angel
-Young boy, become the legend!
 
-A blue wind is now
-Knocking at the door to your heart, and yet
-You are merely gazing at me
-And smiling
-
-Something gently touching
-You're so intent on seeking it out
-That you can't even see your fate yet
-With such innocent eyes
-
-But someday I think you'll find out     
-That what's on your back
-Are wings that are for
-Heading for the far-off future
+from WordType import WordType
+from Helper import *
 
 
+# Vibrant and natural-inspired colors
+SunflowerYellow = (255, 195, 18)
+LushGreen = (0, 170, 85)
+TurquoiseBlue = (0, 150, 167)
+CoralOrange = (255, 87, 51)
+SeafoamGreen = (85, 214, 170)
+RosePink = (255, 133, 148)
+EarthBrown = (150, 75, 0)
+LavenderPurple = (150, 111, 214)
+SunsetRed = (255, 94, 77)
+OceanBlue = (0, 56, 168)
+MountainGray = (128, 128, 128)
+LeafGreen = (74, 178, 72)
+TropicalTeal = (0, 128, 128)
+GoldenYellow = (255, 223, 0)
+WarmCocoa = (139, 69, 19)
 
 
-The cruel angel's thesis
-Will soon take flight through the window
-With surging, hot pathos
-If you betray your memories
-Embracing this sky [universe] and shining
-Young boy, become the legend!
-You might also like
-
-Sleeping for a long time
-In the cradle of my love
-The morning is coming when you alone will be called
-By a messenger of dreams
-
-Moonlight reflects off
-The nape of your slender neck
-Stopping time all throughout the world
-I want to confine them, but...
-
-So if two people being brought together by fate
-Has any meaning
-I think that it is a "bible"
-For learning freedom
+ColorByWordType = {
+    WordType.Subject: SunflowerYellow,
+    WordType.Object: LushGreen,
+    WordType.Verb: TurquoiseBlue,
+    WordType.Adjective: CoralOrange,
+    WordType.Adverb: SeafoamGreen,
+    WordType.Pronoun: RosePink,
+    WordType.Preposition: EarthBrown,
+    WordType.Conjunction: LavenderPurple,
+    WordType.Articels: SunsetRed,
+    WordType.Interjection: OceanBlue,
+    WordType.Vocative: MountainGray,
+    WordType.Fill: LeafGreen,
+}
 
 
+class Translation:
+    def __init__(self, japanese: str, english: str, word_type: WordType):
 
+        self.japanese_punctuated = japanese
+        self.japanese = remove_nonletters(japanese)
 
+        self.japanese_words = self.japanese_punctuated.split(' ')
+        self.japanese_words_count = len(self.japanese_words)
 
-The cruel angel's thesis
-The sorrow then begins
-You held tight to the form of life
-When you woke up from that dream
-You shine brighter than anyone else
-Young boy, become the legend!
+        self.english = english
 
-People create history
-While weaving love
-Even knowing I'll never be a goddess or anything like that
-I live on
+        self.word_type = word_type
+        self.color = ColorByWordType[word_type]
 
+        self.term = None
 
+    def find_term_in_verse(self, verse):
 
+        pass
+        # for index in range(len(verse.japanese_words)):
 
+        #     hit = True
+        #     for added_index, word in enumerate(self.japanese_words):
+        #         word_in_verse = verse.japanese_words[index + added_index]
+        #         if word == word_in_verse:
+        #             hit = True
+        #         else:
+        #             hit = False
+        #             break
 
+        #     if hit == True:
+        #         terms = verse.japanese_terms[index:index +
+        #                                      self.japanese_words_count]
+        #         print(self.english, "->",
+        #               ' '.join([term.romaji for term in terms]), terms[0].color)
+        #         return terms[0]
 
+        # return None
 
-
-
-The cruel angel's thesis
-Will soon take flight through the window
-With surging, hot pathos
-If you betray your memories
-Embracing this sky and shining
-Young boy, become the legend!"""
+    def __str__(self) -> str:
+        return self.japanese_punctuated, "→", self.english

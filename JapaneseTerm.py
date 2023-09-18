@@ -1,6 +1,7 @@
 from cihai.core import Cihai
+from Translation import Translation
+from WordType import WordType
 import kysplitter
-from random import randint
 from romajiToHiragana import romajiToHiragana, romajiToKatakana
 
 from jamdict import Jamdict
@@ -22,11 +23,6 @@ Chōonpu_By_Vowels = {
 }
 
 
-cihai = Cihai()
-if not cihai.unihan.is_bootstrapped:  # download and install Unihan to db
-    cihai.unihan.bootstrap()
-
-
 def get_chōonpu(syllable, next_syllable):
     if next_syllable not in Vowels:
         return None
@@ -43,43 +39,17 @@ def get_chōonpu(syllable, next_syllable):
     return None
 
 
-def get_random_color():
-    return (randint(0, 255), randint(0, 255), randint(0, 255))
+class JapaneseTerm:
+    """ This is a single Japanese word with extra information like color. """
 
-
-class JapaneseWord:
-    def __init__(self, romaji):
-        self.romaji = romaji
-        self.syllables = self.get_syllables(romaji)
+    def __init__(self, translation: Translation):
+        self.translation = translation
+        self.romaji = translation.japanese
+        self.words = self.romaji.split(' ')
+        self.syllables = self.get_syllables(translation.japanese)
         self.syllable_count = len(self.syllables)
-        self.color = get_random_color()
 
-        # self.translations = self.get_translations(romaji)
-
-    def get_translations(self, romaji):
-        entries = []
-
-        # Hiragana
-        result = jam.lookup(romajiToHiragana(romaji))
-        entries.extend(result.entries)
-
-        if len(entries) == 0:
-            # Katakana
-            result = jam.lookup(romajiToKatakana(romaji))
-            entries.extend(result.entries)
-
-        # for line in English_Lines:
-        #     for word in line.split(' '):
-        translations = []
-        for entry in entries:
-            for sense in entry.senses:
-                # for form in sense.gloss:
-                translations.extend([gloss.text for gloss in sense.gloss])
-
-        return translations
-
-    def has_meanining(self, english_word):
-        return english_word in self.translations
+        translation.term = self
 
     def get_syllables(self, word):
         """ Splits the word into syllables. """
@@ -120,6 +90,30 @@ class JapaneseWord:
             index += 1
 
         return merged_syllables
+
+    def get_translations(self, romaji):
+        """ Get all possible translations for the given romaji. """
+        entries = []
+
+        # Hiragana
+        result = jam.lookup(romajiToHiragana(romaji))
+        entries.extend(result.entries)
+
+        if len(entries) == 0:
+            # Katakana
+            result = jam.lookup(romajiToKatakana(romaji))
+            entries.extend(result.entries)
+
+        translations = []
+        for entry in entries:
+            for sense in entry.senses:
+                translations.extend([gloss.text for gloss in sense.gloss])
+
+        return translations
+
+    def has_meanining(self, english_word):
+        """ Return true if the english word is one of the possible translations. """
+        return english_word in self.translations
 
     def __str__(self) -> str:
         return self.romaji
