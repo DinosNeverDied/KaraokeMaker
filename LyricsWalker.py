@@ -1,24 +1,22 @@
 from JapaneseWord import JapaneseWord
 from JapaneseSong import JapaneseSong
+from Lyrics import Verse
 
 
 class LyricsWalker:
 
-    def __init__(self, song: JapaneseSong):
-        self.song = song
-        self.lines = song.japanese_verses
-        # self.words = words
-        # self.word_count = len(words)
-        self.line_index = -1
+    def __init__(self, verses: list[Verse]):
+        self.verses = verses
+        self.verse_index = -1
         self.word_index = 0
         self.syllable_index = -1  # Syllable index inside the current word
 
-        self.advance_line()
+        self.advance_verse()
 
     @property
     def current_word(self):
-        if 0 <= self.word_index < self.current_line.word_count:
-            return self.current_line.words[self.word_index]
+        if 0 <= self.word_index < self.current_verse.word_count:
+            return self.current_verse.words[self.word_index]
         else:
             return None
 
@@ -30,16 +28,16 @@ class LyricsWalker:
         self.word_index = 0
         self.syllable_index = 0
 
-    def advance_line(self):
+    def advance_verse(self):
         """ When certain key is press, advanced to the next line in lyrics.
         Returns false when song is complete. """
-        self.line_index += 1
+        self.verse_index += 1
         self.word_index = 0
 
-        if self.line_index >= len(self.lines):
+        if self.verse_index >= len(self.verses):
             return False
 
-        self.current_line = self.song.japanese_verses[self.line_index]
+        self.current_verse = self.verses[self.verse_index]
 
         return True
 
@@ -48,8 +46,8 @@ class LyricsWalker:
         self.word_index += 1
         self.syllable_index = 0
 
-        if self.word_index >= self.current_line.word_count:
-            return self.advance_line()
+        if self.word_index >= self.current_verse.word_count:
+            return self.advance_verse()
 
         return True
 
@@ -64,6 +62,6 @@ class LyricsWalker:
 
     def get_all_syllables(self):
         syllables = []
-        for word in self.current_line.words:
+        for word in self.current_verse.words:
             syllables.extend(word.syllables)
         return syllables

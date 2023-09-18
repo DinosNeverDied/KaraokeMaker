@@ -1,8 +1,17 @@
+from JapaneseWord import JapaneseWord
+
+
 class Verse:
+
     def __init__(self, japanese, english, translations):
+        self.japanese = japanese
         self.japanese = japanese
         self.english = english
         self.translations = translations
+
+        splits = japanese.split(' ')
+        self.words = [JapaneseWord(split) for split in splits]
+        self.word_count = len(self.words)
 
 
 class Translation:
@@ -11,50 +20,6 @@ class Translation:
         self.english = english
 
 
-Verses = [
-    Verse("Zankoku na tenshi no you ni",
-          "Like a cruel angel",
-          [
-              Translation("Zankoku na", "cruel"),
-              Translation("tenshi", "angle"),
-              Translation("you ni", "Like")
-          ]),
-    Verse("Shonen yo, shinwa ni nare",
-          "Yo young boy, become a legend!",
-          [
-              Translation("Shonen", "young boy"),
-              Translation("yo", "Yo"),
-              Translation("shinwa", "legend"),
-              Translation("nare", "become")
-          ]),
-    Verse("Aoi kaze ga ima mune no doa wo tataitemo",
-          "A blue wind is now knocking at the heart's door"),
-    [
-        Translation("Aoi", "blue"),
-        Translation("kaze", "wind"),
-        Translation("ga", "(subj)"),
-        Translation("ima", "now"),
-        Translation("mune", "heart"),
-        Translation("no", "'s"),
-        Translation("doa", "door"),
-        Translation("wo", "(obj)"),
-        Translation("tataitemo", "knocking"),
-    ],
-    Verse("Watashi dake wo tada mitsumete",
-          "Only look at me"),
-    [
-        Translation("Watashi", "me"),
-        Translation("dake", "Only"),
-        Translation("wo", "(obj)"),
-        Translation("tada", "Only"),
-        Translation("mitsumete", "look at"),
-    ],
-    # Verse("",
-    #       ""),
-    # [
-    #     Translation("", ""),
-    # ],
-]
 Lyrics = """Zankoku na tenshi no you ni
 Shonen yo, shinwa ni nare...
 

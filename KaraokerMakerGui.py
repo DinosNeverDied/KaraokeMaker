@@ -7,7 +7,7 @@ import numpy as np
 from datetime import datetime
 from math import floor, ceil
 from JapaneseWord import JapaneseWord
-from JapaneseWordsWalker import LyricsWalker
+from LyricsWalker import LyricsWalker
 import os
 from os import path
 from Waveform import Waveform
@@ -44,12 +44,12 @@ Video_Enabled = False
 
 class KaraokerMakerGui:
 
-    def __init__(self, song):
-        self.song = song
+    def __init__(self, verses):
+        self.verses = verses
         self.line_index = -1
         # self.show_next_line()
         self.show_lyrics = True
-        self.walker = LyricsWalker(song)
+        self.walker = LyricsWalker(verses)
 
         self.running = True
 
@@ -107,7 +107,7 @@ class KaraokerMakerGui:
                 if event.key == K_UP:
                     # Go to next line immediatly
                     self.show_lyrics = True
-                    self.walker.advance_line()
+                    self.walker.advance_verse()
 
     def advance_syllable(self):
         # Go one step forward
@@ -141,7 +141,7 @@ class KaraokerMakerGui:
             self.draw_video_frame()
 
     def draw_lyrics(self, x, y):
-        for word_index, word in enumerate(self.walker.current_words):
+        for word_index, word in enumerate(self.walker.current_verse.words):
             for syllable_index, syllable in enumerate(word.syllables):
                 surface = Font.render(syllable, True, word.color)
                 rect = surface.get_rect()

@@ -54,6 +54,9 @@ class JapaneseWord:
         self.syllable_count = len(self.syllables)
         self.color = get_random_color()
 
+        # self.translations = self.get_translations(romaji)
+
+    def get_translations(self, romaji):
         entries = []
 
         # Hiragana
@@ -67,13 +70,13 @@ class JapaneseWord:
 
         # for line in English_Lines:
         #     for word in line.split(' '):
-        self.translations = []
+        translations = []
         for entry in entries:
             for sense in entry.senses:
                 # for form in sense.gloss:
-                self.translations.extend([gloss.text for gloss in sense.gloss])
+                translations.extend([gloss.text for gloss in sense.gloss])
 
-        x = 0
+        return translations
 
     def has_meanining(self, english_word):
         return english_word in self.translations

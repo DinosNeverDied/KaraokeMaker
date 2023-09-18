@@ -8,7 +8,7 @@ from JapaneseSong import JapaneseSong
 from KaraokerMakerGui import KaraokerMakerGui
 from Lyrics import Lyrics
 from Translation import Translation
-from Lyrics import Verses
+from Verses import Verses
 
 # Constants
 Black_Video_Path = r"E:\Coding\KaraokeMaker\Black.mp4"
@@ -59,6 +59,6 @@ def create_lyrics_video(output_path, lyricsChunks: list[LyricsChunk]):
         output_path, fps=30, codec='libx264')
 
 
-song = JapaneseSong(Lyrics, Translation)
+# song = JapaneseSong(Lyrics, Translation)
 
-gui = KaraokerMakerGui(song)
+gui = KaraokerMakerGui(Verses)
