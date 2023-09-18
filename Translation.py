@@ -4,6 +4,7 @@ from Helper import *
 
 
 # Vibrant and natural-inspired colors
+White = (255, 255, 255)
 SunflowerYellow = (255, 195, 18)
 LushGreen = (0, 170, 85)
 TurquoiseBlue = (0, 150, 167)
@@ -16,10 +17,23 @@ SunsetRed = (255, 94, 77)
 OceanBlue = (0, 56, 168)
 MountainGray = (128, 128, 128)
 LeafGreen = (74, 178, 72)
-TropicalTeal = (0, 128, 128)
 GoldenYellow = (255, 223, 0)
 WarmCocoa = (139, 69, 19)
-
+AzureBlue = (0, 127, 255)
+EmeraldGreen = (0, 204, 102)
+CrimsonRed = (220, 20, 60)
+SandyBeige = (244, 164, 96)
+AmethystPurple = (153, 102, 204)
+DaisyYellow = (255, 204, 0)
+MossyGreen = (0, 128, 0)
+TangerineOrange = (255, 165, 0)
+SkyGray = (135, 206, 235)
+CharcoalGray = (54, 69, 79)
+PlumPurple = (221, 160, 221)
+ButtercreamYellow = (255, 253, 208)
+ForestBrown = (139, 69, 19)
+RoseGold = (183, 110, 121)
+RoyalBlue = (65, 105, 225)
 
 ColorByWordType = {
     WordType.Subject: SunflowerYellow,
@@ -32,8 +46,10 @@ ColorByWordType = {
     WordType.Conjunction: LavenderPurple,
     WordType.Articels: SunsetRed,
     WordType.Interjection: OceanBlue,
-    WordType.Vocative: MountainGray,
-    WordType.Fill: LeafGreen,
+    WordType.Vocative: WarmCocoa,
+    WordType.Particle: White,
+    WordType.Specification: LeafGreen,
+    WordType.Possession: GoldenYellow,
 }
 
 
@@ -53,28 +69,8 @@ class Translation:
 
         self.term = None
 
-    def find_term_in_verse(self, verse):
-
-        pass
-        # for index in range(len(verse.japanese_words)):
-
-        #     hit = True
-        #     for added_index, word in enumerate(self.japanese_words):
-        #         word_in_verse = verse.japanese_words[index + added_index]
-        #         if word == word_in_verse:
-        #             hit = True
-        #         else:
-        #             hit = False
-        #             break
-
-        #     if hit == True:
-        #         terms = verse.japanese_terms[index:index +
-        #                                      self.japanese_words_count]
-        #         print(self.english, "->",
-        #               ' '.join([term.romaji for term in terms]), terms[0].color)
-        #         return terms[0]
-
-        # return None
-
     def __str__(self) -> str:
         return self.japanese_punctuated, "→", self.english
+
+    def __repr__(self) -> str:
+        return str(self)

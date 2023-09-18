@@ -38,8 +38,10 @@ Font = pygame.font.Font(Font_Path, 40)
 BigFont = pygame.font.Font(Font_Path, 52)
 # BigFont.set_bold(True)
 
-Sound_Enabled = False
-Sound_Enabled = True
+Volume = 0.5
+Play_Music = True
+Play_Music = False
+# Volume = 0
 Video_Enabled = False
 
 
@@ -66,8 +68,9 @@ class KaraokerMakerGui:
         # Initialize audio playback
         pygame.mixer.init()
         pygame.mixer.music.load(Audio_Path)
-        pygame.mixer.music.set_volume(0.5 if Sound_Enabled else 0.0)
-        pygame.mixer.music.play()
+        pygame.mixer.music.set_volume(Volume)
+        if Play_Music:
+            pygame.mixer.music.play()
 
         self.last_frame_index = -1  # Initialize to an invalid index
 

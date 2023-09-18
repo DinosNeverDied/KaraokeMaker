@@ -1,5 +1,3 @@
-from JapaneseTerm import JapaneseTerm
-from JapaneseSong import JapaneseSong
 from Verse import Verse
 
 

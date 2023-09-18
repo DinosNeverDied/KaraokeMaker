@@ -27,7 +27,7 @@ Black = (0, 0, 0)
 Font_Path = path.join(Current_Directory, "NotoSans-Regular.ttf")
 # Big_Font_Path = path.join(Current_Directory, "NotoSans-Regular.ttf")
 Font = pygame.font.Font(Font_Path, 40)
-BigFont = pygame.font.Font(Font_Path, 52)
+BigFont = pygame.font.Font(Font_Path, 48)
 
 
 class LyricsDisplay(SurfaceObject):
@@ -40,7 +40,7 @@ class LyricsDisplay(SurfaceObject):
 
     def update(self):
 
-        print("\nUpdate LyricsDisplay")
+        # print("\nUpdating LyricsDisplay")
 
         # Measure text (roundabout)
         text_surface = Font.render(
@@ -57,12 +57,14 @@ class LyricsDisplay(SurfaceObject):
         x = original_x
         y_english = y_japanese + 80
 
+        # Get highlighted term
         for word_index, term in enumerate(self.walker.current_verse.terms):
             for syllable_index, syllable in enumerate(term.syllables):
                 if self.walker.word_index == word_index and self.walker.syllable_index == syllable_index:
                     highlighted_term = term
-                    print("highlighted_term =", highlighted_term.romaji)
+                    print("Highlighted: " + highlighted_term.romaji)
 
+        # Draw japanese lyrics
         for word_index, term in enumerate(self.walker.current_verse.terms):
             for syllable_index, syllable in enumerate(term.syllables):
                 text_surface = Font.render(
@@ -71,7 +73,8 @@ class LyricsDisplay(SurfaceObject):
                 (pos_x, pos_y) = (x, y_japanese)
                 if self.walker.word_index == word_index and self.walker.syllable_index == syllable_index:
                     # Draw current word bigger
-                    text_surface = BigFont.render(syllable, True, term.color)
+                    text_surface = BigFont.render(
+                        syllable, True, term.translation.color)
                     big_rect = text_surface.get_rect()
                     pos_x += (rect.width - big_rect.width) / 2.0
                     pos_y += (rect.height - big_rect.height) / 2.0
@@ -81,22 +84,30 @@ class LyricsDisplay(SurfaceObject):
 
         x = original_x
 
+        # Draw english lyrics
         for english_word in self.walker.current_verse.english_words:
-            japanese_term: JapaneseTerm = None
-            # Find corresponding japanese word
+
+            # Find japanese term for the english word
+            term: JapaneseTerm = None
             for translation in self.walker.current_verse.translations:
                 if translation.english == english_word:
                     # Corresponding translation in verse was found. Now find the japanese term in the sentence to get its color
-                    japanese_term = translation.term
+                    print(english_word + " -> " + translation.term.romaji)
+                    term = translation.term
                     break
 
+            if term == None:
+                if english_word.lower() not in ["a", "an", "the"]:
+                    print("No term found for " + english_word + " :(((((")
+
             text_surface = Font.render(
-                english_word, True, japanese_term.translation.color if japanese_term != None else White)
+                english_word, True, term.translation.color if term != None else White)
             rect = text_surface.get_rect()
             (pos_x, pos_y) = (x, y_english)
-            if japanese_term != None and japanese_term == highlighted_term:
+            if term != None and term == highlighted_term:
                 # Draw one word bigger
-                text_surface = BigFont.render(english_word, True, term.color)
+                text_surface = BigFont.render(
+                    english_word, True, term.translation.color)
                 big_rect = text_surface.get_rect()
                 pos_x += (rect.width - big_rect.width) / 2.0
                 pos_y += (rect.height - big_rect.height) / 2.0

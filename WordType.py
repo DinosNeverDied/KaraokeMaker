@@ -13,4 +13,6 @@ class WordType(Enum):
     Articels = 8  # the/a/an
     Interjection = 9  # oh/wow
     Vocative = 10  # Nilsi, geh mir nich aufn Sack
-    Fill = 11
+    Particle = 11
+    Specification = 12
+    Possession = 13

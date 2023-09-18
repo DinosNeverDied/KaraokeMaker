@@ -117,3 +117,6 @@ class JapaneseTerm:
 
     def __str__(self) -> str:
         return self.romaji
+
+    def __repr__(self) -> str:
+        return str(self)
