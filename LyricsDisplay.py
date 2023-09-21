@@ -1,13 +1,12 @@
 from SurfaceObject import SurfaceObject
 from Waveform import Transparent
-import matplotlib.pyplot as plt
 import pygame
 from pygame.locals import QUIT, KEYDOWN, K_SPACE, K_LEFT, K_RIGHT, K_DOWN, K_UP
 from math import floor, ceil
 from JapaneseTerm import JapaneseTerm
-from LyricsWalker import LyricsWalker
 import os
 from os import path
+from pygame.rect import Rect
 
 import pygame
 Current_Directory = os.path.dirname(os.path.abspath(__file__))
@@ -24,10 +23,29 @@ White = (255, 255, 255)
 Blue = (0, 0, 255)
 Green = (0, 255, 0)
 Black = (0, 0, 0)
-Font_Path = path.join(Current_Directory, "NotoSans-Regular.ttf")
-# Big_Font_Path = path.join(Current_Directory, "NotoSans-Regular.ttf")
+Font_Path = path.join(Current_Directory, "NotoSans-Light.ttf")
+Big_Font_Path = path.join(Current_Directory, "NotoSans-Bold.ttf")
 Font = pygame.font.Font(Font_Path, 40)
-BigFont = pygame.font.Font(Font_Path, 48)
+BigFont = pygame.font.Font(Big_Font_Path, 46)
+BigFontEnglish = pygame.font.Font(Big_Font_Path, 40)
+SpaceDistance = 12
+SpaceDistanceEnglish = 16
+
+
+def measure_text(text, font) -> Rect:
+    surface = font.render(text, True, White)
+    return surface.get_rect()
+
+
+class WhitespaceInfo:
+    def __init__(self):
+        pass
+
+
+class SyllableInfo:
+    def __init__(self, syllable, translation):
+        self.syllable = syllable
+        self.translation = translation
 
 
 class LyricsDisplay(SurfaceObject):
@@ -35,81 +53,108 @@ class LyricsDisplay(SurfaceObject):
         super().__init__(width, height)
 
         self.verses = verses
-        self.line_index = -1
-        self.walker = LyricsWalker(verses)
+        self.verse_index = 0
+        self.current_verse = verses[0]
+        self.syllable_index = 0
+
+    def reset(self):
+        """ Go to start of verse. """
+        self.syllable_index = 0
+
+    def advance_verse(self):
+        """ When certain key is press, advanced to the next line in lyrics.
+        Returns false when song is complete. """
+        self.verse_index += 1
+        self.syllable_index = 0
+
+        if self.verse_index >= len(self.verses):
+            return False
+
+        self.current_verse = self.verses[self.verse_index]
+
+        return True
+
+    def advance_syllable(self):
+        """ Goes to the next syllable or word. Returns false when song is complete. """
+        self.syllable_index += 1
+
+        if self.syllable_index >= self.current_verse.syllable_count:
+            return self.advance_verse()
+
+        return True
 
     def update(self):
 
-        # print("\nUpdating LyricsDisplay")
-
-        # Measure text (roundabout)
-        text_surface = Font.render(
-            ' '.join(self.walker.get_all_syllables()), True, White)
-        rect = text_surface.get_rect()
-
-        original_x = Half_Window_Width - rect.width // 2
-        y_japanese = Half_Window_Height
-
         self.surface.fill(Transparent)
 
-        highlighted_term = None
+        # Draw japanese syllables
 
-        x = original_x
-        y_english = y_japanese + 80
+        # Collect syllable information
+        highlighted_info = None
+        index = 0
+        infos = []
+        for translation in self.current_verse.translations:
+            for syllable_list in translation.syllable_lists:
+                for syllable in syllable_list:
+                    infos.append(SyllableInfo(syllable, translation))
+                    if index == self.syllable_index:
+                        highlighted_info = infos[-1]
+                    index += 1
+                infos.append(WhitespaceInfo())
 
-        # Get highlighted term
-        for word_index, term in enumerate(self.walker.current_verse.terms):
-            for syllable_index, syllable in enumerate(term.syllables):
-                if self.walker.word_index == word_index and self.walker.syllable_index == syllable_index:
-                    highlighted_term = term
-                    print("Highlighted: " + highlighted_term.romaji)
+        # Measure text (roundabout)
+        rect = measure_text(''.join(self.current_verse.japanese_words), Font)
+        # x = 0
+        x = Half_Window_Width - (rect.width + len(infos) * SpaceDistance) / 2
+        y = Half_Window_Height
 
-        # Draw japanese lyrics
-        for word_index, term in enumerate(self.walker.current_verse.terms):
-            for syllable_index, syllable in enumerate(term.syllables):
-                text_surface = Font.render(
-                    syllable, True, term.translation.color)
-                rect = text_surface.get_rect()
-                (pos_x, pos_y) = (x, y_japanese)
-                if self.walker.word_index == word_index and self.walker.syllable_index == syllable_index:
-                    # Draw current word bigger
-                    text_surface = BigFont.render(
-                        syllable, True, term.translation.color)
-                    big_rect = text_surface.get_rect()
-                    pos_x += (rect.width - big_rect.width) / 2.0
-                    pos_y += (rect.height - big_rect.height) / 2.0
-                self.surface.blit(text_surface, (pos_x, pos_y))
-                x += rect.width + 9
-            x += 18
+        # Iterate infos
+        for info in infos:
 
-        x = original_x
-
-        # Draw english lyrics
-        for english_word in self.walker.current_verse.english_words:
-
-            # Find japanese term for the english word
-            term: JapaneseTerm = None
-            for translation in self.walker.current_verse.translations:
-                if translation.english == english_word:
-                    # Corresponding translation in verse was found. Now find the japanese term in the sentence to get its color
-                    print(english_word + " -> " + translation.term.romaji)
-                    term = translation.term
-                    break
-
-            if term == None:
-                if english_word.lower() not in ["a", "an", "the"]:
-                    print("No term found for " + english_word + " :(((((")
+            if isinstance(info, WhitespaceInfo):
+                x += SpaceDistance
+                continue
 
             text_surface = Font.render(
-                english_word, True, term.translation.color if term != None else White)
+                info.syllable, True, info.translation.color)
             rect = text_surface.get_rect()
-            (pos_x, pos_y) = (x, y_english)
-            if term != None and term == highlighted_term:
-                # Draw one word bigger
+            (pos_x, pos_y) = (x, y)
+            if info == highlighted_info:
+                # Draw current syllable bigger
                 text_surface = BigFont.render(
-                    english_word, True, term.translation.color)
+                    info.syllable, True, info.translation.color)
                 big_rect = text_surface.get_rect()
                 pos_x += (rect.width - big_rect.width) / 2.0
-                pos_y += (rect.height - big_rect.height) / 2.0
+                pos_y += (rect.height - big_rect.height) / 1.6
             self.surface.blit(text_surface, (pos_x, pos_y))
-            x += rect.width + 18
+            x += rect.width + SpaceDistance
+
+        # Draw english words
+
+        # Measure text (roundabout)
+        rect = measure_text(
+            ''.join(self.current_verse.english_words), Font)
+        x = Half_Window_Width - (rect.width
+                                 + self.current_verse.english_word_count * SpaceDistanceEnglish) / 2
+        y = Half_Window_Height + 80
+
+        for index, word in enumerate(self.current_verse.english_words):
+            color = White
+            for translation in self.current_verse.translations:
+                if translation.indexes_in_english_sentence != None and index in translation.indexes_in_english_sentence:
+                    color = translation.color
+                    break
+            else:
+                translation = None
+            text_surface = Font.render(word, True, color)
+            rect = text_surface.get_rect()
+            (pos_x, pos_y) = (x, y)
+            if translation == highlighted_info.translation:
+                # Draw current word bigger
+                text_surface = BigFontEnglish.render(
+                    word, True, color)
+                big_rect = text_surface.get_rect()
+                pos_x += (rect.width - big_rect.width) / 2.0
+                pos_y += (rect.height - big_rect.height) / 1.6
+            self.surface.blit(text_surface, (pos_x, pos_y))
+            x += rect.width + SpaceDistanceEnglish

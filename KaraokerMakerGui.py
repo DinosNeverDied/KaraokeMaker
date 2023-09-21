@@ -1,5 +1,4 @@
 import librosa.display
-import matplotlib.pyplot as plt
 import pygame
 from pygame.locals import QUIT, KEYDOWN, K_SPACE, K_LEFT, K_RIGHT, K_DOWN, K_UP
 import cv2
@@ -7,7 +6,6 @@ import numpy as np
 from datetime import datetime
 from math import floor, ceil
 from JapaneseTerm import JapaneseTerm
-from LyricsWalker import LyricsWalker
 import os
 from os import path
 from Waveform import Waveform
@@ -15,7 +13,6 @@ from LyricsDisplay import LyricsDisplay
 
 # Get the directory of the current Python file
 Current_Directory = os.path.dirname(os.path.abspath(__file__))
-
 
 Audio_Path = path.join(Current_Directory, "The Cruel Angel's Thesis.mp3")
 Video_Path = path.join(Current_Directory, "Output.mp4")
@@ -39,9 +36,9 @@ BigFont = pygame.font.Font(Font_Path, 52)
 # BigFont.set_bold(True)
 
 Volume = 0.5
-Play_Music = True
-Play_Music = False
 # Volume = 0
+Play_Music = True
+# Play_Music = False
 Video_Enabled = False
 
 
@@ -52,6 +49,7 @@ class KaraokerMakerGui:
         self.show_lyrics_right_from_start = True
         self.show_lyrics = True
         self.running = True
+        self.waveform_enabled = True
 
         pygame.init()
         pygame.display.set_caption('Karaoke Maker')
@@ -75,8 +73,9 @@ class KaraokerMakerGui:
         self.last_frame_index = -1  # Initialize to an invalid index
 
         self.lyrics_drawer = LyricsDisplay(verses, Window_Width, Window_Height)
-        self.waveform = Waveform(
-            Audio_Path, Window_Width, Quarter_Window_Height)
+        if self.waveform_enabled:
+            self.waveform = Waveform(
+                Audio_Path, Window_Width, Quarter_Window_Height)
 
         if self.show_lyrics_right_from_start:
             self.lyrics_drawer.update()
@@ -97,14 +96,15 @@ class KaraokerMakerGui:
                     self.advance_syllable()
                 if event.button == 4:
                     # Mouse scroll up
-                    self.show_next_line()
+                    self.toggle_lyrics_visibility()
+                    # self.lyrics_drawer.advance_verse()
                 elif event.button == 5:
                     # Mouse scroll down
-                    self.toggle_lyrics_visibility()
+                    self.advance_syllable()
             elif event.type == KEYDOWN:
                 if event.key == K_LEFT:
                     # Reset
-                    self.lyrics_drawer.walker.reset()
+                    self.lyrics_drawer.reset()
                 if event.key == K_RIGHT:
                     self.advance_syllable()
                 if event.key == K_DOWN:
@@ -112,12 +112,12 @@ class KaraokerMakerGui:
                 if event.key == K_UP:
                     # Go to next line immediatly
                     self.show_lyrics = True
-                    self.lyrics_drawer.walker.advance_verse()
+                    self.lyrics_drawer.advance_verse()
 
     def advance_syllable(self):
         # Go one step forward
         self.show_lyrics = True
-        self.lyrics_drawer.walker.advance_syllable()
+        self.lyrics_drawer.advance_syllable()
 
         # Update lyrics_drawer
         self.lyrics_drawer.update()
@@ -138,7 +138,8 @@ class KaraokerMakerGui:
             self.lyrics_drawer.draw(self.screen)
 
         # Draw the waveform
-        self.waveform.draw(self.screen, max(0, self.current_time), 5)
+        if self.waveform_enabled:
+            self.waveform.draw(self.screen, max(0, self.current_time), 5)
 
         if Video_Enabled:
             self.draw_video_frame()

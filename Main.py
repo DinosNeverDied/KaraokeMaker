@@ -3,10 +3,8 @@ import sys
 from moviepy.editor import *
 from moviepy.video.VideoClip import TextClip
 from moviepy.editor import VideoFileClip
-from JapaneseSong import JapaneseSong
 
 from KaraokerMakerGui import KaraokerMakerGui
-from Lyrics import Lyrics
 from CruelAngleThesisEnglish import Translation
 from CruelAngelThesisVerses import Verses
 
