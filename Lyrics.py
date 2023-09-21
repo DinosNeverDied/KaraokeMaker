@@ -1,3 +1,23 @@
+from JapaneseWord import JapaneseWord
+
+
+class Verse:
+
+    def __init__(self, japanese, english, translations):
+        self.japanese = japanese
+        self.japanese = japanese
+        self.english = english
+        self.translations = translations
+
+        splits = japanese.split(' ')
+        self.words = [JapaneseWord(split) for split in splits]
+        self.word_count = len(self.words)
+
+
+class Translation:
+    def __init__(self, japanese, english):
+        self.japanese = japanese
+        self.english = english
 
 
 Lyrics = """Zankoku na tenshi no you ni

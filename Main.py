@@ -7,8 +7,8 @@ from JapaneseSong import JapaneseSong
 
 from KaraokerMakerGui import KaraokerMakerGui
 from Lyrics import Lyrics
-from CruelAngleThesisEnglish import Translation
-from CruelAngelThesisVerses import Verses
+from Translation import Translation
+from Verses import Verses
 
 # Constants
 Black_Video_Path = r"E:\Coding\KaraokeMaker\Black.mp4"

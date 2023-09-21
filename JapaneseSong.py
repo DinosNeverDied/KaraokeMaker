@@ -1,4 +1,4 @@
-from JapaneseTerm import JapaneseTerm
+from JapaneseWord import JapaneseWord
 
 """ This file handles automatical mapping of japanese lyrics to english translation (both must be given). 
 This may be currently too complex and I don't learn Japanese in the process, so let's postpone it for later. """
@@ -22,7 +22,7 @@ class JapaneseVerse:
     def __init__(self, text, english_verses):
         self.text = text
         splits = text.split(' ')
-        self.words = [JapaneseTerm(split) for split in splits]
+        self.words = [JapaneseWord(split) for split in splits]
         self.word_count = len(self.words)
 
         similarity_by_english_verse = {}

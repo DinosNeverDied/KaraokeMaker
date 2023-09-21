@@ -1,5 +1,4 @@
 from cihai.core import Cihai
-from WordType import WordType
 import kysplitter
 from random import randint
 from romajiToHiragana import romajiToHiragana, romajiToKatakana
@@ -23,38 +22,9 @@ Chōonpu_By_Vowels = {
 }
 
 
-# Vibrant and natural-inspired colors
-SunflowerYellow = (255, 195, 18)
-LushGreen = (0, 170, 85)
-TurquoiseBlue = (0, 150, 167)
-CoralOrange = (255, 87, 51)
-SeafoamGreen = (85, 214, 170)
-RosePink = (255, 133, 148)
-EarthBrown = (150, 75, 0)
-LavenderPurple = (150, 111, 214)
-SunsetRed = (255, 94, 77)
-OceanBlue = (0, 56, 168)
-MountainGray = (128, 128, 128)
-LeafGreen = (74, 178, 72)
-TropicalTeal = (0, 128, 128)
-GoldenYellow = (255, 223, 0)
-WarmCocoa = (139, 69, 19)
-
-
-ColorByWordType = {
-    WordType.Subject: SunflowerYellow,
-    WordType.Object: LushGreen,
-    WordType.Verb: TurquoiseBlue,
-    WordType.Adjective: CoralOrange,
-    WordType.Adverb: SeafoamGreen,
-    WordType.Pronoun: RosePink,
-    WordType.Preposition: EarthBrown,
-    WordType.Conjunction: LavenderPurple,
-    WordType.Articels: SunsetRed,
-    WordType.Interjection: OceanBlue,
-    WordType.Vocative: MountainGray,
-    WordType.Fill: LeafGreen,
-}
+cihai = Cihai()
+if not cihai.unihan.is_bootstrapped:  # download and install Unihan to db
+    cihai.unihan.bootstrap()
 
 
 def get_chōonpu(syllable, next_syllable):
@@ -77,9 +47,7 @@ def get_random_color():
     return (randint(0, 255), randint(0, 255), randint(0, 255))
 
 
-class JapaneseTerm:
-    """ This is a single Japanese word with extra information like color. """
-
+class JapaneseWord:
     def __init__(self, romaji):
         self.romaji = romaji
         self.syllables = self.get_syllables(romaji)
@@ -89,7 +57,6 @@ class JapaneseTerm:
         # self.translations = self.get_translations(romaji)
 
     def get_translations(self, romaji):
-        """ Get all possible translations for the given romaji. """
         entries = []
 
         # Hiragana
@@ -101,9 +68,12 @@ class JapaneseTerm:
             result = jam.lookup(romajiToKatakana(romaji))
             entries.extend(result.entries)
 
+        # for line in English_Lines:
+        #     for word in line.split(' '):
         translations = []
         for entry in entries:
             for sense in entry.senses:
+                # for form in sense.gloss:
                 translations.extend([gloss.text for gloss in sense.gloss])
 
         return translations
