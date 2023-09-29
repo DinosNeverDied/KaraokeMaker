@@ -1,4 +1,3 @@
-import openai
 from Verse import Verse
 from Translation import Translation
 
@@ -40,6 +39,7 @@ RoseGold = (183, 110, 121)
 RoyalBlue = (65, 105, 225)
 
 # Use ChatGpt to ask for
+# import openai
 # # OpenAI GPT-3 API key (https://platform.openai.com/account/api-keys)
 # OpenAiKey = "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"
 # # Initialize the OpenAI API client

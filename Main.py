@@ -13,6 +13,7 @@ Black_Video_Path = r"E:\Coding\KaraokeMaker\Black.mp4"
 Audio_Path = r"E:\Coding\KaraokeMaker\The Cruel Angel's Thesis.mp3"
 Video_Output_Path = r"E:\Coding\KaraokeMaker\Output.mp4"
 
+gui = KaraokerMakerGui(Verses)
 
 def create_black_video(output_path, length_seconds):
     """ Create a black video of the given length in seconds """
@@ -57,6 +58,3 @@ def create_lyrics_video(output_path, lyricsChunks: list[LyricsChunk]):
         output_path, fps=30, codec='libx264')
 
 
-# song = JapaneseSong(Lyrics, Translation)
-
-gui = KaraokerMakerGui(Verses)
