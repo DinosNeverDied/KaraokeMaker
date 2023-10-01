@@ -1,3 +1,5 @@
+# https://genius.com/Genius-english-translations-yoko-takahashi-a-cruel-angels-thesis-english-translation-lyrics
+
 Translation = """Like a cruel angel
 Young boy, become the legend!
 

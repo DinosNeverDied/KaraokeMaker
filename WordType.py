@@ -16,3 +16,4 @@ class WordType(Enum):
     Particle = 11
     Specification = 12
     Possession = 13
+    Undefined = 99

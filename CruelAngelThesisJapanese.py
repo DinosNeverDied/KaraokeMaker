@@ -8,7 +8,7 @@ Watashi dake wo tada mitsumete
 Hohoenderu Anata
 Sotto Fureru mono
 Motomeru koto ni muchuu de,
-Unmei sae mada shiranai itaikena hitom
+Unmei sae mada shiranai itaikena hitomi
 
 Dakedo itsuka kizuku deshou
 Sono senaka ni wa
