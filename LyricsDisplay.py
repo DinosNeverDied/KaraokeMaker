@@ -164,7 +164,7 @@ class LyricsDisplay(SurfaceObject):
             y += (rect.height - big_rect.height) / 1.6
 
         # Draw outline
-        outline_size = 2 # Cannot be bigger than 2, then this hack doesnt work anymore
+        outline_size = 2 # Cannot be bigger than 2, then this hack doesnt work well anymore
         outline_surface = font.render(text, True, Black)
         self.surface.blit(outline_surface, (x + outline_size, y + outline_size))
         self.surface.blit(outline_surface, (x - outline_size, y + outline_size))

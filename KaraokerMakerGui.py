@@ -7,10 +7,12 @@ from datetime import datetime
 from math import floor, ceil
 import os
 from os import path
+from Button import Button
 from Config import Config
 from Waveform import Waveform
 from LyricsDisplay import LyricsDisplay
 from Helper import *
+from pygame.font import Font
 
 class KaraokerMakerGui:
 
@@ -19,34 +21,32 @@ class KaraokerMakerGui:
         self.show_lyrics_right_from_start = True
         self.show_lyrics = True
         self.running = True
+        self.video_enabled = False
+
+        pygame.init()
+            
+        font = Font()
+        button1 = Button("Restart", (100, 100), (200, 80), Black, White, font, lambda: print("JO"))
+        button2 = Button("Button 2", (100, 200), (200, 80), Black, White, font)
+        button3 = Button("Button 3", (100, 300), (200, 80), Black, White, font)
+        self.buttons = [button1, button2, button3]
 
         # Get the directory of the current Python file
         Current_Directory = os.path.dirname(os.path.abspath(__file__))
         self.config = Config(path.join(Current_Directory, "config.json"))
-
-        Window_Height = self.config.window_height
-        Window_Width = self.config.window_width
-        Half_Window_Height = Window_Height // 2 # Floor division
-        Half_Window_Width = Window_Width // 2
-        Quarter_Window_Height = Window_Height // 4
-        Window_Size = (Window_Width, Window_Height)
-        Sampling_Rate = 1000.0
-
-        self.video_enabled = False
-
+        window_size = (self.config.window_width, self.config.window_height)
+        waveform_height = self.config.window_height // 4
 
         Audio_Path = path.join(Current_Directory, self.config.audio_path)
         Video_Path = path.join(Current_Directory, self.config.video_output_path)
         BackgroundImagePath = path.join(Current_Directory, self.config.background_image_path)
-
-        pygame.init()
+        
         pygame.display.set_caption('Karaoke Maker')
-        self.screen = pygame.display.set_mode(
-            Window_Size)  # Set the window dimensions
+        self.screen = pygame.display.set_mode(window_size)  # Set the window dimensions
         self.clock = pygame.time.Clock()
 
-        self.background_image = pygame.transform.scale(pygame.image.load(BackgroundImagePath), Window_Size)
-        self.background_image.set_alpha(128)
+        self.background_image = pygame.transform.scale(pygame.image.load(BackgroundImagePath), window_size)
+        self.background_image.set_alpha(self.config.background_alpha)
 
         # Initialize video playback
         if self.video_enabled:
@@ -66,7 +66,7 @@ class KaraokerMakerGui:
         self.lyrics_drawer = LyricsDisplay(self.config, verses)
         if self.config.show_waveform:
             self.waveform = Waveform(
-                Audio_Path, Window_Width, Quarter_Window_Height)
+                Audio_Path, self.config.window_height, waveform_height)
 
         if self.show_lyrics_right_from_start:
             self.lyrics_drawer.update()
@@ -78,16 +78,18 @@ class KaraokerMakerGui:
             pygame.display.update()
             self.clock.tick(30)  # Adjust the fps for playback speed
 
+
     def update(self):
         self.current_time = pygame.mixer.music.get_pos() / 1000  # in seconds
 
     def draw(self):
-
-        # Reset the screen to black
-        self.screen.fill(Black)
-
+        # # Reset the screen to black
+        # self.screen.fill(Black)
         # Draw background
         self.screen.blit(self.background_image, (0, 0))  # Use (0, 0) to position it at the top-left corner
+
+        for button in self.buttons:
+            button.draw(self.screen)
 
         if self.show_lyrics:
             self.lyrics_drawer.draw(self.screen)
@@ -104,13 +106,16 @@ class KaraokerMakerGui:
             if event.type == QUIT:
                 self.running = False
             elif event.type == pygame.MOUSEBUTTONDOWN:
-                self.process_mouse_input(event.button)
+                self.process_mouse_input(event.button, event.pos)
             elif event.type == KEYDOWN:
                 self.process_key_input(event.key)
 
-    def process_mouse_input(self, button):
+    def process_mouse_input(self, button, position):
         if button == 1: # Leftclick
             self.advance_syllable()
+            for button in self.buttons:
+                button.check_click(position)
+
         elif button == 3: # Rightclick
             self.advance_verse()
         elif button == 4:
