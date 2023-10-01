@@ -9,7 +9,7 @@ from pygame.rect import Rect
 from Config import Config
 from Helper import *
 from Verse import Verse
-
+from pygame.font import Font
 import pygame
 
 
@@ -35,17 +35,16 @@ class LyricsDisplay(SurfaceObject):
     def __init__(self, config: Config, verses):
         super().__init__(config.window_width, config.window_height)
 
-        self.font = pygame.font.Font(config.font_path, config.font_size)
-        self.highlight_font = pygame.font.Font(config.highlight_font_path, config.highlight_font_size)
-        self.highlight_font_english = pygame.font.Font(config.highlight_font_path, config.font_size)
-
-        self.space_distance = 12
-        self.space_distance_english = 16
+        self.config = config
+        self.default_font = pygame.font.Font(self.config.font_path, self.config.font_size)
 
         self.verses = verses
-        self.verse_index = 0
-        self.current_verse = verses[0]
+        self.current_verse = None
+        self.verse_index = -1 # -1 means no verse visible
         self.syllable_index = -1 # -1 means no syllable is highlighted
+
+        # Debug options
+        # self.verse_index = 10
 
     def reset(self):
         """ Go to start of verse. """
@@ -61,6 +60,22 @@ class LyricsDisplay(SurfaceObject):
             return False
 
         self.current_verse: Verse = self.verses[self.verse_index]
+        
+        # Measure font size for this verse
+        self.romaji_width = measure_text(self.current_verse.romaji, self.default_font).width
+        self.english_width = measure_text(self.current_verse.english, self.default_font).width
+        # mean_width = 0.5 * (self.romaji_width + self.english_width)
+        # scale = self.config.window_width / mean_width
+        scale = 0.7 * self.config.window_width / max(self.romaji_width, self.english_width)
+        # scale = 1
+        print("Scale:", str(round(scale, 2)), "=", self.config.window_width, "/ max(", self.romaji_width,",", self.english_width, ")")
+        self.font_size = int(scale * self.config.font_size)
+        self.font = Font(self.config.font_path, self.font_size)
+        self.highlight_font = Font(self.config.highlight_font_path, int(1.1 * self.font_size))
+        self.highlight_font_english = Font(self.config.highlight_font_path, self.font_size)
+        
+        self.space_distance = 0.15 * self.font_size
+        self.space_distance_english = 0.2 * self.font_size
 
         return True
 
@@ -68,7 +83,7 @@ class LyricsDisplay(SurfaceObject):
         """ Goes to the next syllable or word. Returns false when song is complete. """
         self.syllable_index += 1
 
-        if self.syllable_index >= self.current_verse.syllable_count:
+        if not self.current_verse or self.syllable_index >= self.current_verse.syllable_count:
             return self.advance_verse()
 
         return True
@@ -76,9 +91,10 @@ class LyricsDisplay(SurfaceObject):
     def update(self):
 
         self.surface.fill(Transparent)
-        
-        highlighted_info = self.draw_japanese()
-        self.draw_english(highlighted_info)
+
+        if self.current_verse:
+            highlighted_info = self.draw_japanese()
+            self.draw_english(highlighted_info)
 
     def draw_japanese(self) -> SyllableInfo:
         """ Returns info of highlighted syllable. """
@@ -95,8 +111,7 @@ class LyricsDisplay(SurfaceObject):
                     index += 1
                 infos.append(WhitespaceInfo())
 
-        # Measure text (roundabout)
-        width = measure_text(''.join(self.current_verse.japanese_words), self.font).width
+        width = measure_text(self.current_verse.romaji, self.font).width
 
         x = self.half_width - (width + len(infos) * self.space_distance) / 2
         y = self.half_height
@@ -115,11 +130,11 @@ class LyricsDisplay(SurfaceObject):
     def draw_english(self, highlighted_info):
 
         # Measure text (roundabout)
-        rect = measure_text(
-            ''.join(self.current_verse.english_words), self.font)
-        x = self.half_width - (rect.width
-                                 + self.current_verse.english_word_count * self.space_distance_english) / 2
-        y = self.half_height + 80
+        width = measure_text(
+            self.current_verse.english, self.font).width
+        x = self.half_width - (width
+                               + self.current_verse.english_word_count * self.space_distance_english) / 2
+        y = self.half_height + self.font_size
 
         for index, word in enumerate(self.current_verse.english_words):
             color = White

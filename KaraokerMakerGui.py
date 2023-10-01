@@ -109,8 +109,10 @@ class KaraokerMakerGui:
                 self.process_key_input(event.key)
 
     def process_mouse_input(self, button):
-        if button == 1:
+        if button == 1: # Leftclick
             self.advance_syllable()
+        elif button == 3: # Rightclick
+            self.advance_verse()
         elif button == 4:
             # Mouse scroll up
             self.toggle_lyrics_visibility()
@@ -132,8 +134,16 @@ class KaraokerMakerGui:
             self.show_lyrics = True
             self.lyrics_drawer.advance_verse()
 
+    def advance_verse(self):
+        # Go one verse forward
+        self.show_lyrics = True
+        self.lyrics_drawer.advance_verse()
+
+        # Update lyrics_drawer
+        self.lyrics_drawer.update()
+
     def advance_syllable(self):
-        # Go one step forward
+        # Go one syllable forward
         self.show_lyrics = True
         self.lyrics_drawer.advance_syllable()
 

@@ -6,7 +6,7 @@ import pygame
 
 class SurfaceObject:
     """
-    Provides a surface with transparency that can be drawn to.
+    Provides a surface with transparency that can be drawn on.
     All you need to do is draw something on self.surface and call the draw method.
     """
 

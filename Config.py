@@ -56,7 +56,15 @@ class Config:
                              lambda self, value: self.value_by_name.update({"window_height": value}))   
     
     show_waveform = property(lambda self: self.value_by_name.get("show_waveform", False),
-                             lambda self, value: self.value_by_name.update({"show_waveform": value}))   
+                             lambda self, value: self.value_by_name.update({"show_waveform": value})) 
+      
+    background_alpha = property(lambda self: self.value_by_name.get("background_alpha", 128),
+                             lambda self, value: self.value_by_name.update({"background_alpha": value}))   
+    
+    # def create_property(self, name, default_value):
+    # """ Doesnt work because then the fields then return a property object instead of the value. """
+    #     return property(lambda self: self.value_by_name.get(name, default_value),
+    #                     lambda self, value: self.value_by_name.update({name: value}))
 
     highlight_font_size = property(lambda self: self.font_size + self.font_size_increment)
 
