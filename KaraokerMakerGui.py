@@ -5,7 +5,6 @@ import cv2
 import numpy as np
 from datetime import datetime
 from math import floor, ceil
-from JapaneseTerm import JapaneseTerm
 import os
 from os import path
 from Waveform import Waveform
@@ -17,8 +16,9 @@ Current_Directory = os.path.dirname(os.path.abspath(__file__))
 Audio_Path = path.join(Current_Directory, "The Cruel Angel's Thesis.mp3")
 Video_Path = path.join(Current_Directory, "Output.mp4")
 
-Window_Height = 600
-Window_Width = 1200
+Size = (1920, 1080)
+Window_Height = 1080
+Window_Width = 1920
 Half_Window_Height = Window_Height // 2  # Floor division
 Half_Window_Width = Window_Width // 2  # Floor division
 Quarter_Window_Height = Window_Height // 4
@@ -41,6 +41,7 @@ Play_Music = True
 # Play_Music = False
 Video_Enabled = False
 
+BackgroundImagePath = r"D:\Coding\KaraokeMaker\Background\Gang.jpg"
 
 class KaraokerMakerGui:
 
@@ -56,6 +57,8 @@ class KaraokerMakerGui:
         self.screen = pygame.display.set_mode(
             Window_Size)  # Set the window dimensions
         self.clock = pygame.time.Clock()
+
+        self.background_image = pygame.transform.scale(pygame.image.load(BackgroundImagePath), Size)
 
         # Initialize video playback
         if Video_Enabled:
@@ -86,6 +89,28 @@ class KaraokerMakerGui:
             self.draw()
             pygame.display.update()
             self.clock.tick(30)  # Adjust the fps for playback speed
+
+    def update(self):
+        self.current_time = pygame.mixer.music.get_pos() / 1000  # in seconds
+
+    def draw(self):
+
+        # Reset the screen to black
+        self.screen.fill(Black)
+
+        # Draw background
+        self.screen.blit(self.background_image, (0, 0))  # Use (0, 0) to position it at the top-left corner
+
+        if self.show_lyrics:
+            self.lyrics_drawer.draw(self.screen)
+
+        # Draw the waveform
+        if self.waveform_enabled:
+            self.waveform.draw(self.screen, max(0, self.current_time), 5)
+
+
+        if Video_Enabled:
+            self.draw_video_frame()
 
     def handle_events(self):
         for event in pygame.event.get():
@@ -125,24 +150,6 @@ class KaraokerMakerGui:
     # Disable lyrics visually
     def toggle_lyrics_visibility(self):
         self.show_lyrics = not self.show_lyrics
-
-    def update(self):
-        self.current_time = pygame.mixer.music.get_pos() / 1000  # in seconds
-
-    def draw(self):
-
-        # Reset the screen to black
-        self.screen.fill(Black)
-
-        if self.show_lyrics:
-            self.lyrics_drawer.draw(self.screen)
-
-        # Draw the waveform
-        if self.waveform_enabled:
-            self.waveform.draw(self.screen, max(0, self.current_time), 5)
-
-        if Video_Enabled:
-            self.draw_video_frame()
 
     def draw_video_frame(self):
         # Calculate the current frame index based on audio playback position

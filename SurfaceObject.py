@@ -12,8 +12,11 @@ class SurfaceObject:
 
     def __init__(self, surface_width, surface_height):
 
+        self.size = (surface_width, surface_height)
         self.width = surface_width
         self.height = surface_height
+        self.half_width = surface_width // 2
+        self.half_height = surface_height // 2
         self.surface = pygame.Surface(
             (surface_width, surface_height), pygame.SRCALPHA, 32).convert_alpha()
 

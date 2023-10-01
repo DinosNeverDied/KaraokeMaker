@@ -3,7 +3,6 @@ from Waveform import Transparent
 import pygame
 from pygame.locals import QUIT, KEYDOWN, K_SPACE, K_LEFT, K_RIGHT, K_DOWN, K_UP
 from math import floor, ceil
-from JapaneseTerm import JapaneseTerm
 import os
 from os import path
 from pygame.rect import Rect
@@ -11,18 +10,8 @@ from pygame.rect import Rect
 import pygame
 Current_Directory = os.path.dirname(os.path.abspath(__file__))
 
-Window_Height = 600
-Window_Width = 1200
-Half_Window_Height = Window_Height // 2  # Floor division
-Half_Window_Width = Window_Width // 2  # Floor division
-Quarter_Window_Height = Window_Height // 4
-Window_Size = (Window_Width, Window_Height)
-Sampling_Rate = 1000.0
-Transparent = (0, 0, 0, 0)
 White = (255, 255, 255)
-Blue = (0, 0, 255)
-Green = (0, 255, 0)
-Black = (0, 0, 0)
+
 Font_Path = path.join(Current_Directory, "NotoSans-Light.ttf")
 Big_Font_Path = path.join(Current_Directory, "NotoSans-Bold.ttf")
 Font = pygame.font.Font(Font_Path, 40)
@@ -83,14 +72,10 @@ class LyricsDisplay(SurfaceObject):
 
         return True
 
-    def update(self):
-
-        self.surface.fill(Transparent)
-
-        # Draw japanese syllables
-
+    def draw_japanese(self) -> SyllableInfo:
+        """ Returns info of highlighted syllable. """
         # Collect syllable information
-        highlighted_info = None
+        highlighted_info: SyllableInfo = None
         index = 0
         infos = []
         for translation in self.current_verse.translations:
@@ -105,8 +90,8 @@ class LyricsDisplay(SurfaceObject):
         # Measure text (roundabout)
         rect = measure_text(''.join(self.current_verse.japanese_words), Font)
         # x = 0
-        x = Half_Window_Width - (rect.width + len(infos) * SpaceDistance) / 2
-        y = Half_Window_Height
+        x = self.half_width - (rect.width + len(infos) * SpaceDistance) / 2
+        y = self.half_height
 
         # Iterate infos
         for info in infos:
@@ -129,14 +114,23 @@ class LyricsDisplay(SurfaceObject):
             self.surface.blit(text_surface, (pos_x, pos_y))
             x += rect.width + SpaceDistance
 
-        # Draw english words
+        return highlighted_info
+    
+    def update(self):
+
+        self.surface.fill(Transparent)
+
+        highlighted_info = self.draw_japanese()
+        self.draw_english(highlighted_info)
+
+    def draw_english(self, highlighted_info):
 
         # Measure text (roundabout)
         rect = measure_text(
             ''.join(self.current_verse.english_words), Font)
-        x = Half_Window_Width - (rect.width
+        x = self.half_width - (rect.width
                                  + self.current_verse.english_word_count * SpaceDistanceEnglish) / 2
-        y = Half_Window_Height + 80
+        y = self.half_height + 80
 
         for index, word in enumerate(self.current_verse.english_words):
             color = White
