@@ -9,6 +9,7 @@ from pygame.rect import Rect
 
 import pygame
 
+
 Current_Directory = os.path.dirname(os.path.abspath(__file__))
 Font_Directory = path.join(Current_Directory, "Font")
 

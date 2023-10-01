@@ -2,16 +2,9 @@ from pygame.locals import *
 import sys
 from moviepy.editor import *
 from moviepy.video.VideoClip import TextClip
-from moviepy.editor import VideoFileClip
 
 from KaraokerMakerGui import KaraokerMakerGui
-from CruelAngleThesisEnglish import Translation
 from CruelAngelThesisVerses import Verses
-
-# Constants
-Black_Video_Path = r"E:\Coding\KaraokeMaker\Black.mp4"
-Audio_Path = r"E:\Coding\KaraokeMaker\The Cruel Angel's Thesis.mp3"
-Video_Output_Path = r"E:\Coding\KaraokeMaker\Output.mp4"
 
 gui = KaraokerMakerGui(Verses)
 
@@ -28,9 +21,6 @@ def create_black_video(output_path, length_seconds):
     # Write the video to a file
     video.write_videofile(output_path, codec='libx264', fps=30)
 
-# create_black_video(Black_Video_Path, 30)
-
-
 class LyricsChunk:
 
     def __init__(self, lyrics, duration):
@@ -38,10 +28,10 @@ class LyricsChunk:
         self.duration = duration
 
 
-def create_lyrics_video(output_path, lyricsChunks: list[LyricsChunk]):
+def create_lyrics_video(audio_path, output_path, lyricsChunks: list[LyricsChunk]):
     # Initialize a list to hold text clips
     text_clips = []
-    audio = AudioFileClip(Audio_Path)
+    audio = AudioFileClip(audio_path)
 
     for chunk in lyricsChunks:
         # Create a text clip for each lyric
