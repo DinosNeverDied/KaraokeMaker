@@ -10,12 +10,7 @@ from os import path
 from Config import Config
 from Waveform import Waveform
 from LyricsDisplay import LyricsDisplay
-
-Transparent = (0, 0, 0, 0)
-White = (255, 255, 255)
-Blue = (0, 0, 255)
-Green = (0, 255, 0)
-Black = (0, 0, 0)
+from Helper import *
 
 class KaraokerMakerGui:
 
@@ -68,7 +63,7 @@ class KaraokerMakerGui:
 
         self.last_frame_index = -1  # Initialize to an invalid index
 
-        self.lyrics_drawer = LyricsDisplay(verses, Window_Width, Window_Height)
+        self.lyrics_drawer = LyricsDisplay(self.config, verses)
         if self.config.show_waveform:
             self.waveform = Waveform(
                 Audio_Path, Window_Width, Quarter_Window_Height)

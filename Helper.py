@@ -1,6 +1,12 @@
 from random import randint
 
 
+Transparent = (0, 0, 0, 0)
+White = (255, 255, 255)
+Blue = (0, 0, 255)
+Green = (0, 255, 0)
+Black = (0, 0, 0)
+
 # Function e.g.: lambda x: x % 2 == 0
 def find_index_where(list, function):
     for index, item in enumerate(list):

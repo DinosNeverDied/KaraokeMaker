@@ -6,29 +6,11 @@ from math import floor, ceil
 import os
 from os import path
 from pygame.rect import Rect
+from Config import Config
+from Helper import *
+from Verse import Verse
 
 import pygame
-
-
-Current_Directory = os.path.dirname(os.path.abspath(__file__))
-Font_Directory = path.join(Current_Directory, "Font")
-
-White = (255, 255, 255)
-Black = (22, 22, 22)
-
-FontSize = 40
-Highlight_Font_Size = 46
-# Outline_Font_Size = 44
-
-Font_Path = path.join(Font_Directory, "NotoSans-Light.ttf")
-Bold_Font_Path = path.join(Font_Directory, "NotoSans-Bold.ttf")
-Font = pygame.font.Font(Font_Path, FontSize)
-Highlight_Font = pygame.font.Font(Bold_Font_Path, Highlight_Font_Size)
-Highlight_Font_English = pygame.font.Font(Bold_Font_Path, FontSize)
-Outline_Font = pygame.font.Font(Bold_Font_Path, FontSize)
-
-SpaceDistance = 12
-SpaceDistanceEnglish = 16
 
 
 def measure_text(text, font) -> Rect:
@@ -37,19 +19,28 @@ def measure_text(text, font) -> Rect:
 
 
 class WhitespaceInfo:
+    """ Indicates that whitespace is needed where this occurs. """
     def __init__(self):
         pass
 
 
 class SyllableInfo:
+    """ Contains the syllable to render and the translation. """
     def __init__(self, syllable, translation):
         self.syllable = syllable
         self.translation = translation
 
 
 class LyricsDisplay(SurfaceObject):
-    def __init__(self, verses, width, height):
-        super().__init__(width, height)
+    def __init__(self, config: Config, verses):
+        super().__init__(config.window_width, config.window_height)
+
+        self.font = pygame.font.Font(config.font_path, config.font_size)
+        self.highlight_font = pygame.font.Font(config.highlight_font_path, config.highlight_font_size)
+        self.highlight_font_english = pygame.font.Font(config.highlight_font_path, config.font_size)
+
+        self.space_distance = 12
+        self.space_distance_english = 16
 
         self.verses = verses
         self.verse_index = 0
@@ -69,7 +60,7 @@ class LyricsDisplay(SurfaceObject):
         if self.verse_index >= len(self.verses):
             return False
 
-        self.current_verse = self.verses[self.verse_index]
+        self.current_verse: Verse = self.verses[self.verse_index]
 
         return True
 
@@ -81,6 +72,13 @@ class LyricsDisplay(SurfaceObject):
             return self.advance_verse()
 
         return True
+    
+    def update(self):
+
+        self.surface.fill(Transparent)
+        
+        highlighted_info = self.draw_japanese()
+        self.draw_english(highlighted_info)
 
     def draw_japanese(self) -> SyllableInfo:
         """ Returns info of highlighted syllable. """
@@ -98,36 +96,29 @@ class LyricsDisplay(SurfaceObject):
                 infos.append(WhitespaceInfo())
 
         # Measure text (roundabout)
-        rect = measure_text(''.join(self.current_verse.japanese_words), Font)
-        # x = 0
-        x = self.half_width - (rect.width + len(infos) * SpaceDistance) / 2
+        width = measure_text(''.join(self.current_verse.japanese_words), self.font).width
+
+        x = self.half_width - (width + len(infos) * self.space_distance) / 2
         y = self.half_height
 
         # Iterate infos
         for info in infos:
 
             if isinstance(info, WhitespaceInfo):
-                x += SpaceDistance
+                x += self.space_distance
             else:
-                rect = self.draw_text(info.syllable, x, y, Font, Highlight_Font, info.translation.color, info == highlighted_info)
-                x += rect.width + SpaceDistance
+                rect = self.draw_text(info.syllable, x, y, self.font, self.highlight_font, info.translation.color, info == highlighted_info)
+                x += rect.width + self.space_distance
 
         return highlighted_info
-    
-    def update(self):
-
-        self.surface.fill(Transparent)
-
-        highlighted_info = self.draw_japanese()
-        self.draw_english(highlighted_info)
 
     def draw_english(self, highlighted_info):
 
         # Measure text (roundabout)
         rect = measure_text(
-            ''.join(self.current_verse.english_words), Font)
+            ''.join(self.current_verse.english_words), self.font)
         x = self.half_width - (rect.width
-                                 + self.current_verse.english_word_count * SpaceDistanceEnglish) / 2
+                                 + self.current_verse.english_word_count * self.space_distance_english) / 2
         y = self.half_height + 80
 
         for index, word in enumerate(self.current_verse.english_words):
@@ -139,9 +130,9 @@ class LyricsDisplay(SurfaceObject):
             else:
                 translation = None
 
-            rect = self.draw_text(word, x, y, Font, Highlight_Font_English, color, highlighted_info and highlighted_info.translation == translation)
+            rect = self.draw_text(word, x, y, self.font, self.highlight_font_english, color, highlighted_info and highlighted_info.translation == translation)
 
-            x += rect.width + SpaceDistanceEnglish
+            x += rect.width + self.space_distance_english
         
     def draw_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Rect:
         """ Draws a text at the specified position. Returns the size (of the non-highlighted font). """
@@ -169,10 +160,8 @@ class LyricsDisplay(SurfaceObject):
         self.surface.blit(outline_surface, (x, y + outline_size))
         self.surface.blit(outline_surface, (x, y - outline_size))
 
+        # Draw fill
         self.surface.blit(surface, (x, y))
-
-
-
 
         return rect
 
