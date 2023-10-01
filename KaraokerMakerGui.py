@@ -16,7 +16,6 @@ Current_Directory = os.path.dirname(os.path.abspath(__file__))
 Audio_Path = path.join(Current_Directory, "The Cruel Angel's Thesis.mp3")
 Video_Path = path.join(Current_Directory, "Output.mp4")
 
-Size = (1920, 1080)
 Window_Height = 1080
 Window_Width = 1920
 Half_Window_Height = Window_Height // 2  # Floor division
@@ -29,11 +28,6 @@ White = (255, 255, 255)
 Blue = (0, 0, 255)
 Green = (0, 255, 0)
 Black = (0, 0, 0)
-Font_Path = path.join(Current_Directory, "NotoSans-Regular.ttf")
-# Big_Font_Path = path.join(Current_Directory, "NotoSans-Regular.ttf")
-Font = pygame.font.Font(Font_Path, 40)
-BigFont = pygame.font.Font(Font_Path, 52)
-# BigFont.set_bold(True)
 
 Volume = 0.5
 # Volume = 0
@@ -41,7 +35,7 @@ Play_Music = True
 # Play_Music = False
 Video_Enabled = False
 
-BackgroundImagePath = r"D:\Coding\KaraokeMaker\Background\Gang.jpg"
+BackgroundImagePath = path.join(Current_Directory, r"Background\Gang.jpg")
 
 class KaraokerMakerGui:
 
@@ -58,7 +52,8 @@ class KaraokerMakerGui:
             Window_Size)  # Set the window dimensions
         self.clock = pygame.time.Clock()
 
-        self.background_image = pygame.transform.scale(pygame.image.load(BackgroundImagePath), Size)
+        self.background_image = pygame.transform.scale(pygame.image.load(BackgroundImagePath), Window_Size)
+        self.background_image.set_alpha(128)
 
         # Initialize video playback
         if Video_Enabled:
@@ -108,7 +103,6 @@ class KaraokerMakerGui:
         if self.waveform_enabled:
             self.waveform.draw(self.screen, max(0, self.current_time), 5)
 
-
         if Video_Enabled:
             self.draw_video_frame()
 
@@ -117,27 +111,33 @@ class KaraokerMakerGui:
             if event.type == QUIT:
                 self.running = False
             elif event.type == pygame.MOUSEBUTTONDOWN:
-                if event.button == 1:
-                    self.advance_syllable()
-                if event.button == 4:
-                    # Mouse scroll up
-                    self.toggle_lyrics_visibility()
-                    # self.lyrics_drawer.advance_verse()
-                elif event.button == 5:
-                    # Mouse scroll down
-                    self.advance_syllable()
+                self.process_mouse_input(event.button)
             elif event.type == KEYDOWN:
-                if event.key == K_LEFT:
-                    # Reset
-                    self.lyrics_drawer.reset()
-                if event.key == K_RIGHT:
-                    self.advance_syllable()
-                if event.key == K_DOWN:
-                    self.toggle_lyrics_visibility()
-                if event.key == K_UP:
-                    # Go to next line immediatly
-                    self.show_lyrics = True
-                    self.lyrics_drawer.advance_verse()
+                self.process_key_input(event.key)
+
+    def process_mouse_input(self, button):
+        if button == 1:
+            self.advance_syllable()
+        elif button == 4:
+            # Mouse scroll up
+            self.toggle_lyrics_visibility()
+            # self.lyrics_drawer.advance_verse()
+        elif button == 5:
+            # Mouse scroll down
+            self.advance_syllable()
+
+    def process_key_input(self, key):
+        if key == K_LEFT:
+            # Reset
+            self.lyrics_drawer.reset()
+        if key == K_RIGHT:
+            self.advance_syllable()
+        if key == K_DOWN:
+            self.toggle_lyrics_visibility()
+        if key == K_UP:
+            # Go to next line immediatly
+            self.show_lyrics = True
+            self.lyrics_drawer.advance_verse()
 
     def advance_syllable(self):
         # Go one step forward

@@ -8,15 +8,24 @@ from os import path
 from pygame.rect import Rect
 
 import pygame
+
 Current_Directory = os.path.dirname(os.path.abspath(__file__))
+Font_Directory = path.join(Current_Directory, "Font")
 
 White = (255, 255, 255)
+Black = (22, 22, 22)
 
-Font_Path = path.join(Current_Directory, "NotoSans-Light.ttf")
-Big_Font_Path = path.join(Current_Directory, "NotoSans-Bold.ttf")
-Font = pygame.font.Font(Font_Path, 40)
-BigFont = pygame.font.Font(Big_Font_Path, 46)
-BigFontEnglish = pygame.font.Font(Big_Font_Path, 40)
+FontSize = 40
+Highlight_Font_Size = 46
+# Outline_Font_Size = 44
+
+Font_Path = path.join(Font_Directory, "NotoSans-Light.ttf")
+Bold_Font_Path = path.join(Font_Directory, "NotoSans-Bold.ttf")
+Font = pygame.font.Font(Font_Path, FontSize)
+Highlight_Font = pygame.font.Font(Bold_Font_Path, Highlight_Font_Size)
+Highlight_Font_English = pygame.font.Font(Bold_Font_Path, FontSize)
+Outline_Font = pygame.font.Font(Bold_Font_Path, FontSize)
+
 SpaceDistance = 12
 SpaceDistanceEnglish = 16
 
@@ -44,7 +53,7 @@ class LyricsDisplay(SurfaceObject):
         self.verses = verses
         self.verse_index = 0
         self.current_verse = verses[0]
-        self.syllable_index = 0
+        self.syllable_index = -1 # -1 means no syllable is highlighted
 
     def reset(self):
         """ Go to start of verse. """
@@ -54,7 +63,7 @@ class LyricsDisplay(SurfaceObject):
         """ When certain key is press, advanced to the next line in lyrics.
         Returns false when song is complete. """
         self.verse_index += 1
-        self.syllable_index = 0
+        self.syllable_index = -1
 
         if self.verse_index >= len(self.verses):
             return False
@@ -98,21 +107,9 @@ class LyricsDisplay(SurfaceObject):
 
             if isinstance(info, WhitespaceInfo):
                 x += SpaceDistance
-                continue
-
-            text_surface = Font.render(
-                info.syllable, True, info.translation.color)
-            rect = text_surface.get_rect()
-            (pos_x, pos_y) = (x, y)
-            if info == highlighted_info:
-                # Draw current syllable bigger
-                text_surface = BigFont.render(
-                    info.syllable, True, info.translation.color)
-                big_rect = text_surface.get_rect()
-                pos_x += (rect.width - big_rect.width) / 2.0
-                pos_y += (rect.height - big_rect.height) / 1.6
-            self.surface.blit(text_surface, (pos_x, pos_y))
-            x += rect.width + SpaceDistance
+            else:
+                rect = self.draw_text(info.syllable, x, y, Font, Highlight_Font, info.translation.color, info == highlighted_info)
+                x += rect.width + SpaceDistance
 
         return highlighted_info
     
@@ -140,15 +137,41 @@ class LyricsDisplay(SurfaceObject):
                     break
             else:
                 translation = None
-            text_surface = Font.render(word, True, color)
-            rect = text_surface.get_rect()
-            (pos_x, pos_y) = (x, y)
-            if translation == highlighted_info.translation:
-                # Draw current word bigger
-                text_surface = BigFontEnglish.render(
-                    word, True, color)
-                big_rect = text_surface.get_rect()
-                pos_x += (rect.width - big_rect.width) / 2.0
-                pos_y += (rect.height - big_rect.height) / 1.6
-            self.surface.blit(text_surface, (pos_x, pos_y))
+
+            rect = self.draw_text(word, x, y, Font, Highlight_Font_English, color, highlighted_info and highlighted_info.translation == translation)
+
             x += rect.width + SpaceDistanceEnglish
+        
+    def draw_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Rect:
+        """ Draws a text at the specified position. Returns the size (of the non-highlighted font). """
+        # Always render non-highlighted font to get its size
+        surface = font.render(text, True, color)
+        rect = surface.get_rect()
+
+        if draw_highlighted:
+            # Override surface but not rect
+            surface = highlighted_font.render(text, True, color)
+            font = highlighted_font
+            big_rect = surface.get_rect()
+            x += (rect.width - big_rect.width) / 2.0
+            y += (rect.height - big_rect.height) / 1.6
+
+        # Draw outline
+        outline_size = 2 # Cannot be bigger than 2, then this hack doesnt work anymore
+        outline_surface = font.render(text, True, Black)
+        self.surface.blit(outline_surface, (x + outline_size, y + outline_size))
+        self.surface.blit(outline_surface, (x - outline_size, y + outline_size))
+        self.surface.blit(outline_surface, (x + outline_size, y - outline_size))
+        self.surface.blit(outline_surface, (x - outline_size, y - outline_size))
+        self.surface.blit(outline_surface, (x + outline_size, y))
+        self.surface.blit(outline_surface, (x - outline_size, y))
+        self.surface.blit(outline_surface, (x, y + outline_size))
+        self.surface.blit(outline_surface, (x, y - outline_size))
+
+        self.surface.blit(surface, (x, y))
+
+
+
+
+        return rect
+
