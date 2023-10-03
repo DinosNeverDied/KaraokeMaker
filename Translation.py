@@ -2,7 +2,8 @@
 from WordType import WordType
 from Helper import *
 import kysplitter
-
+import math
+from colorsys import rgb_to_hsv, hsv_to_rgb
 
 # Vibrant and natural-inspired colors
 White = (255, 255, 255)
@@ -46,7 +47,7 @@ Chōonpu_By_Vowels = {
     ("i", "i"): "ī",
     ("o", "o"): "ō",
     ("u", "u"): "ū",
-    ("e", "i"): "ē",
+    # ("e", "i"): "ē", # Does not work for unmei
     ("o", "u"): "ō"
 }
 
@@ -167,6 +168,36 @@ ColorByWord = {
     "nara": (0, 255, 0),  # Conditional Particle (Green)
 }
 
+def get_distanced_color(word, color, color_to_dissociate, min_distance):
+    """
+    input_color = (255, 240, 240)
+    color_to_distance_from = (255, 255, 255)
+    desired_distance = 100
+    """
+
+    # (hue, sat, val) = rgb_to_hsv(color)
+
+    # new_color = hsv_to_rgb(hue, sat, val)
+    # return new_color
+
+    if min_distance == 0:
+        return color
+    
+    r1, g1, b1 = color
+    r2, g2, b2 = color_to_dissociate
+
+    color_distance = max(1, abs(r1 - r2) + abs(g1 - g2) + abs(b1 - b2) )
+
+    if color_distance < min_distance:
+        delta = min_distance - color_distance
+        delta_third = delta / 3.0
+        new_color = (int(r1 - delta_third),
+                     int(g1 - delta_third),
+                     int(b1 - delta_third))
+        return new_color
+    
+    return color
+
 class Translation:
     def __init__(self,
                  japanese_punctuated: str,
@@ -194,7 +225,11 @@ class Translation:
             self.indexes_in_english_sentence = indexes_in_english_sentence
 
         # Get color by word or use white
-        self.color = ColorByWord.get(self.japanese, White)
+        color = ColorByWord.get(self.japanese, White)
+        # self.color = get_distanced_color(self.japanese, color, White, 0)
+        self.color = get_distanced_color(self.japanese, color, White, 200)
+        if color != self.color:
+            print(color,"=>",self.color)
         # self.word_type = word_type
         # self.color = ColorByWordType[word_type]
 
