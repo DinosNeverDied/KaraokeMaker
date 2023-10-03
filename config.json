@@ -1,8 +1,8 @@
 {
     "sound_enabled": true,
     "show_waveform": false,
-    "font_size": 42,
-    "font_size_increment": 6,
+    "font_size": 100,
+    "font_size_highlight_multiplier": 1.1,
     "font_path": "Font/NotoSans-Light.ttf",
     "highlight_font_path": "Font/NotoSans-Bold.ttf",
     "audio_path": "The Cruel Angel's Thesis.mp3",
@@ -11,5 +11,10 @@
     "volume": 0.5,
     "window_width": 1920,
     "window_height": 1080,
-    "background_alpha": 92
+    "background_alpha": 92,
+    "lyrics_screen_width": 0.7,
+    "distance_between_lines_multiplier": 1.1,
+    "space_distance_multiplier": 0.15,
+    "space_distance_english_multiplier": 0.2,
+    "dummy_wegen-Komma": false
 }

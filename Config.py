@@ -10,7 +10,7 @@ class PropertyMeta(type):
             def setter(self, value, name=name):
                 self.value_by_name[name] = value
             
-            dictionary[name] = property(getter, setter)
+            dictionary[name] = property(getter, setter) 
         return super(PropertyMeta, _class).__new__(_class, name, bases, dictionary)
 
 class Config(metaclass=PropertyMeta):
@@ -24,12 +24,19 @@ class Config(metaclass=PropertyMeta):
         "volume": 0.5,
         "sound_enabled": True,
         "font_size": 40,
-        "font_size_increment": 6,
+        "font_size_highlight_multiplier": 1.1,
         "window_width": 1920,
         "window_height": 1080,
         "show_waveform": False,
         "background_alpha": 128,
+        "lyrics_screen_width": 0.7, # 1 = full width
+        "space_distance_multiplier": 0.15,
+        "space_distance_english_multiplier": 0.2,
+        "distance_between_lines_multiplier": 1.1,
     }
+
+    # Composited properties
+    # highlight_font_size = property(lambda self: self.font_size + self.font_size_increment)
 
     def __init__(self, json_path):
         self.json_path = json_path
@@ -48,8 +55,6 @@ class Config(metaclass=PropertyMeta):
     def save(self):
         with open(self.json_path, 'w') as file:
             json.dump(self.value_by_name, file, indent=4)
- 
-    highlight_font_size = property(lambda self: self.font_size + self.font_size_increment)
 
 
 

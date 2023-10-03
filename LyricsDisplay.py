@@ -31,12 +31,14 @@ class SyllableInfo:
         self.translation = translation
 
 
+Default_Font_Size = 50
+
 class LyricsDisplay(SurfaceObject):
     def __init__(self, config: Config, verses):
         super().__init__(config.window_width, config.window_height)
 
         self.config = config
-        self.default_font = pygame.font.Font(self.config.font_path, self.config.font_size)
+        self.default_font = pygame.font.Font(self.config.font_path, Default_Font_Size)
 
         self.verses = verses
         self.current_verse = None
@@ -66,16 +68,17 @@ class LyricsDisplay(SurfaceObject):
         self.english_width = measure_text(self.current_verse.english, self.default_font).width
         # mean_width = 0.5 * (self.romaji_width + self.english_width)
         # scale = self.config.window_width / mean_width
-        scale = 0.7 * self.config.window_width / max(self.romaji_width, self.english_width)
+        scale = self.config.lyrics_screen_width * self.config.window_width / max(self.romaji_width, self.english_width)
         # scale = 1
-        print("Scale:", str(round(scale, 2)), "=", self.config.window_width, "/ max(", self.romaji_width,",", self.english_width, ")")
-        self.font_size = int(scale * self.config.font_size)
+        # print("Scale:", str(round(scale, 2)), "=", self.config.window_width, "/ max(", self.romaji_width,",", self.english_width, ")")
+        self.font_size = int(scale * Default_Font_Size)
         self.font = Font(self.config.font_path, self.font_size)
-        self.highlight_font = Font(self.config.highlight_font_path, int(1.1 * self.font_size))
+        self.highlight_font = Font(self.config.highlight_font_path,
+                                   int(self.config.font_size_highlight_multiplier * self.font_size))
         self.highlight_font_english = Font(self.config.highlight_font_path, self.font_size)
         
-        self.space_distance = 0.15 * self.font_size
-        self.space_distance_english = 0.2 * self.font_size
+        self.space_distance = self.config.space_distance_multiplier * self.font_size
+        self.space_distance_english = self.config.space_distance_english_multiplier * self.font_size
 
         return True
 
@@ -134,7 +137,7 @@ class LyricsDisplay(SurfaceObject):
             self.current_verse.english, self.font).width
         x = self.half_width - (width
                                + self.current_verse.english_word_count * self.space_distance_english) / 2
-        y = self.half_height + self.font_size
+        y = self.half_height + self.config.distance_between_lines_multiplier * self.font_size
 
         for index, word in enumerate(self.current_verse.english_words):
             color = White
