@@ -76,11 +76,10 @@ class KaraokerMakerGui:
 
         # Setup waveform
         if self.config.show_waveform:
-            self.waveform = Waveform(
-                Audio_Path, self.config.window_height, waveform_height)
+            self.waveform = Waveform(self.screen, self.config, Audio_Path, 5)
 
         # Setup lyrics drawer
-        self.lyrics_drawer = LyricsDisplay(self.config, self.verses)
+        self.lyrics_drawer = LyricsDisplay(self.screen, self.config, self.verses)
         if self.show_lyrics_right_from_start:
             self.lyrics_drawer.update()
 
@@ -110,11 +109,12 @@ class KaraokerMakerGui:
 
         # Draw lyrics
         if self.show_lyrics:
-            self.lyrics_drawer.draw(self.screen)
+            self.lyrics_drawer.draw()
 
         # Draw the waveform
         if self.config.show_waveform:
-            self.waveform.draw(self.screen, max(0, self.current_time), 5)
+            self.waveform.update(self.current_time)
+            self.waveform.draw((0, self.config.window_height - self.waveform.height))
 
         # Draw video
         if self.video_enabled:
@@ -175,6 +175,8 @@ class KaraokerMakerGui:
         # Go one syllable forward
         self.show_lyrics = True
         self.lyrics_drawer.advance_syllable()
+        
+        self.waveform.marker_times.append(self.current_time)
 
         # Update lyrics_drawer
         self.lyrics_drawer.update()

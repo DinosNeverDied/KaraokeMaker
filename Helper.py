@@ -4,6 +4,7 @@ from random import randint
 Transparent = (0, 0, 0, 0)
 White = (255, 255, 255)
 Light = (222, 222, 222)
+Gray = (128, 128, 128)
 Blue = (0, 0, 255)
 Green = (0, 255, 0)
 Dark = (22, 22, 22)

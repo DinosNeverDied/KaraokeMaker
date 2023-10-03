@@ -34,8 +34,8 @@ class SyllableInfo:
 Default_Font_Size = 50
 
 class LyricsDisplay(SurfaceObject):
-    def __init__(self, config: Config, verses):
-        super().__init__(config.window_width, config.window_height)
+    def __init__(self, screen, config: Config, verses):
+        super().__init__(screen, config.window_width, config.window_height)
 
         self.config = config
         self.default_font = pygame.font.Font(self.config.font_path, Default_Font_Size)

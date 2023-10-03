@@ -1,6 +1,6 @@
 {
     "sound_enabled": true,
-    "show_waveform": false,
+    "show_waveform": true,
     "font_size": 100,
     "font_size_highlight_multiplier": 1.1,
     "font_path": "Font/NotoSans-Light.ttf",
@@ -8,7 +8,7 @@
     "audio_path": "The Cruel Angel's Thesis.mp3",
     "video_output_path": "Output.mp4",
     "background_image_path": "Background/Gang.jpg",
-    "volume": 0.5,
+    "volume": 0.1,
     "window_width": 1920,
     "window_height": 1080,
     "background_alpha": 92,
