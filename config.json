@@ -1,7 +1,7 @@
 {
     "sound_enabled": true,
     "show_waveform": true,
-    "font_size": 100,
+    "max_unhighlighted_font_size": 100,
     "font_size_highlight_multiplier": 1.1,
     "font_path": "Font/NotoSans-Light.ttf",
     "highlight_font_path": "Font/NotoSans-Bold.ttf",
@@ -16,5 +16,8 @@
     "distance_between_lines_multiplier": 1.1,
     "space_distance_multiplier": 0.15,
     "space_distance_english_multiplier": 0.2,
-    "dummy_wegen-Komma": false
+    "immediatly_show_lyrics": true,
+    "color_distance_from_white": true,
+
+    "Dummy_wegen_Komma": false
 }

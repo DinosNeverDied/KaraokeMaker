@@ -24,6 +24,7 @@ class KaraokerMakerGui:
         self.show_lyrics = True
         self.running = True
         self.video_enabled = False
+        self.current_time = 0
 
         pygame.init()
         pygame.mixer.init()
@@ -139,10 +140,13 @@ class KaraokerMakerGui:
 
         elif button == 3: # Rightclick
             self.advance_verse()
+        # elif button == 4:
+        #     # Mouse scroll up
+        #     self.toggle_lyrics_visibility()
+        #     # self.lyrics_drawer.advance_verse()
         elif button == 4:
             # Mouse scroll up
-            self.toggle_lyrics_visibility()
-            # self.lyrics_drawer.advance_verse()
+            self.retreat_syllable()
         elif button == 5:
             # Mouse scroll down
             self.advance_syllable()
@@ -171,11 +175,23 @@ class KaraokerMakerGui:
         # Update lyrics_drawer
         self.lyrics_drawer.update()
 
+    def retreat_syllable(self):
+        # Go one syllable backward
+        self.show_lyrics = True
+        self.lyrics_drawer.retreat_syllable()
+
+        # To do (markers but be conencted to verses I guess)
+        # if self.waveform.marker_times:
+        #     self.waveform.marker_times.pop()
+
+        # Update lyrics_drawer
+        self.lyrics_drawer.update()
+
     def advance_syllable(self):
         # Go one syllable forward
         self.show_lyrics = True
         self.lyrics_drawer.advance_syllable()
-        
+
         self.waveform.marker_times.append(self.current_time)
 
         # Update lyrics_drawer

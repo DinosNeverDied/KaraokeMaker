@@ -33,6 +33,10 @@ class Config(metaclass=PropertyMeta):
         "space_distance_multiplier": 0.15,
         "space_distance_english_multiplier": 0.2,
         "distance_between_lines_multiplier": 1.1,
+        "immediatly_show_lyrics": True,
+        "color_distance_from_white": True,
+        "max_unhighlighted_font_size": 100,
+
     }
 
     # Composited properties

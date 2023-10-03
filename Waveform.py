@@ -27,7 +27,7 @@ class Waveform(SurfaceObject):
         self.sample_count = len(self.amplitudes)
         self.color_waveform = Light
         self.color_cursor = (255, 55, 55)
-        self.color_marker = Gray
+        self.color_marker = Dark
         self.last_background_draw_time = -1
 
         # Can improve performance by searching an optimal pixel format

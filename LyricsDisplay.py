@@ -45,6 +45,8 @@ class LyricsDisplay(SurfaceObject):
         self.verse_index = -1 # -1 means no verse visible
         self.syllable_index = -1 # -1 means no syllable is highlighted
 
+        if config.immediatly_show_lyrics:
+            self.advance_verse()
         # Debug options
         # self.verse_index = 10
 
@@ -52,17 +54,42 @@ class LyricsDisplay(SurfaceObject):
         """ Go to start of verse. """
         self.syllable_index = 0
 
-    def advance_verse(self):
-        """ When certain key is press, advanced to the next line in lyrics.
-        Returns false when song is complete. """
-        self.verse_index += 1
-        self.syllable_index = -1
+    def retreat_verse(self):
+        """ Retreat to the last line in lyrics.
+        Returns false when song is already at start. """
 
+        # Is song already at start?
+        if self.verse_index < 0:
+            self.current_verse = None
+            return False
+        
+        self.verse_index -= 1
+
+        if self.verse_index < 0:
+            self.current_verse = None
+            return False
+        
+        self.current_verse: Verse = self.verses[self.verse_index]
+        self.syllable_index = self.current_verse.syllable_count
+        self.setup_verse()
+        return True
+    
+    def advance_verse(self):
+        """ Advance to the next line in lyrics.
+        Returns false when song is already at end. """
+        self.verse_index += 1
+        # Is song at end?
         if self.verse_index >= len(self.verses):
             return False
 
         self.current_verse: Verse = self.verses[self.verse_index]
-        
+        self.syllable_index = -1
+
+        self.setup_verse()
+        return True
+
+    def setup_verse(self):
+        print("Verse:", self.verse_index)    
         # Measure font size for this verse
         self.romaji_width = measure_text(self.current_verse.romaji, self.default_font).width
         self.english_width = measure_text(self.current_verse.english, self.default_font).width
@@ -71,7 +98,7 @@ class LyricsDisplay(SurfaceObject):
         scale = self.config.lyrics_screen_width * self.config.window_width / max(self.romaji_width, self.english_width)
         # scale = 1
         # print("Scale:", str(round(scale, 2)), "=", self.config.window_width, "/ max(", self.romaji_width,",", self.english_width, ")")
-        self.font_size = int(scale * Default_Font_Size)
+        self.font_size = min(self.config.max_unhighlighted_font_size, int(scale * Default_Font_Size))
         self.font = Font(self.config.font_path, self.font_size)
         self.highlight_font = Font(self.config.highlight_font_path,
                                    int(self.config.font_size_highlight_multiplier * self.font_size))
@@ -80,17 +107,29 @@ class LyricsDisplay(SurfaceObject):
         self.space_distance = self.config.space_distance_multiplier * self.font_size
         self.space_distance_english = self.config.space_distance_english_multiplier * self.font_size
 
-        return True
+    def retreat_syllable(self):
+        """ Goes to the last syllable or word. Returns false when song is already at start."""
 
+        if self.syllable_index < 0:
+            return self.retreat_verse()
+        
+        self.syllable_index -= 1
+
+        if self.syllable_index < 0:
+            return self.retreat_verse()
+
+        return True
+    
     def advance_syllable(self):
-        """ Goes to the next syllable or word. Returns false when song is complete. """
+        """ Goes to the next syllable or word. Returns false when song is already at end. """
         self.syllable_index += 1
 
+        # current_verse may be None at start
         if not self.current_verse or self.syllable_index >= self.current_verse.syllable_count:
             return self.advance_verse()
 
         return True
-    
+      
     def update(self):
 
         self.surface.fill(Transparent)
