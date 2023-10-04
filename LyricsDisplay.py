@@ -74,6 +74,11 @@ class LyricsDisplay(SurfaceObject):
         self.setup_verse()
         return True
     
+    def update_config(self, config):
+        self.config = config
+        self.setup_verse()
+        self.update()
+
     def advance_verse(self):
         """ Advance to the next line in lyrics.
         Returns false when song is already at end. """
@@ -89,7 +94,8 @@ class LyricsDisplay(SurfaceObject):
         return True
 
     def setup_verse(self):
-        print("Verse:", self.verse_index)    
+        """ Sets up all configuration for the current_verse. """
+        # print("Verse:", self.verse_index)    
         # Measure font size for this verse
         self.romaji_width = measure_text(self.current_verse.romaji, self.default_font).width
         self.english_width = measure_text(self.current_verse.english, self.default_font).width
