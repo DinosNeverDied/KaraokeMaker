@@ -27,7 +27,7 @@ class Config(metaclass=PropertyMeta):
         "font_size_highlight_multiplier": 1.1,
         "window_width": 1920,
         "window_height": 1080,
-        "show_waveform": False,
+        "waveform_enabled": False,
         "background_alpha": 128,
         "lyrics_screen_width": 0.7, # 1 = full width
         "space_distance_multiplier": 0.15,
@@ -36,6 +36,7 @@ class Config(metaclass=PropertyMeta):
         "immediatly_show_lyrics": True,
         "color_distance_from_white": True,
         "max_unhighlighted_font_size": 100,
+        "lyrics_drawing_height_portion": 0.7
 
     }
 

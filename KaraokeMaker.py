@@ -58,6 +58,10 @@ class KaraokerMaker:
 
     def mute_or_unmute(self):
         if self.button_mute.text == "Unmute":
+            print("Pos", pygame.mixer.music.get_pos())
+            # Start playing if not started yet
+            if pygame.mixer.music.get_pos() == -1:
+                pygame.mixer.music.play()
             self.config.sound_enabled = True
             self.button_mute.text = "Mute"
         else:
@@ -92,7 +96,7 @@ class KaraokerMaker:
         self.set_volume()
 
         # Setup waveform
-        if self.config.show_waveform:
+        if self.config.waveform_enabled:
             self.waveform = Waveform(self.screen, self.config, audio_path, 5)
 
         # Setup lyrics drawer
@@ -152,7 +156,7 @@ class KaraokerMaker:
             self.lyrics_display.draw()
 
         # Draw the waveform
-        if self.config.show_waveform:
+        if self.config.waveform_enabled:
             self.waveform.update(self.current_time)
             self.waveform.draw((0, self.config.window_height - self.waveform.height))
 
@@ -231,7 +235,8 @@ class KaraokerMaker:
         self.show_lyrics = True
         self.lyrics_display.advance_syllable()
 
-        self.waveform.marker_times.append(self.current_time)
+        if self.config.waveform_enabled:
+            self.waveform.marker_times.append(self.current_time)
 
         # Update lyrics_drawer
         self.lyrics_display.update()

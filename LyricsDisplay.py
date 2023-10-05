@@ -11,7 +11,7 @@ from Helper import *
 from Verse import Verse
 from pygame.font import Font
 import pygame
-
+from Translation import Translation
 
 def measure_text(text, font) -> Rect:
     surface = font.render(text, True, White)
@@ -26,7 +26,7 @@ class WhitespaceInfo:
 
 class SyllableInfo:
     """ Contains the syllable to render and the translation. """
-    def __init__(self, syllable, translation):
+    def __init__(self, syllable: str, translation: Translation):
         self.syllable = syllable
         self.translation = translation
 
@@ -44,6 +44,13 @@ class LyricsDisplay(SurfaceObject):
         self.current_verse = None
         self.verse_index = -1 # -1 means no verse visible
         self.syllable_index = -1 # -1 means no syllable is highlighted
+
+        self.japanese_width = 0
+        self.japanese_center = 0
+        self.english_width = 0
+        self.english_center = 0
+    
+        self.update_drawing_height()
 
         if config.immediatly_show_lyrics:
             self.advance_verse()
@@ -74,8 +81,12 @@ class LyricsDisplay(SurfaceObject):
         self.setup_verse()
         return True
     
+    def update_drawing_height(self):
+        self.drawing_height = self.config.lyrics_drawing_height_portion * self.height
+
     def update_config(self, config):
         self.config = config
+        self.update_drawing_height()
         self.setup_verse()
         self.update()
 
@@ -93,23 +104,29 @@ class LyricsDisplay(SurfaceObject):
         self.setup_verse()
         return True
 
+
     def setup_verse(self):
-        """ Sets up all configuration for the current_verse. """
+        """ Sets up all configuration (scaling, spacing) for the current verse. """
         # print("Verse:", self.verse_index)    
+
         # Measure font size for this verse
-        self.romaji_width = measure_text(self.current_verse.romaji, self.default_font).width
-        self.english_width = measure_text(self.current_verse.english, self.default_font).width
-        # mean_width = 0.5 * (self.romaji_width + self.english_width)
-        # scale = self.config.window_width / mean_width
-        scale = self.config.lyrics_screen_width * self.config.window_width / max(self.romaji_width, self.english_width)
-        # scale = 1
-        # print("Scale:", str(round(scale, 2)), "=", self.config.window_width, "/ max(", self.romaji_width,",", self.english_width, ")")
+        # Space
+        default_font_size = self.default_font.get_height()
+        total_space_distance_romaji = self.current_verse.japanese_word_count * self.config.space_distance_multiplier * default_font_size
+        total_space_distance_english = self.current_verse.english_word_count * self.config.space_distance_english_multiplier * default_font_size
+        # Total
+        self.romaji_width = measure_text(self.current_verse.romaji, self.default_font).width + total_space_distance_romaji
+        self.japanese_width = measure_text(self.current_verse.english, self.default_font).width + total_space_distance_english
+
+
+        # The scaling is determined based on the max width of english or romaji text
+        scale = self.config.lyrics_screen_width * self.config.window_width / max(self.romaji_width, self.japanese_width) # Watashi dake wo... self.romaji_width = 814
         self.font_size = min(self.config.max_unhighlighted_font_size, int(scale * Default_Font_Size))
         self.font = Font(self.config.font_path, self.font_size)
         self.highlight_font = Font(self.config.highlight_font_path,
                                    int(self.config.font_size_highlight_multiplier * self.font_size))
         self.highlight_font_english = Font(self.config.highlight_font_path, self.font_size)
-        
+
         self.space_distance = self.config.space_distance_multiplier * self.font_size
         self.space_distance_english = self.config.space_distance_english_multiplier * self.font_size
 
@@ -137,14 +154,14 @@ class LyricsDisplay(SurfaceObject):
         return True
       
     def update(self):
-
+        """ Resets the surface and draws japanese and english lyrics to it. """
         self.surface.fill(Transparent)
 
         if self.current_verse:
             highlighted_info = self.draw_japanese()
             self.draw_english(highlighted_info)
 
-    def draw_japanese(self) -> SyllableInfo:
+    def draw_japanese(self) -> Translation:
         """ Returns info of highlighted syllable. """
         # Collect syllable information
         highlighted_info: SyllableInfo = None
@@ -162,7 +179,9 @@ class LyricsDisplay(SurfaceObject):
         width = measure_text(self.current_verse.romaji, self.font).width
 
         x = self.half_width - (width + len(infos) * self.space_distance) / 2
-        y = self.half_height
+        y = self.drawing_height
+
+        japanese_start_x  = x
 
         # Iterate infos
         for info in infos:
@@ -173,16 +192,24 @@ class LyricsDisplay(SurfaceObject):
                 rect = self.draw_text(info.syllable, x, y, self.font, self.highlight_font, info.translation.color, info == highlighted_info)
                 x += rect.width + self.space_distance
 
-        return highlighted_info
+        japanese_end_x = x
+        self.japanese_width = japanese_end_x - japanese_start_x
+        self.japanese_center = japanese_start_x + 0.5 * self.japanese_width
 
-    def draw_english(self, highlighted_info):
+        print("Japanese:",  japanese_start_x, "to", japanese_end_x ," => ", self.japanese_width)
+
+        return highlighted_info.translation if highlighted_info else None
+
+    def draw_english(self, highlighted_translation):
 
         # Measure text (roundabout)
         width = measure_text(
             self.current_verse.english, self.font).width
         x = self.half_width - (width
                                + self.current_verse.english_word_count * self.space_distance_english) / 2
-        y = self.half_height + self.config.distance_between_lines_multiplier * self.font_size
+        y = self.drawing_height + self.config.distance_between_lines_multiplier * self.font_size
+
+        english_start_x  = x
 
         for index, word in enumerate(self.current_verse.english_words):
             color = White
@@ -193,9 +220,22 @@ class LyricsDisplay(SurfaceObject):
             else:
                 translation = None
 
-            rect = self.draw_text(word, x, y, self.font, self.highlight_font_english, color, highlighted_info and highlighted_info.translation == translation)
+            draw_highlighted = highlighted_translation == translation
+
+            # Write determiner in white?
+            if word in ["the", "a"]:
+                color = White
+                draw_highlighted = False
+
+            rect = self.draw_text(word, x, y, self.font, self.highlight_font_english, color, draw_highlighted)
 
             x += rect.width + self.space_distance_english
+
+        english_end_x = x
+        self.english_width = english_end_x - english_start_x
+        self.english_center = english_start_x + 0.5 * self.english_width
+
+        print("English:",  english_start_x, "to", english_end_x ," => ", self.english_width)
         
     def draw_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Rect:
         """ Draws a text at the specified position. Returns the size (of the non-highlighted font). """
@@ -228,3 +268,10 @@ class LyricsDisplay(SurfaceObject):
 
         return rect
 
+    # Override existing draw method
+    def draw(self, position=(0, 0)):
+        """ Call in in the draw method. """
+
+        x, y = position
+        x_offset = self.half_width - (self.japanese_center if self.japanese_width > self.english_width else self.english_center)
+        self.screen.blit(self.surface, (x + x_offset, y))

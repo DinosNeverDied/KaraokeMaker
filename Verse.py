@@ -43,6 +43,7 @@ class Verse:
         self.english_words: list[str] = [
             remove_nonletters(split) for split in splits]
         self.english_word_count = len(self.english_words)
+        self.japanese_word_count = len(self.japanese_words)
 
         # Automatically create indexes for translations
         for translation in translations:

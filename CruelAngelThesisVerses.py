@@ -20,10 +20,14 @@ from Translation import Translation
 # print(
 #     f"The AI associates 'ocean' with the color: {color_association}")
 
-# Particle meanings:
-# ni = target
-# de = method/means 
-
+# Partikel-Bedeutungen:
+# no = Besitz / Zusammenhang
+# ni = Ziel / Bestimmung
+# de = Methode / Mittel
+# ga = previous word was the subject
+# wo = previous word was the object
+# made = ... und Basta.
+# na = Verbindet: <Adjektiv> na <Nomen>
 White = (255, 255, 255)
 
 Verses = [
@@ -31,10 +35,10 @@ Verses = [
           "Like a cruel angle",
           [
               Translation("Zankoku", "cruel"),
-              Translation("na"),
-              Translation("tenshi", "angle", [1, 3]),
-              Translation("no"),
-              Translation("you ni", "Like")
+              Translation("na", ""),
+              Translation("tenshi", "angle"),#, [1, 3]),
+              Translation("no", ""),
+              Translation("you ni", "Like", color=(240, 225, 190))
           ]),
     Verse("Shonen yo, shinwa ni nare",
           "Oh young boy, become a legend!",
@@ -53,10 +57,10 @@ Verses = [
               Translation("ga"),
               Translation("ima", "now"), 
               Translation("mune", "the heart"),  
-              Translation("no", "of the"),  
+              Translation("no", "of"),  
               Translation("doa", "the door"), 
               Translation("wo"),
-              Translation("tataitemo", "knocking") 
+              Translation("tataitemo", "knocking at") 
           ]),
     Verse("Watashi dake wo tada mitsumete",
           "Only look at me",
@@ -81,36 +85,36 @@ Verses = [
               Translation("mono", "Something")
           ]),
     Verse("Motomeru koto ni muchuu de",
-          "Obsessed with seeking it out",
+          "Obsessed with the act of seeking",
           [
-              Translation("Motomeru", "seeking _ out"),
-              Translation("koto", "it"),
-              Translation("ni"),
-              Translation("muchuu", "Obsessed with"),
+              Translation("Motomeru", "seeking"),
+              Translation("koto", "the act of"),
+              Translation("ni", "with"),
+              Translation("muchuu", "Obsessed"),
               Translation("de")
           ]),
     Verse("Unmei sae mada shiranai itaikena hitomi",
-          "Your innocent eyes don't know your fate yet ",
+          "Your helpless eyes even don't know your fate yet",
           [
               Translation("Unmei", "fate"),
               Translation("sae", "even"),
               Translation("mada", "yet"),
               Translation("shiranai", "don't know"),
-              Translation("itaikena", "innocent eyes"),
+              Translation("itaikena", "helpless"),
               Translation("hitomi", "eyes"),
           ]),
 
 
     Verse("Dakedo itsuka kizuku deshou",
-          "But it seems that someday you'll notice",
+          "But someday you will propably notice",
           [
               Translation("Dakedo", "But"),
               Translation("itsuka", "someday"),
-              Translation("kizuku", "will notice"),
-              Translation("deshou", "it seems"),
+              Translation("kizuku", "notice"),
+              Translation("deshou", "propably"),
           ]),
     Verse("Sono senaka ni wa",
-          "That back,",
+          "On that back,",
           [
               Translation("Sono", "that"),
               Translation("senaka", "back"),
@@ -118,21 +122,20 @@ Verses = [
               Translation("wa"),
           ]),
     Verse("Haruka mirai mezasu tame no",
-          "aiming for a far future,",
+          "to aim for a far future,",
           [
               Translation("Haruka", "far"),
               Translation("mirai", "future"),
-              Translation("mezasu", "aim"),
+              Translation("mezasu", "to aim"),
               Translation("tame", "for"),
               Translation("no", ""),
           ]),
     Verse("Hane ga aru koto...",
-          "has feathers",
+          "there are feathers",
           [
               Translation("Hane", "feathers"),
               Translation("ga"),
-              Translation("aru", "has"),
-              Translation("koto", "", White),
+              Translation("aru koto", "there are"),
           ]),
     Verse("Zankoku na tenshi no te-ze",
           "The cruel angle's thesis",
@@ -143,37 +146,37 @@ Verses = [
               Translation("te-ze", "thesis"),
           ]),
     Verse("Madobe kara yagate tobitatsu",
-# Will soon take flight through the window
-          "will soon take flight through the window",
+          "soon takes flight through the window",
           [
               Translation("Madobe", "the window"),
               Translation("kara", "through"),
               Translation("yagate", "soon"),
-              Translation("tobitatsu", "will take flight", [0, 2, 3]),
+              Translation("tobitatsu", "takes flight"),
           ]),
     Verse("Hotobashiru atsui patosu de",
           "With bursting hot pathos",
           [
-              Translation("Hotobashiru", "Bursting"),
+              Translation("Hotobashiru", "bursting"),
               Translation("atsui", "hot"),
               Translation("patosu", "pathos"),
               Translation("de"),
           ]),
     Verse("Omoide wo uragiru nara",
-          "",
+          "If you betray your memories",
           [
-              Translation("Omoide", ""),
+              Translation("Omoide", "memories"),
               Translation("wo", ""),
-              Translation("uragiru", ""),
-              Translation("nara", ""),
+              Translation("uragiru", "betray"),
+              Translation("nara", "If"),
           ]),
-    Verse("O-zora wo daite kagayaku",
-          "",
+    Verse("Kono sora wo daite kagayaku",
+          "Embrace this sky and shine",
           [
-              Translation("O-zora", ""),
+              Translation("Kono", "this"),
+              Translation("sora", "sky"),
               Translation("wo", ""),
-              Translation("daite", ""),
-              Translation("kagayaku", ""),
+              Translation("daite", "Embrace"),
+              Translation("kagayaku", "shine"),
           ]),
     Verse("Shonen yo, shinwa ni nare",
           "Oh young boy, become a legend!",
@@ -184,5 +187,4 @@ Verses = [
               Translation("ni"),
               Translation("nare", "become")
           ]),
-
 ]
