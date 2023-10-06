@@ -1,7 +1,7 @@
 from JapaneseTerm import JapaneseTerm
 from Translation import Translation
 from Helper import *
-
+from ColorHelper import *
 
 def find_substring_indices(longer_sentence, substring):
     indices = []
@@ -20,6 +20,10 @@ def find_substring_indices(longer_sentence, substring):
         start += 1
 
     return indices
+
+def str2(float):
+    return str(round(float, 2))
+
 
 
 class Verse:
@@ -48,13 +52,16 @@ class Verse:
         # Automatically create indexes for translations
         for translation in translations:
             if translation.english != "" and translation.indexes_in_english_sentence == None:
-                # if translation.english_word_count == 1:
-                #     translation.indexes_in_english_sentence = [self.english_words.index(
-                #         translation.english)]
-                #     print("Set " + str(translation) + ": " +
-                #           ' '.join(str(index) for index in [translation.indexes_in_english_sentence]))
                 if translation.english_word_count >= 1:
                     translation.indexes_in_english_sentence = find_substring_indices(
                         self.english_words, translation.english_words)
                     print("Set " + str(translation) + ": " +
                           ' '.join(str(index) for index in [translation.indexes_in_english_sentence]))
+                    
+        colors = [translation.color for translation in translations]
+
+        def check_distance(col1, col2):
+            distance = get_perceived_color_distance(col1, col2)
+            if distance < 0.3:
+                print(self.romaji,": Color distance too low!")
+        for_each_distinct_pair(colors, check_distance)

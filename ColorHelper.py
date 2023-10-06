@@ -1,6 +1,7 @@
 
 from colorsys import *
 from Helper import *
+import math
 
 def rgb255_to_hsv(r, g, b):
     return rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
@@ -60,3 +61,41 @@ def get_distanced_color(word, color, color_to_dissociate, min_distance):
         return new_color
     
     return color
+
+
+def get_perceived_color_distance_unnormalized(color1, color2):
+    r1, g1, b1 = color1
+    r2, g2, b2 = color2
+
+    r = r1 - r2
+    g = g1 - g2
+    b = b1 - b2
+    r_mean = (r1 + r2) / 2
+
+    return math.sqrt(
+        (512 + r_mean) / 256 * r ** 2 # >> 8 is same as dividing by 256
+      + 4 * g ** 2
+      + (767 - r_mean) / 256 * b ** 2)
+
+def get_euclidean_color_distance_unnormalized(color1, color2):
+    r1, g1, b1 = color1
+    r2, g2, b2 = color2
+
+    return math.sqrt(
+        (r1 - r2) ** 2
+      + (g1 - g2) ** 2
+      + (b1 - b2) ** 2)
+
+Black = (0, 0, 0)
+White = (255, 255, 255)
+
+maximum_perceived_distance = get_perceived_color_distance_unnormalized(White, Black)
+maximum_euclidean_distance = get_euclidean_color_distance_unnormalized(White, Black)
+
+def get_perceived_color_distance(color1, color2):
+    """ Calculates a normalized distance (from 0 to 1) between two colors meaningful to the eyes (https://www.compuphase.com/cmetric.htm). """
+    return get_perceived_color_distance_unnormalized(color1, color2) / maximum_perceived_distance
+
+def get_euclidean_color_distance(color1, color2):
+    """ Calculates a normalized Euclidean distance (from 0 to 1) between two colors. """
+    return get_euclidean_color_distance_unnormalized(color1, color2) / maximum_euclidean_distance

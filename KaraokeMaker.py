@@ -37,15 +37,17 @@ class KaraokerMaker:
         self.config = Config(self.config_path)
         self.config_change_timestamp = os.stat(self.config_path).st_mtime
 
-        # Init ui
-        font = Font(self.config.font_path, 16)
-        button_size = (100, 30)
-        self.button_restart = Button("Restart", font, lambda: self.reset(), position=(0, 0), size=button_size)
-        self.button_config = Button("Open config", font, lambda: os.startfile(self.config_path), position=(100, 0), size=button_size)
-        self.button_play = Button("Pause", font, lambda: self.play_or_pause(), position=(200, 0), size=button_size)
-        self.button_mute = Button("Mute" if self.config.sound_enabled else "Unmute", font, lambda: self.mute_or_unmute(), position=(300, 0), size=button_size)
-        self.buttons = [self.button_restart, self.button_config, self.button_play, self.button_mute]
-
+        if self.config.show_buttons:
+            button_font = Font(self.config.font_path, 16)
+            button_size = (100, 30)
+            self.button_restart = Button("Restart", button_font, lambda: self.reset(), position=(0, 0), size=button_size)
+            self.button_config = Button("Open config", button_font, lambda: os.startfile(self.config_path), position=(100, 0), size=button_size)
+            self.button_play = Button("Pause", button_font, lambda: self.play_or_pause(), position=(200, 0), size=button_size)
+            self.button_mute = Button("Mute" if self.config.sound_enabled else "Unmute", button_font, lambda: self.mute_or_unmute(), position=(300, 0), size=button_size)
+            self.buttons = [self.button_restart, self.button_config, self.button_play, self.button_mute]
+        else:
+            self.buttons = []
+            
         self.reset()
 
     def play_or_pause(self):

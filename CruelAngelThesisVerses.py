@@ -1,5 +1,6 @@
 from Verse import Verse
-from Translation import Translation
+from Translation import *
+import matplotlib.pyplot as plt
 
 # Use ChatGpt to ask for
 # import openai
@@ -20,15 +21,7 @@ from Translation import Translation
 # print(
 #     f"The AI associates 'ocean' with the color: {color_association}")
 
-# Partikel-Bedeutungen:
-# no = Besitz / Zusammenhang
-# ni = Ziel / Bestimmung
-# de = Methode / Mittel
-# ga = previous word was the subject
-# wo = previous word was the object
-# made = ... und Basta.
-# na = Verbindet: <Adjektiv> na <Nomen>
-White = (255, 255, 255)
+
 
 Verses = [
     Verse("Zankoku na tenshi no you ni",
@@ -38,13 +31,13 @@ Verses = [
               Translation("na", ""),
               Translation("tenshi", "angle"),#, [1, 3]),
               Translation("no", ""),
-              Translation("you ni", "Like", color=(240, 225, 190))
+              Translation("you ni", "Like", color=LightBlue)
           ]),
     Verse("Shonen yo, shinwa ni nare",
           "Oh young boy, become a legend!",
           [
               Translation("Shonen", "young boy"),
-              Translation("yo,", "Oh"),
+              Translation("yo,", "Oh", color=(222, 0, 0)),
               Translation("shinwa", "a legend"),
               Translation("ni"),
               Translation("nare", "become")
@@ -141,7 +134,8 @@ Verses = [
           "The cruel angle's thesis",
           [
               Translation("Zankoku", "cruel"),
-              Translation("tenshi", "The angel's", [0, 2]),
+              Translation("na"),
+              Translation("tenshi", "angel's"),
               Translation("no", ""),
               Translation("te-ze", "thesis"),
           ]),

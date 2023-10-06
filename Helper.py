@@ -94,3 +94,11 @@ def find_index_of_list_in_list(list, bigger_list):
             return index
 
     return -1
+
+
+def for_each_distinct_pair(items, action):
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            item1 = items[i]
+            item2 = items[j]
+            action(item1, item2)

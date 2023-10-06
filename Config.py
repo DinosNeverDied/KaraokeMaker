@@ -36,8 +36,8 @@ class Config(metaclass=PropertyMeta):
         "immediatly_show_lyrics": True,
         "color_distance_from_white": True,
         "max_unhighlighted_font_size": 100,
-        "lyrics_drawing_height_portion": 0.7
-
+        "lyrics_drawing_height_portion": 0.7,
+        "show_buttons": False,
     }
 
     # Composited properties

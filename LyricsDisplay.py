@@ -196,7 +196,7 @@ class LyricsDisplay(SurfaceObject):
         self.japanese_width = japanese_end_x - japanese_start_x
         self.japanese_center = japanese_start_x + 0.5 * self.japanese_width
 
-        print("Japanese:",  japanese_start_x, "to", japanese_end_x ," => ", self.japanese_width)
+        # print("Japanese:",  japanese_start_x, "to", japanese_end_x ," => ", self.japanese_width)
 
         return highlighted_info.translation if highlighted_info else None
 
@@ -235,7 +235,7 @@ class LyricsDisplay(SurfaceObject):
         self.english_width = english_end_x - english_start_x
         self.english_center = english_start_x + 0.5 * self.english_width
 
-        print("English:",  english_start_x, "to", english_end_x ," => ", self.english_width)
+        # print("English:",  english_start_x, "to", english_end_x ," => ", self.english_width)
         
     def draw_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Rect:
         """ Draws a text at the specified position. Returns the size (of the non-highlighted font). """

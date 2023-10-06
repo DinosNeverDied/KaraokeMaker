@@ -47,7 +47,10 @@ class Translation:
             self.color_type = "override color"
         elif self.japanese.lower() in ColorByWord:
             color = ColorByWord[self.japanese.lower()]
-            self.color = normalize_color(color)
+            if isinstance(color, list):
+                color = color[0]
+            # self.color = normalize_color(color)
+            self.color = color
             self.color_type = "dictionary"
         else:
             self.color = White
@@ -62,70 +65,108 @@ class Translation:
 
     def __repr__(self) -> str:
         return str(self)
+    
+White = (255, 255, 255)
+Gray = (150, 150, 150)
+
+Green = (50, 220, 50)
+Orange = (220, 140, 20)
+Red = (240, 40, 40)
+Pink = (240, 170, 170)
+Blue = (40, 160, 240)
+Yellow = (220, 220, 30)
+Purple = (230, 30, 230)
+PalePurple = (120, 120, 240)
+Cyan = (30, 220, 220)
+
+LightBlue = (110, 180, 240)
+DarkPurple = (150, 30, 150)
+DarkBlue = (60, 70, 210)
+DarkRed = (190, 60, 60)
+DarkOrange = (180, 30, 10)
+DarkGreen = (20, 160, 120)
+
+PaleYellow = (220, 220, 150)
+Brown = (150, 110, 70)
+
+# PaleRed = (173, 45, 45)
+
 
 ColorByWord = {
-    "no": (128, 128, 128),
-    "ni": (255, 165, 0),  # To, with
+    "no": Gray,
+    "ni": Orange,  # To, with
     # "de": (255, 165, 0),  # Means, method
     # "wa": (0, 255, 0),
     # "ga": (128, 128, 128),  # Subject Marker (Gray)
     # "wo": (128, 128, 128),  # Direct Object Marker (Gray)
-    "zankoku": (192, 57, 43),  # Cruel
-    "tenshi": (255, 235, 156),  # Angle
-    "yō ni": (120, 170, 190),  # Like
-    "shonen": (128, 128, 255),  # Young Boy
-    "yo": (255, 204, 102),  # Oh
-    "shinwa": (255, 165, 0),  # A Legend
-    "nare": (0, 128, 0),  # Become
-    "aoi": (33, 33, 222),  # Blue
-    "kaze": (135, 206, 235),  # Light Sky Blue
-    "ima": (0, 128, 0),  # Now
-    "mune": (173, 45, 45),  # The Heart
-    "doa": (110, 55, 15),  # The Door
-    "tataitemo": (255, 99, 71),  # Knocking
-    "watashi": (173, 45, 45),  # Me
-    "dake": (0, 128, 0),  # Only
-    "tada": (0, 128, 0),  # Only
-    "mitsumete": (0, 0, 128),  # Look At1
-    "hohoenderu": (255, 255, 204),  # Are Smiling
-    "anata": (173, 45, 45),  # You
-    "sotto": (173, 216, 230),  # Gently
-    "fureru": (255, 192, 203),  # Touching
-    "mono": (111, 111, 111),  # Something
-    "motomeru": (0, 255, 0),  # Seeking Out (Green)
-    "koto": (255, 0, 0),  # It (Red)
-    "muchuu": (255, 192, 203),  # Obsessed with (Pink)
-    "unmei": (255, 69, 0),  # Fate (Orange)
-    "sae": (255, 255, 255),  # Even (White)
-    "mada": (218, 165, 32),  # Yet (Gray)
-    "shiranai": (100, 120, 130),  # Don't Know (Black)
-    "itaikena": (255, 165, 0),  # Innocent Eyes (Orange)
-    "hitomi": (0, 0, 255),  # Eyes (Blue)
-    "dakedo": (128, 0, 0),  # But (Maroon)
-    "itsuka": (255, 165, 0),  # Someday (Orange)
-    "kizuku": (255, 215, 0),  # Notice (Yellow)
-    "deshou": (0, 255, 0),  # I Suppose (Green)
-    "sono": (255, 69, 0),  # That (Orange)
-    "senaka": (128, 128, 128),  # Back (Gray)
-    "hane": (255, 255, 0),  # Feathers/Wings (Yellow)
-    "aru": (0, 255, 0),  # Exists (Green)
-    "aru koto": (0, 255, 0),  # Exists (Green)
-    "koto": (0, 0, 255),  # Thing (Blue)
-    "haruka": (0, 0, 128),  # Far (Navy Blue)
-    "mirai": (0, 128, 255),  # Future (Light Blue)
-    "mezasu": (0, 255, 0),  # Aim (Green)
-    "tame": (255, 165, 0),  # For (Orange)
-    "hane": (255, 255, 0),  # Feathers/Wings (Yellow)
-    "aru": (0, 128, 0),  # Has (Green)
-    "hotobashiru": (255, 0, 0),  # Surging (Red)
-    "atsui": (255, 69, 0),  # Hot (Orange)
-    "patosu": (255, 0, 255), # Pathos (Purple)
-    "omoide": (255, 165, 0),  # Memories (Orange)
-    "uragiru": (255, 0, 0),  # Betraying (Red)
-    "nara": (0, 255, 0),  # if
-    "teze": (128, 0, 128),  
-    "madobe": (173, 216, 230),  
-    "kara": (192, 192, 192),  
-    "yagate": (1255, 255, 153),  
-    "tobitatsu": (0, 153, 111),  
+    "zankoku": DarkRed,  # Cruel
+    "tenshi": PaleYellow,  # Angle
+    "yō ni": LightBlue,  # Like
+    "shonen": PalePurple,  # Young Boy
+    "yo": Red,  # Oh
+    "shinwa": Orange,  # A Legend
+    "nare": Green,  # Become
+    "aoi": DarkBlue,  # Blue
+    "kaze": LightBlue,  # Light Sky Blue
+    "ima": Green,  # Now
+    "mune": Red,  # The Heart
+    "doa": Brown,  # The Door
+    "tataitemo": Orange,  # Knocking
+    "watashi": DarkRed,  # Me
+    "dake": Green,  # Only
+    "tada": Green,  # Only
+    "mitsumete": DarkBlue,  # Look At1
+    "hohoenderu": Yellow,  # Are Smiling
+    "anata": DarkRed,  # You
+    "sotto": LightBlue,  # Gently
+    "fureru": Pink,  # Touching
+    "mono": Gray,  # Something
+    "motomeru": Green,  # Seeking Out (Green)
+    "koto": Gray,  # It (Red)
+    "muchuu": Pink,  # Obsessed with (Pink)
+    "unmei": DarkOrange,  # Fate (Orange)
+    "sae": Gray,  # Even (White)
+    "mada": [Gray, Orange],  # Yet (Gray)
+    "shiranai": DarkPurple,  # Don't Know (Black)
+    "itaikena": Orange,  # Innocent Eyes (Orange)
+    "hitomi": Blue,  # Eyes (Blue)
+    "dakedo": DarkRed,  # But (Maroon)
+    "itsuka": Orange,  # Someday (Orange)
+    "kizuku": Yellow,  # Notice (Yellow)
+    "deshou": Green,  # I Suppose (Green)
+    "sono": Gray,  # That (Orange)
+    "senaka": DarkOrange,  # Back (Gray)
+    "hane": Yellow,  # Feathers/Wings (Yellow)
+    "aru": Green,  # Exists (Green)
+    "aru koto": Green,  # Exists (Green)
+    "koto": Blue,  # Thing (Blue)
+    "haruka": DarkBlue,  # Far (Navy Blue)
+    "mirai": LightBlue,  # Future (Light Blue)
+    "mezasu": Green,  # Aim (Green)
+    "tame": Orange,  # For (Orange)
+    "hane": Yellow,  # Feathers/Wings (Yellow)
+    "hotobashiru": Blue,  # Surging (Red)
+    "atsui": Red,  # Hot (Orange)
+    "patosu": Purple, # Pathos (Purple)
+    "omoide": Orange,  # Memories (Orange)
+    "uragiru": Red,  # Betraying (Red)
+    "nara": Green,  # if
+    "teze": DarkPurple,  
+    "madobe": LightBlue,  
+    "kara": Gray,  
+    "yagate": Yellow,  
+    "tobitatsu": DarkGreen,  
+    "kono": Gray,
+    "sora": LightBlue,
+    "daite": Orange,
+    "kagayaku": Yellow,
 }
+
+# Partikel-Bedeutungen:
+# no = Besitz / Zusammenhang
+# ni = Ziel / Bestimmung
+# de = Methode / Mittel
+# ga = previous word was the subject
+# wo = previous word was the object
+# made = ... und Basta.
+# na = Verbindet: <Adjektiv> na <Nomen>
