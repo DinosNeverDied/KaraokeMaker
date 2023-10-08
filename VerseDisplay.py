@@ -23,11 +23,17 @@ class WhitespaceRequest:
     def __init__(self):
         pass
 
+    def __repr__(self) -> str:
+        return "Request: _"
+
 class SyllableRequest:
     """ Contains the syllable to render and the translation. """
     def __init__(self, syllable: str, translation: Translation):
         self.syllable = syllable
         self.translation = translation
+
+    def __repr__(self) -> str:
+        return "Request: " + str(self.syllable)
 
 class Drawing:
     def __init__(self, rect: Rect, font: Font, position, surface: Surface):
@@ -52,6 +58,8 @@ class VerseDisplay(SurfaceObject):
         self.japanese_center = 0
         self.english_width = 0
         self.english_center = 0
+
+        self.highlighted_request_by_index = {}
     
         self.update_drawing_height()
 
@@ -126,7 +134,7 @@ class VerseDisplay(SurfaceObject):
 
         # The scaling is determined based on the max width of english or romaji text
         scale = self.config.lyrics_screen_width * self.config.window_width / max(self.romaji_width, self.japanese_width) # Watashi dake wo... self.romaji_width = 814
-        self.font_size = min(self.config.max_unhighlighted_font_size, int(scale * default_font_size))
+        self.font_size = min(self.config.max_unhighlighted_font_size, int(scale * 50))
         self.font = Font(self.config.font_path, self.font_size)
         self.highlight_font = Font(self.config.highlight_font_path,
                                    int(self.config.font_size_highlight_multiplier * self.font_size))
@@ -134,6 +142,37 @@ class VerseDisplay(SurfaceObject):
 
         self.space_distance = self.config.space_distance_multiplier * self.font_size
         self.space_distance_english = self.config.space_distance_english_multiplier * self.font_size
+
+        # Collect syllable requests
+        self.requests = []
+        for translation in self.current_verse.translations:
+            for syllable_list in translation.syllable_lists:
+                # Add syllables
+                for syllable in syllable_list:
+                    self.requests.append(SyllableRequest(syllable, translation))
+                # Add whitespace
+                self.requests.append(WhitespaceRequest())
+        # Syllables requests only        
+        self.syllable_requests = [it for it in self.requests if isinstance(it, SyllableRequest)]
+        
+        # Measure total japanese width
+        x = 0
+        for request in self.requests:
+            if isinstance(request, SyllableRequest):
+                drawing = self.measure_text(request.syllable, x, 0, self.font, self.font, White, False)
+                x += self.space_distance + drawing.rect.width
+            elif isinstance(request, WhitespaceRequest):
+                x += self.space_distance
+        self.japanese_width = x
+
+        # Measure total english width
+        x = 0
+        for word in self.current_verse.english_words:
+            drawing = self.measure_text(word, x, 0, self.font, self.font, White, False)
+            x += drawing.rect.width + self.space_distance_english
+        self.english_width = x
+
+        print("Japanese width:", self.japanese_width, "English width:", self.english_width)
 
     def retreat_syllable(self):
         """ Goes to the last syllable or word. Returns false when song is already at start."""
@@ -170,53 +209,27 @@ class VerseDisplay(SurfaceObject):
         """ Creates syllables requests and uses them later to draw the syllables.
         May return request of highlighted translation. """
 
-        # Collect syllable requestrmation
-        highlighted_request: SyllableRequest = None
-        index = 0
-        requests = []
-        for translation in self.current_verse.translations:
-            for syllable_list in translation.syllable_lists:
-                for syllable in syllable_list:
-                    requests.append(SyllableRequest(syllable, translation))
-                    if index == self.syllable_index:
-                        highlighted_request = requests[-1]
-                    index += 1
-                requests.append(WhitespaceRequest())
-        
-        # Measure total width
-        (x, y) = (0, 0)
-        for request in requests:
-            if isinstance(request, SyllableRequest):
-                drawing = self.measure_text(request.syllable, x, y, self.font, self.highlight_font, request.translation.color, request == highlighted_request)
-                x += self.space_distance + drawing.rect.width
-            elif isinstance(request, WhitespaceRequest):
-                x += self.space_distance
-        self.japanese_width = x
-
         x = self.half_width - self.japanese_width / 2
         y = self.drawing_height
 
         # Draw syllables
-        for request in requests:
+        syllable_index = 0
+        highlighted_request = None
+        for request in self.requests:
             if isinstance(request, SyllableRequest):
+                # Check if highlighted
+                if syllable_index == self.syllable_index:
+                    highlighted_request = self.syllable_requests[syllable_index]
+                syllable_index += 1
+                # Draw text
                 rect = self.draw_text(request.syllable, x, y, self.font, self.highlight_font, request.translation.color, request == highlighted_request)
                 x += self.space_distance + rect.width
             elif isinstance(request, WhitespaceRequest):
                 x += self.space_distance
 
-
-        print("Japanese width:", self.japanese_width)
-
         return highlighted_request.translation if highlighted_request else None
 
     def draw_english(self, highlighted_translation):
-        
-        # Measure total width
-        (x, y) = (0, 0)
-        for word in self.current_verse.english_words:
-            drawing = self.measure_text(word, x, y, self.font, self.highlight_font_english, White, False)
-            x += drawing.rect.width + self.space_distance_english
-        self.english_width = x
 
         x = self.half_width - self.english_width / 2
         y = self.drawing_height + self.config.distance_between_lines_multiplier * self.font_size
@@ -245,8 +258,6 @@ class VerseDisplay(SurfaceObject):
             rect = self.draw_text(word, x, y, self.font, self.highlight_font_english, color, draw_highlighted)
 
             x += rect.width + self.space_distance_english
-
-        print("English width:", self.english_width)
 
 
 
