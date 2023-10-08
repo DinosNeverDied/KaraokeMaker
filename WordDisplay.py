@@ -73,7 +73,7 @@ class WordDisplay(SurfaceObject):
             # Redraw if parameter changes
             self.clear()
 
-            self.intent = self.measure_text(position, color, highlighted)
+            self.intent = self.measure_text(position, White, highlighted)
             (x, y) = self.intent.position
 
             # # Draw outline
@@ -89,25 +89,13 @@ class WordDisplay(SurfaceObject):
             # self.surface.blit(outline_surface, (x, y - outline_size))
 
             # Draw fill
-            # self.blit(self.intent.surface, (x, y))
+            self.blit(self.intent.surface, (x, y))
+
             portion_colorized = 0.3
-            (width, height) = (self.intent.surface.get_width(), self.intent.surface.get_height())
-            partial_width = portion_colorized * width
-            right_rect = Rect(partial_width, 0, width - partial_width, height)
-            right_surface: Surface = self.intent.surface.subsurface(right_rect)
-
-            pygame.transform.threshold(right_surface, right_surface,
-                                       search_color=self.color, threshold=(222, 222, 222), set_color=White)
-            self.blit(right_surface, (x + partial_width, y))    
-
-
-            # self.blit(right_surface, (x + partial_width, y))    
-
-            # left_rect = Rect(0, 0, partial_width, height)
-
-            # left_surface = self.intent.surface.subsurface(left_rect)
-
-            # Blit the left part surface at (x, y)
-            # self.blit(left_surface, (x, y))    
+            partial_width = portion_colorized * self.intent.surface.get_width()
+            colorized_intent = self.measure_text(position, self.color, highlighted)
+            left_rect = Rect(0, 0, partial_width, self.intent.surface.get_height())
+            left_surface = colorized_intent.surface.subsurface(left_rect)
+            self.blit(left_surface, (x, y))    
 
         return self.intent.rect
