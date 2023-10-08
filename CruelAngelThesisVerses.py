@@ -24,6 +24,12 @@ import matplotlib.pyplot as plt
 
 
 Verses = [
+    Verse("Sora desu",
+          "Be sky",
+          [
+              Translation("Sora", "sky"),
+              Translation("desu", "Be"),
+          ]),
     Verse("Zankoku na tenshi no you ni",
           "Like a cruel angle",
           [

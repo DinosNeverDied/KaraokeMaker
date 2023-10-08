@@ -13,6 +13,7 @@ from pygame.font import Font
 import pygame
 from pygame import *
 from Translation import Translation
+from WordDisplay import WordDisplay
 
 def measure_text(text, font) -> Rect:
     surface = font.render(text, True, White)
@@ -35,12 +36,6 @@ class SyllableRequest:
     def __repr__(self) -> str:
         return "Request: " + str(self.syllable)
 
-class Drawing:
-    def __init__(self, rect: Rect, font: Font, position, surface: Surface):
-        self. rect = rect
-        self. font = font
-        self. position = position
-        self. surface = surface
 
 class VerseDisplay(SurfaceObject):
     def __init__(self, screen, config: Config, verses):
@@ -51,7 +46,7 @@ class VerseDisplay(SurfaceObject):
 
         self.verses = verses
         self.current_verse = None
-        self.verse_index = -1 # -1 means no verse visible
+        self.verse_index = self.config.starting_verse_index # -1 means no verse visible
         self.syllable_index = -1 # -1 means no syllable is highlighted
 
         self.japanese_width = 0
@@ -63,12 +58,10 @@ class VerseDisplay(SurfaceObject):
     
         self.update_drawing_height()
 
-        if config.immediatly_show_lyrics:
+        if self.config.starting_verse_index != -1:
+            self.verse_index-= 1
             self.advance_verse()
             self.update()
-
-        # Debug options
-        # self.verse_index = 10
 
     def reset(self):
         """ Go to start of verse. """
@@ -135,8 +128,10 @@ class VerseDisplay(SurfaceObject):
         # The scaling is determined based on the max width of english or romaji text
         scale = self.config.lyrics_screen_width * self.config.window_width / max(self.romaji_width, self.japanese_width) # Watashi dake wo... self.romaji_width = 814
         self.font_size = min(self.config.max_unhighlighted_font_size, int(scale * 50))
-        self.font = Font(self.config.font_path, self.font_size)
-        self.highlight_font = Font(self.config.highlight_font_path,
+        self.font_japanese = Font(self.config.font_path, self.font_size)
+        self.font_english = self.font_japanese
+        # Font(self.config.font_path, self.font_size * int(self.config.font_size_english_multiplier))
+        self.highlight_font_japanese = Font(self.config.highlight_font_path,
                                    int(self.config.font_size_highlight_multiplier * self.font_size))
         self.highlight_font_english = Font(self.config.highlight_font_path, self.font_size)
 
@@ -160,9 +155,10 @@ class VerseDisplay(SurfaceObject):
         x = 0
         for request in self.requests:
             if isinstance(request, SyllableRequest):
-                drawing = self.measure_text(request.syllable, x, 0, self.font, self.font, White, False)
+                word_display = WordDisplay(self.surface, self.config, request.syllable, self.font_japanese, self.highlight_font_japanese)
+                drawing = word_display.measure_text((x, 0), White, False)
                 x += self.space_distance + drawing.rect.width
-                self.japanese_word_displays.append(WordDisplay(self.surface, self.config))
+                self.japanese_word_displays.append(word_display)
             elif isinstance(request, WhitespaceRequest):
                 x += self.space_distance
         self.japanese_width = x
@@ -171,10 +167,10 @@ class VerseDisplay(SurfaceObject):
         self.english_word_displays = []
         x = 0
         for word in self.current_verse.english_words:
-            drawing = self.measure_text(word, x, 0, self.font, self.font, White, False)
+            word_display = WordDisplay(self.surface, self.config, word, self.font_english, self.highlight_font_english)
+            drawing = word_display.measure_text((x, 0), White, False)
             x += drawing.rect.width + self.space_distance_english
-
-            self.english_word_displays.append(WordDisplay(self.surface, self.config))
+            self.english_word_displays.append(word_display)
         self.english_width = x
 
         print("Widths: japanese =:", str0(self.japanese_width), "| english =", str0(self.english_width))
@@ -187,6 +183,10 @@ class VerseDisplay(SurfaceObject):
         
         self.syllable_index -= 1
 
+        # print("----------------------")
+        # print("Retreating syllable:", self.syllable_index)
+        # print("----------------------")
+
         if self.syllable_index < 0:
             return self.retreat_verse()
 
@@ -195,6 +195,10 @@ class VerseDisplay(SurfaceObject):
     def advance_syllable(self):
         """ Goes to the next syllable or word. Returns false when song is already at end. """
         self.syllable_index += 1
+
+        # print("----------------------")
+        # print("Advancing syllable:", self.syllable_index)
+        # print("----------------------")
 
         # current_verse may be None at start
         if not self.current_verse or self.syllable_index >= self.current_verse.syllable_count:
@@ -227,10 +231,8 @@ class VerseDisplay(SurfaceObject):
                     highlighted_request = self.syllable_requests[syllable_index]
 
                 # Draw text
-                # rect = self.draw_text(request.syllable, x, y, self.font, self.highlight_font, request.translation.color, request == highlighted_request)
                 word_display : WordDisplay = self.japanese_word_displays[syllable_index]
-                word_display.clear()
-                rect = word_display.draw_text(request.syllable, x, y, self.font, self.highlight_font, request.translation.color, request == highlighted_request)
+                rect = word_display.draw_text((x, y), request.translation.color, request == highlighted_request)
                 word_display.draw_on_parent()
 
                 syllable_index += 1
@@ -257,78 +259,19 @@ class VerseDisplay(SurfaceObject):
             else:
                 translation = None
 
-            draw_highlighted = highlighted_translation != None and highlighted_translation == translation
+            highlighted = highlighted_translation != None and highlighted_translation == translation
 
             # Dont colorize nor highlight determiners
             if word in ["the", "a"]:
                 color = White
-                draw_highlighted = False
+                highlighted = False
 
             # Draw text
-            # word_display = WordDisplay(self.surface, self.config)
             word_display : WordDisplay = self.english_word_displays[index]
-            word_display.clear()
-            rect = word_display.draw_text(word, x, y, self.font, self.highlight_font_english, color, draw_highlighted)
+            rect = word_display.draw_text((x, y), color, highlighted)
             word_display.draw_on_parent()
-            # rect = self.draw_text(word, x, y, self.font, self.highlight_font_english, color, draw_highlighted)
 
             x += rect.width + self.space_distance_english
-
-
-
-    def measure_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Drawing:
-        """ Pretends to draw a text at the specified position. Returns the size (of the non-highlighted font). """
-        # Always render non-highlighted font to get its size
-        surface = font.render(text, True, color)
-        rect = surface.get_rect()
-
-        if draw_highlighted:
-            # Render the font bold/bigger but does not change the rect (so text stays aligned)
-            surface = highlighted_font.render(text, True, color)
-            font = highlighted_font
-            big_rect = surface.get_rect()
-            x += (rect.width - big_rect.width) / 2.0
-            y += (rect.height - big_rect.height) / 1.6
-
-        return Drawing(rect, font, (x, y), surface)
-    
-
-
-    def draw_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Rect:
-        """ Draws a text at the specified position. Returns the size (of the non-highlighted font). """
-
-        drawing = self.measure_text(text, x, y, font, highlighted_font, color, draw_highlighted)
-        (rect, font, (x, y), surface) = (drawing.rect, drawing.font, drawing.position, drawing.surface)
-        # # Always render non-highlighted font to get its size
-        # surface = font.render(text, True, color)
-        # rect = surface.get_rect()
-
-        # if draw_highlighted:
-        #     # Render the font bold/bigger but does not change the rect (so text stays aligned)
-        #     surface = highlighted_font.render(text, True, color)
-        #     font = highlighted_font
-        #     big_rect = surface.get_rect()
-        #     x += (rect.width - big_rect.width) / 2.0
-        #     y += (rect.height - big_rect.height) / 1.6
-
-        # print("Rect: ", rect)
-
-        # Draw outline
-        outline_size = 2 # Cannot be bigger than 2, then this hack doesnt work well anymore
-        outline_surface = font.render(text, True, Black)
-        self.surface.blit(outline_surface, (x + outline_size, y + outline_size))
-        self.surface.blit(outline_surface, (x - outline_size, y + outline_size))
-        self.surface.blit(outline_surface, (x + outline_size, y - outline_size))
-        self.surface.blit(outline_surface, (x - outline_size, y - outline_size))
-        self.surface.blit(outline_surface, (x + outline_size, y))
-        self.surface.blit(outline_surface, (x - outline_size, y))
-        self.surface.blit(outline_surface, (x, y + outline_size))
-        self.surface.blit(outline_surface, (x, y - outline_size))
-
-        # Draw fill
-        self.surface.blit(surface, (x, y))
-
-        return rect
 
     # Override existing draw method
     def draw_on_parent(self, position=(0, 0)):
@@ -339,43 +282,5 @@ class VerseDisplay(SurfaceObject):
         x_offset = 0#self.half_width - (self.japanese_center if self.japanese_width > self.english_width else self.english_center)
         self.parent_surface.blit(self.surface, (x + x_offset, y))
 
-class WordDisplay(SurfaceObject):
-    def __init__(self, surface, config: Config):
-        super().__init__(surface, config.window_width, config.window_height) # Use screen size for 1 word because why not
 
-
-    def draw_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Rect:
-        """ Draws a text at the specified position. Returns the size (of the non-highlighted font). """
-
-        # (rect, font, (x, y), surface) = self.measure_text(text, x, y, font, highlighted_font, color, draw_highlighted)
-
-        # Always render non-highlighted font to get its size
-        surface = font.render(text, True, color)
-        rect = surface.get_rect()
-
-        if draw_highlighted:
-            # Render the font bold/bigger but does not change the rect (so text stays aligned)
-            surface = highlighted_font.render(text, True, color)
-            font = highlighted_font
-            big_rect = surface.get_rect()
-            x += (rect.width - big_rect.width) / 2.0
-            y += (rect.height - big_rect.height) / 1.6
-
-        print("Rect: ", rect)
-
-        # Draw outline
-        outline_size = 2 # Cannot be bigger than 2, then this hack doesnt work well anymore
-        outline_surface = font.render(text, True, Black)
-        self.surface.blit(outline_surface, (x + outline_size, y + outline_size))
-        self.surface.blit(outline_surface, (x - outline_size, y + outline_size))
-        self.surface.blit(outline_surface, (x + outline_size, y - outline_size))
-        self.surface.blit(outline_surface, (x - outline_size, y - outline_size))
-        self.surface.blit(outline_surface, (x + outline_size, y))
-        self.surface.blit(outline_surface, (x - outline_size, y))
-        self.surface.blit(outline_surface, (x, y + outline_size))
-        self.surface.blit(outline_surface, (x, y - outline_size))
-
-        # Draw fill
-        self.surface.blit(surface, (x, y))
-
-        return rect
+    

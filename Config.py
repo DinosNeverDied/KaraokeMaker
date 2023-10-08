@@ -23,6 +23,7 @@ class Config(metaclass=PropertyMeta):
         "highlight_font_path": "Font/NotoSans-Bold.ttf",
         "font_size": 40,
         "font_size_highlight_multiplier": 1.1,
+        "font_size_english_multiplier": 0.85,
         "lyrics_screen_width": 0.7, # 1 = full width
         "max_unhighlighted_font_size": 100,
         "space_distance_multiplier": 0.15,
@@ -43,7 +44,7 @@ class Config(metaclass=PropertyMeta):
         "waveform_enabled": False,
         # Settings
         "color_distance_from_white": True,
-        "immediatly_show_lyrics": True,
+        "starting_verse_index": 0,
     }
 
     # Composited properties
