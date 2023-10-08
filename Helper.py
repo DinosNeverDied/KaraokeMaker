@@ -40,6 +40,9 @@ ForestBrown = (139, 69, 19)
 RoseGold = (183, 110, 121)
 RoyalBlue = (65, 105, 225)
 
+def str2(float):
+    return str(round(float, 2))
+
 def clamp(value, min_val, max_val):
     return min(max(value, min_val), max_val)
 

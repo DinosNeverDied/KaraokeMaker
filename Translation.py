@@ -11,7 +11,7 @@ class Translation:
     def __init__(self,
                  japanese_punctuated: str,
                  english_punctuated: str = "",
-                 indexes_in_english_sentence=None,
+                 english_term_indices=None,
                  color=None):
         """ Indexes can be given as int or list[int] in case automatic extraction can be ambigious or not lead to expected results. """
         self.japanese_punctuated = japanese_punctuated
@@ -29,11 +29,14 @@ class Translation:
         self.english = remove_nonletters(english_punctuated)
         self.english_words = self.english.split(' ')
         self.english_word_count = len(self.english_words)
-        if isinstance(indexes_in_english_sentence, int):
-            self.indexes_in_english_sentence = [indexes_in_english_sentence]
-        else:
-            self.indexes_in_english_sentence = indexes_in_english_sentence
 
+        # For manually assigning multiple english words to the japanese term. This will be assigned
+        if isinstance(english_term_indices, int):
+            self.english_term_indices = [english_term_indices]
+        else:
+            self.english_term_indices = english_term_indices
+
+                   
         # Get color by word or use white
         global previous_translation
         if self.japanese == "na" and previous_translation:
@@ -60,12 +63,43 @@ class Translation:
 
         previous_translation = self
 
+    def set_english_term_indices(self, english_words) -> None:
+        if self.english != "" and self.english_term_indices == None:
+            if self.english_word_count >= 1:
+                self.english_term_indices = find_substring_indices(
+                    [word.lower() for word in english_words],
+                    [word.lower() for word in self.english_words])
+                print(str(self) + ": " +
+                        ' '.join(str(index) for index in [self.english_term_indices]))
+                
     def __str__(self) -> str:
         return self.japanese_punctuated + " → " + self.english
 
     def __repr__(self) -> str:
         return str(self)
     
+def find_substring_indices(items, sub_items):
+    """ Returns all indices of the sub items in the list of items. """
+    indices = []
+    index = 0
+
+    while True:
+        try:
+            index = items.index(sub_items[0], index)
+        except ValueError:
+            break
+
+        if items[index:index+len(sub_items)] == sub_items:
+            end = index + len(sub_items) - 1
+            indices.extend(range(index, end + 1))
+
+        index += 1
+
+    return indices
+
+def str2(float):
+    return str(round(float, 2))
+ 
 White = (255, 255, 255)
 Gray = (150, 150, 150)
 

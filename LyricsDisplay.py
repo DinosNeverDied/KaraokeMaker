@@ -213,8 +213,10 @@ class LyricsDisplay(SurfaceObject):
 
         for index, word in enumerate(self.current_verse.english_words):
             color = White
+
+            # 
             for translation in self.current_verse.translations:
-                if translation.indexes_in_english_sentence != None and index in translation.indexes_in_english_sentence:
+                if translation.english_term_indices != None and index in translation.english_term_indices:
                     color = translation.color
                     break
             else:

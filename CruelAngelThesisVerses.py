@@ -43,7 +43,7 @@ Verses = [
               Translation("nare", "become")
           ]),
     Verse("Aoi kaze ga ima mune no doa wo tataitemo",
-          "A blue wind is now knocking at the door of the heart",
+          "Now, a blue wind is knocking at the door of the heart",
           [
               Translation("Aoi", "blue"),
               Translation("kaze", "wind"), 
