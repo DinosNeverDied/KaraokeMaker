@@ -17,19 +17,16 @@ def measure_text(text, font) -> Rect:
     surface = font.render(text, True, White)
     return surface.get_rect()
 
-
-class WhitespaceInfo:
+class WhitespaceRequest:
     """ Indicates that whitespace is needed where this occurs. """
     def __init__(self):
         pass
 
-
-class SyllableInfo:
+class SyllableRequest:
     """ Contains the syllable to render and the translation. """
     def __init__(self, syllable: str, translation: Translation):
         self.syllable = syllable
         self.translation = translation
-
 
 Default_Font_Size = 50
 
@@ -158,39 +155,40 @@ class LyricsDisplay(SurfaceObject):
         self.surface.fill(Transparent)
 
         if self.current_verse:
-            highlighted_info = self.draw_japanese()
-            self.draw_english(highlighted_info)
+            highlighted_request = self.draw_japanese()
+            self.draw_english(highlighted_request)
 
     def draw_japanese(self) -> Translation:
-        """ Returns info of highlighted syllable. """
-        # Collect syllable information
-        highlighted_info: SyllableInfo = None
+        """ Creates syllables requests and uses them later to draw the syllables.
+        May return request of highlighted translation. """
+
+        # Collect syllable requestrmation
+        highlighted_request: SyllableRequest = None
         index = 0
-        infos = []
+        requests = []
         for translation in self.current_verse.translations:
             for syllable_list in translation.syllable_lists:
                 for syllable in syllable_list:
-                    infos.append(SyllableInfo(syllable, translation))
+                    requests.append(SyllableRequest(syllable, translation))
                     if index == self.syllable_index:
-                        highlighted_info = infos[-1]
+                        highlighted_request = requests[-1]
                     index += 1
-                infos.append(WhitespaceInfo())
+                requests.append(WhitespaceRequest())
 
         width = measure_text(self.current_verse.romaji, self.font).width
 
-        x = self.half_width - (width + len(infos) * self.space_distance) / 2
+        x = self.half_width - (width + len(requests) * self.space_distance) / 2
         y = self.drawing_height
 
         japanese_start_x  = x
 
-        # Iterate infos
-        for info in infos:
-
-            if isinstance(info, WhitespaceInfo):
+        # Iterate requests
+        for request in requests:
+            if isinstance(request, SyllableRequest):
+                rect = self.draw_text(request.syllable, x, y, self.font, self.highlight_font, request.translation.color, request == highlighted_request)
+                x += self.space_distance + rect.width
+            elif isinstance(request, WhitespaceRequest):
                 x += self.space_distance
-            else:
-                rect = self.draw_text(info.syllable, x, y, self.font, self.highlight_font, info.translation.color, info == highlighted_info)
-                x += rect.width + self.space_distance
 
         japanese_end_x = x
         self.japanese_width = japanese_end_x - japanese_start_x
@@ -198,7 +196,7 @@ class LyricsDisplay(SurfaceObject):
 
         # print("Japanese:",  japanese_start_x, "to", japanese_end_x ," => ", self.japanese_width)
 
-        return highlighted_info.translation if highlighted_info else None
+        return highlighted_request.translation if highlighted_request else None
 
     def draw_english(self, highlighted_translation):
 

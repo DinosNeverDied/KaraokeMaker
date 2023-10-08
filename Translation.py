@@ -35,12 +35,12 @@ class Translation:
             self.english_term_indices = [english_term_indices]
         else:
             self.english_term_indices = english_term_indices
-
                    
         # Get color by word or use white
         global previous_translation
         if self.japanese == "na" and previous_translation:
-            self.color = change_saturation(change_brightness(previous_translation.color, 0.25), -0.25)
+            self.color = average_color(previous_translation.color, White)
+            # self.color = change_saturation(change_brightness(previous_translation.color, 0.25), -0.25)
             self.color_type = "particle"
         elif self.english == "":
             self.color = White

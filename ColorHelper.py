@@ -36,6 +36,13 @@ def change_brightness(color, delta: float):
     new_color = hsv_to_rgb255(hue, sat, val)
     return new_color
 
+def average_color(color1, color2):
+    """ Calculate the average color by averaging the R, G, and B components """
+    avg_r = (color1[0] + color2[0]) // 2
+    avg_g = (color1[1] + color2[1]) // 2
+    avg_b = (color1[2] + color2[2]) // 2
+    return (avg_r, avg_g, avg_b)
+
 def get_distanced_color(word, color, color_to_dissociate, min_distance):
     """
     input_color = (255, 240, 240)
