@@ -16,7 +16,7 @@
     "distance_between_lines_multiplier": 1.1,
     "space_distance_multiplier": 0.17,
     "space_distance_english_multiplier": 0.3,
-    "immediatly_show_lyrics": false,
+    "immediatly_show_lyrics": true,
     "color_distance_from_white": true,
     "lyrics_drawing_height_portion": 0.7,
     "show_buttons": true,

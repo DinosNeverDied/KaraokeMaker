@@ -11,6 +11,7 @@ from Helper import *
 from Verse import Verse
 from pygame.font import Font
 import pygame
+from pygame import *
 from Translation import Translation
 
 def measure_text(text, font) -> Rect:
@@ -28,14 +29,19 @@ class SyllableRequest:
         self.syllable = syllable
         self.translation = translation
 
-Default_Font_Size = 50
+class Drawing:
+    def __init__(self, rect: Rect, font: Font, position, surface: Surface):
+        self. rect = rect
+        self. font = font
+        self. position = position
+        self. surface = surface
 
 class VerseDisplay(SurfaceObject):
     def __init__(self, screen, config: Config, verses):
         super().__init__(screen, config.window_width, config.window_height)
 
         self.config = config
-        self.default_font = pygame.font.Font(self.config.font_path, Default_Font_Size)
+        self.default_font = pygame.font.Font(self.config.font_path, 50) # Arbitrary starting font size
 
         self.verses = verses
         self.current_verse = None
@@ -51,6 +57,8 @@ class VerseDisplay(SurfaceObject):
 
         if config.immediatly_show_lyrics:
             self.advance_verse()
+            self.update()
+
         # Debug options
         # self.verse_index = 10
 
@@ -118,7 +126,7 @@ class VerseDisplay(SurfaceObject):
 
         # The scaling is determined based on the max width of english or romaji text
         scale = self.config.lyrics_screen_width * self.config.window_width / max(self.romaji_width, self.japanese_width) # Watashi dake wo... self.romaji_width = 814
-        self.font_size = min(self.config.max_unhighlighted_font_size, int(scale * Default_Font_Size))
+        self.font_size = min(self.config.max_unhighlighted_font_size, int(scale * default_font_size))
         self.font = Font(self.config.font_path, self.font_size)
         self.highlight_font = Font(self.config.highlight_font_path,
                                    int(self.config.font_size_highlight_multiplier * self.font_size))
@@ -175,25 +183,20 @@ class VerseDisplay(SurfaceObject):
                     index += 1
                 requests.append(WhitespaceRequest())
         
-        total_width = 0
-        x=0
-        y=0
-        # Measure width
+        # Measure total width
+        (x, y) = (0, 0)
         for request in requests:
             if isinstance(request, SyllableRequest):
-                (rect, _, _ ,_) = self.measure_text(request.syllable, x, y, self.font, self.highlight_font, request.translation.color, request == highlighted_request)
-                total_width += self.space_distance + rect.width
+                drawing = self.measure_text(request.syllable, x, y, self.font, self.highlight_font, request.translation.color, request == highlighted_request)
+                x += self.space_distance + drawing.rect.width
             elif isinstance(request, WhitespaceRequest):
-                total_width += self.space_distance
+                x += self.space_distance
+        self.japanese_width = x
 
-        # total_width = measure_text(self.current_verse.romaji, self.font).width
-
-        x = self.half_width - total_width / 2
+        x = self.half_width - self.japanese_width / 2
         y = self.drawing_height
 
-        japanese_start_x  = x
-
-        # Iterate requests
+        # Draw syllables
         for request in requests:
             if isinstance(request, SyllableRequest):
                 rect = self.draw_text(request.syllable, x, y, self.font, self.highlight_font, request.translation.color, request == highlighted_request)
@@ -201,39 +204,28 @@ class VerseDisplay(SurfaceObject):
             elif isinstance(request, WhitespaceRequest):
                 x += self.space_distance
 
-        japanese_end_x = x
-        self.japanese_width = japanese_end_x - japanese_start_x
-        self.japanese_center = japanese_start_x + 0.5 * self.japanese_width
 
-        # print("Japanese:",  japanese_start_x, "to", japanese_end_x ," => ", self.japanese_width)
-        print("JAPANESE WIDTH:", total_width, "vs", self.japanese_width)
+        print("Japanese width:", self.japanese_width)
 
         return highlighted_request.translation if highlighted_request else None
 
     def draw_english(self, highlighted_translation):
         
-        total_width = 0
-        (x, y) = (0, 0)
         # Measure total width
-        for index, word in enumerate(self.current_verse.english_words):
-            (rect, _, _, _) = self.measure_text(word, x, y, self.font, self.highlight_font_english, White, False)
-            total_width += rect.width + self.space_distance_english
+        (x, y) = (0, 0)
+        for word in self.current_verse.english_words:
+            drawing = self.measure_text(word, x, y, self.font, self.highlight_font_english, White, False)
+            x += drawing.rect.width + self.space_distance_english
+        self.english_width = x
 
-        # Measure text (roundabout)
-        # total_width = measure_text(
-        #     self.current_verse.english, self.font).width
-        x = self.half_width - total_width / 2
+        x = self.half_width - self.english_width / 2
         y = self.drawing_height + self.config.distance_between_lines_multiplier * self.font_size
 
-        english_start_x  = x
-
-
-
-        # Draw
+        # Draw words
         for index, word in enumerate(self.current_verse.english_words):
             color = White
 
-            # 
+            # Look for fitting translation
             for translation in self.current_verse.translations:
                 if translation.english_term_indices != None and index in translation.english_term_indices:
                     color = translation.color
@@ -254,14 +246,11 @@ class VerseDisplay(SurfaceObject):
 
             x += rect.width + self.space_distance_english
 
-        english_end_x = x
-        self.english_width = english_end_x - english_start_x
-        self.english_center = english_start_x + 0.5 * self.english_width
+        print("English width:", self.english_width)
 
-        print("WIDTHS:", total_width, "vs", self.english_width)
-        # print("English:",  english_start_x, "to", english_end_x ," => ", self.english_width)
 
-    def measure_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool):
+
+    def measure_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Drawing:
         """ Pretends to draw a text at the specified position. Returns the size (of the non-highlighted font). """
         # Always render non-highlighted font to get its size
         surface = font.render(text, True, color)
@@ -275,17 +264,15 @@ class VerseDisplay(SurfaceObject):
             x += (rect.width - big_rect.width) / 2.0
             y += (rect.height - big_rect.height) / 1.6
 
-        return (rect, font, (x, y), surface)
+        return Drawing(rect, font, (x, y), surface)
     
-    # class Drawing:
-    #     def __init__(self):
-    #         pass
+
 
     def draw_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Rect:
         """ Draws a text at the specified position. Returns the size (of the non-highlighted font). """
 
-        (rect, font, (x, y), surface) = self.measure_text(text, x, y, font, highlighted_font, color, draw_highlighted)
-
+        drawing = self.measure_text(text, x, y, font, highlighted_font, color, draw_highlighted)
+        (rect, font, (x, y), surface) = (drawing.rect, drawing.font, drawing.position, drawing.surface)
         # # Always render non-highlighted font to get its size
         # surface = font.render(text, True, color)
         # rect = surface.get_rect()

@@ -10,7 +10,7 @@ class SurfaceObject:
     All you need to do is draw something on self.surface (self.surface.blit(...)) and call the draw_on_parent method.
     """
 
-    def __init__(self, parent_surface, surface_width, surface_height):
+    def __init__(self, parent_surface: Surface, surface_width, surface_height):
         self.parent_surface = parent_surface # The surface to draw on
         self.size = (surface_width, surface_height)
         self.width = surface_width
