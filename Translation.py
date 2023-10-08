@@ -7,6 +7,8 @@ from RomajiSplitter import *
 # For context-related coloring
 previous_translation = None
 
+particles_connected_to_previous_term = ["na", "ni", "wa", "ga", "wo", "no"] # "wa", "ni", "ga", "no", "e", "de", "to", "kara", "made", "yori", "toshite", "nara", "ni taishite", "ni kanshite", "ni tsuite", "ni yotte", "ni shitagatte", "ni hanshite", "ni kurabete", "ni oujite", "ni oujite"]
+
 class Translation:
     def __init__(self,
                  japanese_punctuated: str,
@@ -38,7 +40,7 @@ class Translation:
                    
         # Get color by word or use white
         global previous_translation
-        if self.japanese == "na" and previous_translation:
+        if self.japanese in particles_connected_to_previous_term and previous_translation:
             self.color = average_color(previous_translation.color, White)
             # self.color = change_saturation(change_brightness(previous_translation.color, 0.25), -0.25)
             self.color_type = "particle"
@@ -100,9 +102,7 @@ def find_substring_indices(items, sub_items):
 def str2(float):
     return str(round(float, 2))
  
-White = (255, 255, 255)
-Gray = (150, 150, 150)
-
+# Colors
 Green = (50, 220, 50)
 Orange = (220, 140, 20)
 Red = (240, 40, 40)
@@ -110,21 +110,19 @@ Pink = (240, 170, 170)
 Blue = (40, 160, 240)
 Yellow = (220, 220, 30)
 Purple = (230, 30, 230)
-PalePurple = (120, 120, 240)
 Cyan = (30, 220, 220)
-
-LightBlue = (110, 180, 240)
+# Dark colors
 DarkPurple = (150, 30, 150)
 DarkBlue = (60, 70, 210)
 DarkRed = (190, 60, 60)
 DarkOrange = (180, 30, 10)
 DarkGreen = (20, 160, 120)
-
-PaleYellow = (220, 220, 150)
+# Other colors
+LightBlue = (110, 180, 240)
 Brown = (150, 110, 70)
+Gray = (150, 150, 150)
 
-# PaleRed = (173, 45, 45)
-
+TranslationColors = [Green, Orange, Red, Pink, Blue, Yellow, Purple, Cyan, DarkPurple, DarkBlue, DarkRed, DarkOrange, DarkGreen, LightBlue, Brown, Gray]
 
 ColorByWord = {
     "no": Gray,
@@ -134,9 +132,9 @@ ColorByWord = {
     # "ga": (128, 128, 128),  # Subject Marker (Gray)
     # "wo": (128, 128, 128),  # Direct Object Marker (Gray)
     "zankoku": DarkRed,  # Cruel
-    "tenshi": PaleYellow,  # Angle
+    "tenshi": Yellow,  # Angle
     "yō ni": LightBlue,  # Like
-    "shonen": PalePurple,  # Young Boy
+    "shonen": Purple,  # Young Boy
     "yo": Red,  # Oh
     "shinwa": Orange,  # A Legend
     "nare": Green,  # Become
@@ -148,7 +146,7 @@ ColorByWord = {
     "tataitemo": Orange,  # Knocking
     "watashi": DarkRed,  # Me
     "dake": Green,  # Only
-    "tada": Green,  # Only
+    "tada": Yellow,  # Nothing special / nothing but
     "mitsumete": DarkBlue,  # Look At1
     "hohoenderu": Yellow,  # Are Smiling
     "anata": DarkRed,  # You
@@ -160,7 +158,7 @@ ColorByWord = {
     "muchuu": Pink,  # Obsessed with (Pink)
     "unmei": DarkOrange,  # Fate (Orange)
     "sae": Gray,  # Even (White)
-    "mada": [Gray, Orange],  # Yet (Gray)
+    "mada": Gray,  # Yet (Gray)
     "shiranai": DarkPurple,  # Don't Know (Black)
     "itaikena": Orange,  # Innocent Eyes (Orange)
     "hitomi": Blue,  # Eyes (Blue)

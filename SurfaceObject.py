@@ -24,6 +24,9 @@ class SurfaceObject:
         """ Transfer a surface on this surface. """
         self.surface.blit(surface, position)
 
+    def clear(self):
+        self.surface.fill(Transparent)
+
     def update():
         pass
 

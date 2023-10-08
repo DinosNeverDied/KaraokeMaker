@@ -40,6 +40,9 @@ ForestBrown = (139, 69, 19)
 RoseGold = (183, 110, 121)
 RoyalBlue = (65, 105, 225)
 
+def str0(float):
+    return str(int(float))
+
 def str2(float):
     return str(round(float, 2))
 

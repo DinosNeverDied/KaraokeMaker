@@ -43,7 +43,7 @@ Verses = [
               Translation("nare", "become")
           ]),
     Verse("Aoi kaze ga ima mune no doa wo tataitemo",
-          "Now, a blue wind is knocking at the door of the heart",
+          "A blue wind is now knocking at the door of the heart",
           [
               Translation("Aoi", "blue"),
               Translation("kaze", "wind"), 
@@ -56,12 +56,12 @@ Verses = [
               Translation("tataitemo", "knocking at") 
           ]),
     Verse("Watashi dake wo tada mitsumete",
-          "Only look at me",
+          "Only look at nothing but me",
           [
               Translation("Watashi", "me"),  
               Translation("dake", "Only"), 
               Translation("wo"), 
-              Translation("tada", "Only"),  
+              Translation("tada", "nothing but"),  
               Translation("mitsumete", "look at") 
           ]),
     Verse("Hohoendereu Anata",
@@ -135,7 +135,7 @@ Verses = [
           [
               Translation("Zankoku", "cruel"),
               Translation("na"),
-              Translation("tenshi", "angel's"),
+              Translation("tenshi", "angle's"),
               Translation("no", ""),
               Translation("te-ze", "thesis"),
           ]),

@@ -1,5 +1,5 @@
 from JapaneseTerm import JapaneseTerm
-from Translation import Translation
+from Translation import *
 from Helper import *
 from ColorHelper import *
 
@@ -30,11 +30,24 @@ class Verse:
         print("Setting indices:")
         for translation in translations:
             translation.set_english_term_indices(self.english_words)
-                    
-        colors = [translation.color for translation in translations]
 
-        def check_distance(col1, col2):
-            distance = get_perceived_color_distance(col1, col2)
-            if distance < 0.3:
-                print(self.romaji,": Color distance too low!")
-        for_each_distinct_pair(colors, check_distance)
+        # Get colors used in verse
+
+        def check_distance(translation1: Translation, translation2: Translation):
+            distance = get_euclidean_color_distance(translation1.color, translation2.color)
+            if distance == 0:
+                # Use another color than these
+                used_colors = [it.color for it in translations]
+
+                # Get current index
+                index = TranslationColors.index(translation2.color)
+
+                # Increment index and get new color
+                while translation2.color in used_colors:
+                    index = (index + 1) % len(TranslationColors)
+                    translation2.color = TranslationColors[index]
+
+                print(self.romaji,": Color distance too low. Set another color.")
+
+        for_each_distinct_pair(translations, check_distance)
+        for_each_distinct_pair(translations, check_distance)

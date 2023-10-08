@@ -154,25 +154,30 @@ class VerseDisplay(SurfaceObject):
                 self.requests.append(WhitespaceRequest())
         # Syllables requests only        
         self.syllable_requests = [it for it in self.requests if isinstance(it, SyllableRequest)]
-        
+
         # Measure total japanese width
+        self.japanese_word_displays = []
         x = 0
         for request in self.requests:
             if isinstance(request, SyllableRequest):
                 drawing = self.measure_text(request.syllable, x, 0, self.font, self.font, White, False)
                 x += self.space_distance + drawing.rect.width
+                self.japanese_word_displays.append(WordDisplay(self.surface, self.config))
             elif isinstance(request, WhitespaceRequest):
                 x += self.space_distance
         self.japanese_width = x
 
         # Measure total english width
+        self.english_word_displays = []
         x = 0
         for word in self.current_verse.english_words:
             drawing = self.measure_text(word, x, 0, self.font, self.font, White, False)
             x += drawing.rect.width + self.space_distance_english
+
+            self.english_word_displays.append(WordDisplay(self.surface, self.config))
         self.english_width = x
 
-        print("Japanese width:", self.japanese_width, "English width:", self.english_width)
+        print("Widths: japanese =:", str0(self.japanese_width), "| english =", str0(self.english_width))
 
     def retreat_syllable(self):
         """ Goes to the last syllable or word. Returns false when song is already at start."""
@@ -220,9 +225,15 @@ class VerseDisplay(SurfaceObject):
                 # Check if highlighted
                 if syllable_index == self.syllable_index:
                     highlighted_request = self.syllable_requests[syllable_index]
-                syllable_index += 1
+
                 # Draw text
-                rect = self.draw_text(request.syllable, x, y, self.font, self.highlight_font, request.translation.color, request == highlighted_request)
+                # rect = self.draw_text(request.syllable, x, y, self.font, self.highlight_font, request.translation.color, request == highlighted_request)
+                word_display : WordDisplay = self.japanese_word_displays[syllable_index]
+                word_display.clear()
+                rect = word_display.draw_text(request.syllable, x, y, self.font, self.highlight_font, request.translation.color, request == highlighted_request)
+                word_display.draw_on_parent()
+
+                syllable_index += 1
                 x += self.space_distance + rect.width
             elif isinstance(request, WhitespaceRequest):
                 x += self.space_distance
@@ -246,16 +257,20 @@ class VerseDisplay(SurfaceObject):
             else:
                 translation = None
 
-            draw_highlighted = highlighted_translation == translation
+            draw_highlighted = highlighted_translation != None and highlighted_translation == translation
 
-            # Write determiner in white?
+            # Dont colorize nor highlight determiners
             if word in ["the", "a"]:
                 color = White
                 draw_highlighted = False
 
+            # Draw text
             # word_display = WordDisplay(self.surface, self.config)
-            # rect = word_display.draw_text(word, x, y, self.font, self.highlight_font_english, color, draw_highlighted)
-            rect = self.draw_text(word, x, y, self.font, self.highlight_font_english, color, draw_highlighted)
+            word_display : WordDisplay = self.english_word_displays[index]
+            word_display.clear()
+            rect = word_display.draw_text(word, x, y, self.font, self.highlight_font_english, color, draw_highlighted)
+            word_display.draw_on_parent()
+            # rect = self.draw_text(word, x, y, self.font, self.highlight_font_english, color, draw_highlighted)
 
             x += rect.width + self.space_distance_english
 

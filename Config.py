@@ -16,28 +16,34 @@ class PropertyMeta(type):
 class Config(metaclass=PropertyMeta):
     """Config of the KaraokeMakerGui"""
     properties = {
-        "audio_path": "The Cruel Angel's Thesis.mp3",
+        # Audio, background and output
         "video_output_path": "Output.mp4",
+        # Font
         "font_path": "Font/NotoSans-Light.ttf",
         "highlight_font_path": "Font/NotoSans-Bold.ttf",
-        "background_image_path": r"Background\Gang.jpg",
-        "volume": 0.5,
-        "sound_enabled": True,
         "font_size": 40,
         "font_size_highlight_multiplier": 1.1,
-        "window_width": 1920,
-        "window_height": 1080,
-        "waveform_enabled": False,
-        "background_alpha": 128,
         "lyrics_screen_width": 0.7, # 1 = full width
+        "max_unhighlighted_font_size": 100,
         "space_distance_multiplier": 0.15,
         "space_distance_english_multiplier": 0.2,
         "distance_between_lines_multiplier": 1.1,
-        "immediatly_show_lyrics": True,
-        "color_distance_from_white": True,
-        "max_unhighlighted_font_size": 100,
         "lyrics_drawing_height_portion": 0.7,
+        # Sound
+        "sound_enabled": True,
+        "volume": 0.5,
+        "audio_path": "The Cruel Angel's Thesis.mp3",
+        # Window and background
+        "background_image_path": r"Background\Gang.jpg",
+        "window_width": 1920,
+        "window_height": 1080,
+        "background_alpha": 128,
+        # UC
         "show_buttons": False,
+        "waveform_enabled": False,
+        # Settings
+        "color_distance_from_white": True,
+        "immediatly_show_lyrics": True,
     }
 
     # Composited properties
