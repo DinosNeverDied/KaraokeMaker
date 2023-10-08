@@ -174,10 +174,21 @@ class VerseDisplay(SurfaceObject):
                         highlighted_request = requests[-1]
                     index += 1
                 requests.append(WhitespaceRequest())
+        
+        total_width = 0
+        x=0
+        y=0
+        # Measure width
+        for request in requests:
+            if isinstance(request, SyllableRequest):
+                (rect, _, _ ,_) = self.measure_text(request.syllable, x, y, self.font, self.highlight_font, request.translation.color, request == highlighted_request)
+                total_width += self.space_distance + rect.width
+            elif isinstance(request, WhitespaceRequest):
+                total_width += self.space_distance
 
-        width = measure_text(self.current_verse.romaji, self.font).width
+        # total_width = measure_text(self.current_verse.romaji, self.font).width
 
-        x = self.half_width - (width + len(requests) * self.space_distance) / 2
+        x = self.half_width - total_width / 2
         y = self.drawing_height
 
         japanese_start_x  = x
@@ -195,20 +206,30 @@ class VerseDisplay(SurfaceObject):
         self.japanese_center = japanese_start_x + 0.5 * self.japanese_width
 
         # print("Japanese:",  japanese_start_x, "to", japanese_end_x ," => ", self.japanese_width)
+        print("JAPANESE WIDTH:", total_width, "vs", self.japanese_width)
 
         return highlighted_request.translation if highlighted_request else None
 
     def draw_english(self, highlighted_translation):
+        
+        total_width = 0
+        (x, y) = (0, 0)
+        # Measure total width
+        for index, word in enumerate(self.current_verse.english_words):
+            (rect, _, _, _) = self.measure_text(word, x, y, self.font, self.highlight_font_english, White, False)
+            total_width += rect.width + self.space_distance_english
 
         # Measure text (roundabout)
-        width = measure_text(
-            self.current_verse.english, self.font).width
-        x = self.half_width - (width
-                               + self.current_verse.english_word_count * self.space_distance_english) / 2
+        # total_width = measure_text(
+        #     self.current_verse.english, self.font).width
+        x = self.half_width - total_width / 2
         y = self.drawing_height + self.config.distance_between_lines_multiplier * self.font_size
 
         english_start_x  = x
 
+
+
+        # Draw
         for index, word in enumerate(self.current_verse.english_words):
             color = White
 
@@ -227,7 +248,8 @@ class VerseDisplay(SurfaceObject):
                 color = White
                 draw_highlighted = False
 
-            # word_display = WordDisplay(self.surface)
+            # word_display = WordDisplay(self.surface, self.config)
+            # rect = word_display.draw_text(word, x, y, self.font, self.highlight_font_english, color, draw_highlighted)
             rect = self.draw_text(word, x, y, self.font, self.highlight_font_english, color, draw_highlighted)
 
             x += rect.width + self.space_distance_english
@@ -236,29 +258,11 @@ class VerseDisplay(SurfaceObject):
         self.english_width = english_end_x - english_start_x
         self.english_center = english_start_x + 0.5 * self.english_width
 
+        print("WIDTHS:", total_width, "vs", self.english_width)
         # print("English:",  english_start_x, "to", english_end_x ," => ", self.english_width)
 
-    # def measure_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool):
-    #     """ Pretends to draw a text at the specified position. Returns the size (of the non-highlighted font). """
-    #     # Always render non-highlighted font to get its size
-    #     surface = font.render(text, True, color)
-    #     rect = surface.get_rect()
-
-    #     if draw_highlighted:
-    #         # Render the font bold/bigger but does not change the rect (so text stays aligned)
-    #         surface = highlighted_font.render(text, True, color)
-    #         font = highlighted_font
-    #         big_rect = surface.get_rect()
-    #         x += (rect.width - big_rect.width) / 2.0
-    #         y += (rect.height - big_rect.height) / 1.6
-
-    #     return (rect, font, (x, y), surface)
-    
-    def draw_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Rect:
-        """ Draws a text at the specified position. Returns the size (of the non-highlighted font). """
-
-        # (rect, font, (x, y), surface) = self.measure_text(text, x, y, font, highlighted_font, color, draw_highlighted)
-
+    def measure_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool):
+        """ Pretends to draw a text at the specified position. Returns the size (of the non-highlighted font). """
         # Always render non-highlighted font to get its size
         surface = font.render(text, True, color)
         rect = surface.get_rect()
@@ -271,7 +275,30 @@ class VerseDisplay(SurfaceObject):
             x += (rect.width - big_rect.width) / 2.0
             y += (rect.height - big_rect.height) / 1.6
 
-        print("Rect: ", rect)
+        return (rect, font, (x, y), surface)
+    
+    # class Drawing:
+    #     def __init__(self):
+    #         pass
+
+    def draw_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Rect:
+        """ Draws a text at the specified position. Returns the size (of the non-highlighted font). """
+
+        (rect, font, (x, y), surface) = self.measure_text(text, x, y, font, highlighted_font, color, draw_highlighted)
+
+        # # Always render non-highlighted font to get its size
+        # surface = font.render(text, True, color)
+        # rect = surface.get_rect()
+
+        # if draw_highlighted:
+        #     # Render the font bold/bigger but does not change the rect (so text stays aligned)
+        #     surface = highlighted_font.render(text, True, color)
+        #     font = highlighted_font
+        #     big_rect = surface.get_rect()
+        #     x += (rect.width - big_rect.width) / 2.0
+        #     y += (rect.height - big_rect.height) / 1.6
+
+        # print("Rect: ", rect)
 
         # Draw outline
         outline_size = 2 # Cannot be bigger than 2, then this hack doesnt work well anymore
