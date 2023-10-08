@@ -1,11 +1,13 @@
 from Config import Config
-from Helper import Black
+from Helper import *
 from SurfaceObject import SurfaceObject
+import pygame
 from pygame import *
 from pygame.font import Font
 from pygame.rect import Rect
+from pygame.mask import *
 
-class DrawingInfo:
+class DrawingIntent:
     def __init__(self, rect: Rect, font: Font, position, surface: Surface):
         self.rect = rect
         self.font = font
@@ -19,7 +21,7 @@ class WordDisplay(SurfaceObject):
         super().__init__(parent_surface, config.window_width, config.window_height) # Use screen size for 1 word because why not
 
         self.config = config
-        self.drawing: DrawingInfo = None
+        self.intent: DrawingIntent = None
         self.text: str = text
         self.font: Font = font
         self.highlighted_font: Font = highlighted_font
@@ -31,7 +33,7 @@ class WordDisplay(SurfaceObject):
         # Debug settings
         self.print_debug_output = False
 
-    def measure_text(self, position, color, highlighted: bool) -> DrawingInfo:
+    def measure_text(self, position, color, highlighted: bool) -> DrawingIntent:
         """ Pretends to draw a text at the specified position. Returns the size (of the non-highlighted font). """
 
         (x, y) = position
@@ -49,7 +51,7 @@ class WordDisplay(SurfaceObject):
             x += (rect.width - big_rect.width) / 2.0
             y += (rect.height - big_rect.height) / 1.6
 
-        return DrawingInfo(rect, font, (x, y), surface)
+        return DrawingIntent(rect, font, (x, y), surface)
 
 
     def draw_text(self, position, color, highlighted: bool) -> Rect:
@@ -71,22 +73,41 @@ class WordDisplay(SurfaceObject):
             # Redraw if parameter changes
             self.clear()
 
-            self.drawing = self.measure_text(position, color, highlighted)
-            (x, y) = self.drawing.position
+            self.intent = self.measure_text(position, color, highlighted)
+            (x, y) = self.intent.position
 
-            # Draw outline
-            outline_size = 2 # Cannot be bigger than 2, then this hack doesnt work well anymore
-            outline_surface = self.drawing.font.render(self.text, True, Black)
-            self.surface.blit(outline_surface, (x + outline_size, y + outline_size))
-            self.surface.blit(outline_surface, (x - outline_size, y + outline_size))
-            self.surface.blit(outline_surface, (x + outline_size, y - outline_size))
-            self.surface.blit(outline_surface, (x - outline_size, y - outline_size))
-            self.surface.blit(outline_surface, (x + outline_size, y))
-            self.surface.blit(outline_surface, (x - outline_size, y))
-            self.surface.blit(outline_surface, (x, y + outline_size))
-            self.surface.blit(outline_surface, (x, y - outline_size))
+            # # Draw outline
+            # outline_size = 2 # Cannot be bigger than 2, then this hack doesnt work well anymore
+            # outline_surface = self.drawing.font.render(self.text, True, Black)
+            # self.surface.blit(outline_surface, (x + outline_size, y + outline_size))
+            # self.surface.blit(outline_surface, (x - outline_size, y + outline_size))
+            # self.surface.blit(outline_surface, (x + outline_size, y - outline_size))
+            # self.surface.blit(outline_surface, (x - outline_size, y - outline_size))
+            # self.surface.blit(outline_surface, (x + outline_size, y))
+            # self.surface.blit(outline_surface, (x - outline_size, y))
+            # self.surface.blit(outline_surface, (x, y + outline_size))
+            # self.surface.blit(outline_surface, (x, y - outline_size))
 
             # Draw fill
-            self.surface.blit(self.drawing.surface, (x, y))
+            # self.blit(self.intent.surface, (x, y))
+            portion_colorized = 0.3
+            (width, height) = (self.intent.surface.get_width(), self.intent.surface.get_height())
+            partial_width = portion_colorized * width
+            right_rect = Rect(partial_width, 0, width - partial_width, height)
+            right_surface: Surface = self.intent.surface.subsurface(right_rect)
 
-        return self.drawing.rect
+            pygame.transform.threshold(right_surface, right_surface,
+                                       search_color=self.color, threshold=(222, 222, 222), set_color=White)
+            self.blit(right_surface, (x + partial_width, y))    
+
+
+            # self.blit(right_surface, (x + partial_width, y))    
+
+            # left_rect = Rect(0, 0, partial_width, height)
+
+            # left_surface = self.intent.surface.subsurface(left_rect)
+
+            # Blit the left part surface at (x, y)
+            # self.blit(left_surface, (x, y))    
+
+        return self.intent.rect
