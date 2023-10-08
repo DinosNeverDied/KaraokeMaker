@@ -7,11 +7,11 @@ from Helper import *
 class SurfaceObject:
     """
     Provides a surface with transparency that can be drawn on.
-    All you need to do is draw something on self.surface (self.surface.blit(...)) and call the draw_all method.
+    All you need to do is draw something on self.surface (self.surface.blit(...)) and call the draw_on_parent method.
     """
 
-    def __init__(self, screen, surface_width, surface_height):
-        self.screen = screen # The screen to draw on
+    def __init__(self, parent_surface, surface_width, surface_height):
+        self.parent_surface = parent_surface # The surface to draw on
         self.size = (surface_width, surface_height)
         self.width = surface_width
         self.height = surface_height
@@ -27,6 +27,6 @@ class SurfaceObject:
     def update():
         pass
 
-    def draw(self, position=(0, 0)):
+    def draw_on_parent(self, position=(0, 0)):
         """ Call in in the draw method. """
-        self.screen.blit(self.surface, position)
+        self.parent_surface.blit(self.surface, position)

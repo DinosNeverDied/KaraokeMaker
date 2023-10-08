@@ -30,7 +30,7 @@ class SyllableRequest:
 
 Default_Font_Size = 50
 
-class LyricsDisplay(SurfaceObject):
+class VerseDisplay(SurfaceObject):
     def __init__(self, screen, config: Config, verses):
         super().__init__(screen, config.window_width, config.window_height)
 
@@ -227,6 +227,7 @@ class LyricsDisplay(SurfaceObject):
                 color = White
                 draw_highlighted = False
 
+            # word_display = WordDisplay(self.surface)
             rect = self.draw_text(word, x, y, self.font, self.highlight_font_english, color, draw_highlighted)
 
             x += rect.width + self.space_distance_english
@@ -236,20 +237,41 @@ class LyricsDisplay(SurfaceObject):
         self.english_center = english_start_x + 0.5 * self.english_width
 
         # print("English:",  english_start_x, "to", english_end_x ," => ", self.english_width)
-        
+
+    # def measure_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool):
+    #     """ Pretends to draw a text at the specified position. Returns the size (of the non-highlighted font). """
+    #     # Always render non-highlighted font to get its size
+    #     surface = font.render(text, True, color)
+    #     rect = surface.get_rect()
+
+    #     if draw_highlighted:
+    #         # Render the font bold/bigger but does not change the rect (so text stays aligned)
+    #         surface = highlighted_font.render(text, True, color)
+    #         font = highlighted_font
+    #         big_rect = surface.get_rect()
+    #         x += (rect.width - big_rect.width) / 2.0
+    #         y += (rect.height - big_rect.height) / 1.6
+
+    #     return (rect, font, (x, y), surface)
+    
     def draw_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Rect:
         """ Draws a text at the specified position. Returns the size (of the non-highlighted font). """
+
+        # (rect, font, (x, y), surface) = self.measure_text(text, x, y, font, highlighted_font, color, draw_highlighted)
+
         # Always render non-highlighted font to get its size
         surface = font.render(text, True, color)
         rect = surface.get_rect()
 
         if draw_highlighted:
-            # Override surface but not rect
+            # Render the font bold/bigger but does not change the rect (so text stays aligned)
             surface = highlighted_font.render(text, True, color)
             font = highlighted_font
             big_rect = surface.get_rect()
             x += (rect.width - big_rect.width) / 2.0
             y += (rect.height - big_rect.height) / 1.6
+
+        print("Rect: ", rect)
 
         # Draw outline
         outline_size = 2 # Cannot be bigger than 2, then this hack doesnt work well anymore
@@ -269,9 +291,51 @@ class LyricsDisplay(SurfaceObject):
         return rect
 
     # Override existing draw method
-    def draw(self, position=(0, 0)):
+    def draw_on_parent(self, position=(0, 0)):
         """ Call in in the draw method. """
 
         x, y = position
-        x_offset = self.half_width - (self.japanese_center if self.japanese_width > self.english_width else self.english_center)
-        self.screen.blit(self.surface, (x + x_offset, y))
+        # Add an offset if the center is not in the center already
+        x_offset = 0#self.half_width - (self.japanese_center if self.japanese_width > self.english_width else self.english_center)
+        self.parent_surface.blit(self.surface, (x + x_offset, y))
+
+class WordDisplay(SurfaceObject):
+    def __init__(self, surface, config: Config):
+        super().__init__(surface, config.window_width, config.window_height) # Use screen size for 1 word because why not
+
+
+    def draw_text(self, text, x, y, font, highlighted_font, color, draw_highlighted: bool) -> Rect:
+        """ Draws a text at the specified position. Returns the size (of the non-highlighted font). """
+
+        # (rect, font, (x, y), surface) = self.measure_text(text, x, y, font, highlighted_font, color, draw_highlighted)
+
+        # Always render non-highlighted font to get its size
+        surface = font.render(text, True, color)
+        rect = surface.get_rect()
+
+        if draw_highlighted:
+            # Render the font bold/bigger but does not change the rect (so text stays aligned)
+            surface = highlighted_font.render(text, True, color)
+            font = highlighted_font
+            big_rect = surface.get_rect()
+            x += (rect.width - big_rect.width) / 2.0
+            y += (rect.height - big_rect.height) / 1.6
+
+        print("Rect: ", rect)
+
+        # Draw outline
+        outline_size = 2 # Cannot be bigger than 2, then this hack doesnt work well anymore
+        outline_surface = font.render(text, True, Black)
+        self.surface.blit(outline_surface, (x + outline_size, y + outline_size))
+        self.surface.blit(outline_surface, (x - outline_size, y + outline_size))
+        self.surface.blit(outline_surface, (x + outline_size, y - outline_size))
+        self.surface.blit(outline_surface, (x - outline_size, y - outline_size))
+        self.surface.blit(outline_surface, (x + outline_size, y))
+        self.surface.blit(outline_surface, (x - outline_size, y))
+        self.surface.blit(outline_surface, (x, y + outline_size))
+        self.surface.blit(outline_surface, (x, y - outline_size))
+
+        # Draw fill
+        self.surface.blit(surface, (x, y))
+
+        return rect

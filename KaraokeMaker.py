@@ -11,7 +11,7 @@ from os import path
 from Button import Button
 from Config import Config
 from Waveform import Waveform
-from LyricsDisplay import LyricsDisplay
+from VerseDisplay import VerseDisplay
 from Helper import *
 from pygame.font import Font
 from CruelAngelThesisVerses import Verses
@@ -102,7 +102,7 @@ class KaraokerMaker:
             self.waveform = Waveform(self.screen, self.config, audio_path, 5)
 
         # Setup lyrics drawer
-        self.lyrics_display = LyricsDisplay(self.screen, self.config, self.verses)
+        self.lyrics_display = VerseDisplay(self.screen, self.config, self.verses)
 
         # Main loop
         while self.running:
@@ -155,12 +155,12 @@ class KaraokerMaker:
 
         # Draw lyrics
         if self.show_lyrics:
-            self.lyrics_display.draw()
+            self.lyrics_display.draw_on_parent()
 
         # Draw the waveform
         if self.config.waveform_enabled:
             self.waveform.update(self.current_time)
-            self.waveform.draw((0, self.config.window_height - self.waveform.height))
+            self.waveform.draw_on_parent((0, self.config.window_height - self.waveform.height))
 
         # Draw video
         if self.video_enabled:
