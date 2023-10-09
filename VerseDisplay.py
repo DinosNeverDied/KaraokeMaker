@@ -155,9 +155,9 @@ class VerseDisplay(SurfaceObject):
         x = 0
         for request in self.requests:
             if isinstance(request, SyllableRequest):
-                word_display = WordDisplay(self.surface, self.config, request.syllable, self.font_japanese, self.highlight_font_japanese)
-                drawing = word_display.measure_text((x, 0), White, False)
-                x += self.space_distance + drawing.rect.width
+                word_display = WordDisplay(self.surface, self.config, request.syllable, request.translation.color, self.font_japanese, self.highlight_font_japanese)
+                intent = word_display.get_drawing_intent((x, 0), False)
+                x += self.space_distance + intent.rect.width
                 self.japanese_word_displays.append(word_display)
             elif isinstance(request, WhitespaceRequest):
                 x += self.space_distance
@@ -167,9 +167,10 @@ class VerseDisplay(SurfaceObject):
         self.english_word_displays = []
         x = 0
         for word in self.current_verse.english_words:
-            word_display = WordDisplay(self.surface, self.config, word, self.font_english, self.highlight_font_english)
-            drawing = word_display.measure_text((x, 0), White, False)
-            x += drawing.rect.width + self.space_distance_english
+            translation: Translation = next((it for it in self.current_verse.translations if it.english == word), None)
+            word_display = WordDisplay(self.surface, self.config, word, translation.color if translation else White, self.font_english, self.highlight_font_english)
+            intent = word_display.get_drawing_intent((x, 0),  False)
+            x += intent.rect.width + self.space_distance_english
             self.english_word_displays.append(word_display)
         self.english_width = x
 
@@ -232,7 +233,7 @@ class VerseDisplay(SurfaceObject):
 
                 # Draw text
                 word_display : WordDisplay = self.japanese_word_displays[syllable_index]
-                rect = word_display.draw_text((x, y), request.translation.color, request == highlighted_request)
+                rect = word_display.draw_text((x, y), request == highlighted_request)
                 word_display.draw_on_parent()
 
                 syllable_index += 1
@@ -249,17 +250,12 @@ class VerseDisplay(SurfaceObject):
 
         # Draw words
         for index, word in enumerate(self.current_verse.english_words):
-            color = White
 
             # Look for fitting translation
-            for translation in self.current_verse.translations:
-                if translation.english_term_indices != None and index in translation.english_term_indices:
-                    color = translation.color
-                    break
-            else:
-                translation = None
-
-            highlighted = highlighted_translation != None and highlighted_translation == translation
+            translation = next((it for it in self.current_verse.translations
+                                if it.english_term_indices is not None
+                                and index in it.english_term_indices), None)
+            highlighted = highlighted_translation is not None and highlighted_translation == translation
 
             # Dont colorize nor highlight determiners
             if word in ["the", "a"]:
@@ -268,7 +264,7 @@ class VerseDisplay(SurfaceObject):
 
             # Draw text
             word_display : WordDisplay = self.english_word_displays[index]
-            rect = word_display.draw_text((x, y), color, highlighted)
+            rect = word_display.draw_text((x, y), highlighted)
             word_display.draw_on_parent()
 
             x += rect.width + self.space_distance_english
