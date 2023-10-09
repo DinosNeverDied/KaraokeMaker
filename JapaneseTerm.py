@@ -16,8 +16,8 @@ class JapaneseTerm:
         self.translation = translation
         self.romaji = translation.japanese
         self.words = [remove_nonletters(split) for split in self.romaji.split(' ')]
-        self.syllables = translation.syllables
-        self.syllable_count = translation.syllable_count
+        self.syllables = translation.japanese_syllables
+        self.syllable_count = translation.japanese_syllable_count
 
         translation.term = self
 

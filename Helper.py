@@ -1,4 +1,6 @@
 from random import randint
+import time
+from sys import float_info
 
 # Regular colors
 Transparent = (0, 0, 0, 0)
@@ -40,12 +42,37 @@ ForestBrown = (139, 69, 19)
 RoseGold = (183, 110, 121)
 RoyalBlue = (65, 105, 225)
 
+class Watch:
+    """ Create a watch to start a measure. Get elapsed seconds with "elapsed" or print them with "print()". """
+    def __init__(self, printing_enabled = True) -> None:
+        self.start = time.time()
+        self.printing_enabled = printing_enabled
+
+    def print(self, name = "Watch"):
+        if self.printing_enabled:
+            print(f"{name}: {self.elapsed:.3f}")
+
+    @property
+    def elapsed(self) -> float:
+        return time.time() - self.start 
+
 def str0(float):
     return str(int(float))
 
 def str2(float):
     return str(round(float, 2))
 
+def get_value_on_linear_function(x, point1: tuple[float, float], point2: tuple[float, float]):
+    # Get y value on linear function that is defined by point1 and point2
+    y = (point2[1] - point1[1]) / (point2[0] - point1[0]) * (x - point1[0]) + point1[1]
+    return y
+
+def get_value_on_linear_function_clamped(x, point1: tuple[float, float], point2: tuple[float, float], clamp_min: float, clamp_max: float):
+    # Get y value on linear function that is defined by point1 and point2 (maybe with clamping)
+    y = get_value_on_linear_function(x, point1, point2)
+    y = clamp(y, clamp_min, clamp_max)
+    return y
+    
 def clamp(value, min_val, max_val):
     return min(max(value, min_val), max_val)
 

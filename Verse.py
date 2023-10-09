@@ -5,12 +5,17 @@ from ColorHelper import *
 
 class Verse:
 
-    def __init__(self, romaji: str, english: str, translations: list[Translation]):
+    def __repr__(self) -> str:
+        return self.romaji
+    
+    def __init__(self, romaji: str, english: str, translations: list[Translation], longer_fade_out_seconds = 0):
         self.romaji = romaji
         self.english = english
         self.translations = translations
-        self.syllables = sum(
-            (translation.syllables for translation in translations), [])
+        self.longer_fade_out_seconds = longer_fade_out_seconds
+        
+        self.syllables: list[str] = sum(
+            (translation.japanese_syllables for translation in translations), [])
         self.syllable_count = len(self.syllables)
 
         # self.remove_nonletters(word) for word in romaji.split(' ')]
@@ -26,10 +31,13 @@ class Verse:
         self.english_word_count = len(self.english_words)
         self.japanese_word_count = len(self.japanese_words)
 
-        # Automatically create indices of english word(s)
-        print("Setting indices:")
+        self.japanese_syllables: list[str] = []
         for translation in translations:
-            translation.set_english_term_indices(self.english_words)
+            self.japanese_syllables.extend(translation.japanese_syllables)
+
+        # Create indices of english words and japanese syllables
+        for translation in translations:
+            translation.set_indices(self.english_words, self.japanese_words, self.japanese_syllables)
 
         # Get colors used in verse
 

@@ -1,4 +1,4 @@
-from SurfaceObject import SurfaceObject
+from SurfaceObject import *
 import pygame
 import librosa
 from pygame import *
@@ -36,7 +36,7 @@ class Waveform(SurfaceObject):
         self.surface_cursor = pygame.Surface(
             (self.width, self.height), pygame.SRCALPHA, 32).convert_alpha()
 
-    def update(self, current_time):
+    def draw(self, current_time):
         
         self.surface.fill(Transparent)
         

@@ -1,6 +1,6 @@
 # https://genius.com/Genius-english-translations-yoko-takahashi-a-cruel-angels-thesis-english-translation-lyrics
 
-Translation = """Like a cruel angel
+Like a cruel angel
 Young boy, become the legend!
 
 A blue wind is now
@@ -73,4 +73,4 @@ Will soon take flight through the window
 With surging, hot pathos
 If you betray your memories
 Embracing this sky and shining
-Young boy, become the legend!"""
+Young boy, become the legend!

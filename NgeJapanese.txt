@@ -1,6 +1,6 @@
 
 
-Lyrics = """Zankoku na tenshi no you ni
+Zankoku na tenshi no you ni
 Shonen yo, shinwa ni nare...
 
 Aoi kaze ga ima mune no doa wo tataitemo,

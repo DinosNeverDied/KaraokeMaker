@@ -13,31 +13,55 @@ class Translation:
     def __init__(self,
                  japanese_punctuated: str,
                  english_punctuated: str = "",
-                 english_term_indices=None,
+                 english_word_indices=[],
+                 japanese_word_indices=[],
+                 japanese_syllable_indices = [],
                  color=None):
         """ Indexes can be given as int or list[int] in case automatic extraction can be ambigious or not lead to expected results. """
         self.japanese_punctuated = japanese_punctuated
-        self.japanese = remove_nonletters(japanese_punctuated)
-        self.japanese_words = self.japanese.split(' ')
-        self.japanese_words_count = len(self.japanese_words)
-        self.syllable_lists = [split_romaji_into_syllables(
-            word) for word in self.japanese_words]
-        self.syllables = []
+        """ Given in romaji without choonpu. """
+         
+         # No choonpu yet
+        japanese = remove_nonletters(japanese_punctuated)
+        japanese_words = japanese.split(' ')
+        
+        self.syllable_lists = [split_romaji_into_syllables(word) for word in japanese_words]
+        """ Given in choonpu. """
+        self.japanese_words = [''.join(it) for it in self.syllable_lists]
+        """ Given in choonpu. """
+        self.japanese_words_count: int = len(self.japanese_words)
+        self.japanese = ' '.join(self.japanese_words)
+        """ Given in choonpu. """
+
+        self.japanese_syllables: list[str] = []
+        """ Given in choonpu. """
         for syllable_list in self.syllable_lists:
-            self.syllables.extend(syllable_list)
-        self.syllable_count = len(self.syllables)
+            self.japanese_syllables.extend(syllable_list)
+        self.japanese_syllable_count: int = len(self.japanese_syllables)
 
         self.english_punctuated = english_punctuated
         self.english = remove_nonletters(english_punctuated)
         self.english_words = self.english.split(' ')
-        self.english_word_count = len(self.english_words)
+        self.english_words_count = len(self.english_words)
 
         # For manually assigning multiple english words to the japanese term. This will be assigned
-        if isinstance(english_term_indices, int):
-            self.english_term_indices = [english_term_indices]
+        if isinstance(english_word_indices, int):
+            self.english_word_indices: list[int] = [english_word_indices]
         else:
-            self.english_term_indices = english_term_indices
-                   
+            self.english_word_indices: list[int] = english_word_indices
+
+        # TESTE ES IN JAPANISCH (weiß nicht obs funzt)
+        if isinstance(japanese_word_indices, int):
+            self.japanese_word_indices: list[int] = [japanese_word_indices]
+        else:
+            self.japanese_word_indices: list[int] = japanese_word_indices
+
+        if isinstance(japanese_syllable_indices, int):
+            self.japanese_syllable_indices: list[int] = [japanese_syllable_indices]
+        else:
+            self.japanese_syllable_indices: list[int] = japanese_syllable_indices
+
+
         # Get color by word or use white
         global previous_translation
         if self.japanese in particles_connected_to_previous_term and previous_translation:
@@ -65,15 +89,32 @@ class Translation:
 
         previous_translation = self
 
-    def set_english_term_indices(self, english_words) -> None:
-        if self.english != "" and self.english_term_indices == None:
-            if self.english_word_count >= 1:
-                self.english_term_indices = find_substring_indices(
-                    [word.lower() for word in english_words],
-                    [word.lower() for word in self.english_words])
-                print(str(self) + ": " +
-                        ' '.join(str(index) for index in [self.english_term_indices]))
+    def set_indices(self, english_words: list[str], japanese_words: list[str], japanese_syllables: list[str]) -> None:
+        """ Creates the indices of english words, japanese words and japanese syllables in the sentences. """
+        if self.english != "" and self.english_word_indices == []:
+            if self.english_words_count >= 1:
+                self.english_word_indices = find_substring_indices(
+                    [it.lower() for it in english_words],
+                    [it.lower() for it in self.english_words])
+                # print(str(self) + ": " +
+                #         ' '.join(str(index) for index in [self.english_word_indices]))
+
+        if self.japanese != "" and self.japanese_word_indices == []:
+            if self.japanese_words_count >= 1:
+                self.japanese_word_indices = find_substring_indices(
+                    [it.lower() for it in japanese_words],
+                    [it.lower() for it in self.japanese_words])
+                # print(str(self) + ": " +
+                #         ' '.join(str(index) for index in [self.japanese_word_indices]))
                 
+        if self.japanese != "" and self.japanese_syllable_indices == []:
+            if self.japanese_syllable_count >= 1:
+                self.japanese_syllable_indices = find_substring_indices(
+                    [it.lower() for it in japanese_syllables],
+                    [it.lower() for it in self.japanese_syllables])
+                # print(str(self) + ": " +
+                #         ' '.join(str(index) for index in [self.japanese_syllable_indices]))
+
     def __str__(self) -> str:
         return self.japanese_punctuated + " → " + self.english
 
@@ -99,9 +140,10 @@ def find_substring_indices(items, sub_items):
 
     return indices
 
-def str2(float):
-    return str(round(float, 2))
- 
+def str2(float_value):
+    # return str(round(float, 2))
+    return "{:.2f}".format(float_value)
+
 # Colors
 Green = (50, 220, 50)
 Orange = (220, 140, 20)
@@ -192,6 +234,10 @@ ColorByWord = {
     "sora": LightBlue,
     "daite": Orange,
     "kagayaku": Yellow,
+    "hito": Blue,
+    "vasu": Pink,
+    "Saisho": Yellow,
+    "Nibanme": Gray,
 }
 
 # Partikel-Bedeutungen:

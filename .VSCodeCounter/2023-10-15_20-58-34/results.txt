@@ -1,0 +1,102 @@
+Date : 2023-10-15 20:58:34
+Directory : e:\Coding\KaraokeMaker
+Total : 64 files,  182473 codes, 483 comments, 12993 blanks, all 195949 lines
+
+Languages
++--------------------+------------+------------+------------+------------+------------+
+| language           | files      | code       | comment    | blank      | total      |
++--------------------+------------+------------+------------+------------+------------+
+| HTML               |         30 |    178,918 |         30 |     12,497 |    191,445 |
+| Python             |         21 |      1,797 |        427 |        460 |      2,684 |
+| JSON               |          3 |      1,590 |          0 |          0 |      1,590 |
+| CSS                |          3 |        140 |         26 |         30 |        196 |
+| Properties         |          4 |         19 |          0 |          4 |         23 |
+| JSON with Comments |          1 |          7 |          0 |          0 |          7 |
+| XML                |          2 |          2 |          0 |          2 |          4 |
++--------------------+------------+------------+------------+------------+------------+
+
+Directories
++-----------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                        | files      | code       | comment    | blank      | total      |
++-----------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                           |         64 |    182,473 |        483 |     12,993 |    195,949 |
+| . (Files)                                                                   |         25 |      3,394 |        427 |        460 |      4,281 |
+| ffmpeg                                                                      |         33 |    179,058 |         56 |     12,527 |    191,641 |
+| ffmpeg\doc                                                                  |         33 |    179,058 |         56 |     12,527 |    191,641 |
+| vosk-model-ja-0.22                                                          |          6 |         21 |          0 |          6 |         27 |
+| vosk-model-ja-0.22\conf                                                     |          2 |         17 |          0 |          2 |         19 |
+| vosk-model-ja-0.22\graph                                                    |          2 |          2 |          0 |          2 |          4 |
+| vosk-model-ja-0.22\graph\phones                                             |          2 |          2 |          0 |          2 |          4 |
+| vosk-model-ja-0.22\ivector                                                  |          2 |          2 |          0 |          2 |          4 |
++-----------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++-----------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| filename                                                                    | language           | code       | comment    | blank      | total      |
++-----------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| e:\Coding\KaraokeMaker\Button.py                                            | Python             |         34 |          2 |          6 |         42 |
+| e:\Coding\KaraokeMaker\ColorHelper.py                                       | Python             |         69 |         10 |         29 |        108 |
+| e:\Coding\KaraokeMaker\Config.py                                            | Python             |         55 |         11 |         16 |         82 |
+| e:\Coding\KaraokeMaker\CruelAngelThesisJapanese.py                          | Python             |          1 |         72 |          4 |         77 |
+| e:\Coding\KaraokeMaker\CruelAngelThesisVerses.py                            | Python             |        159 |          6 |          4 |        169 |
+| e:\Coding\KaraokeMaker\CruelAngleThesisEnglish.py                           | Python             |          1 |         74 |          2 |         77 |
+| e:\Coding\KaraokeMaker\Helper.py                                            | Python             |         91 |         12 |         22 |        125 |
+| e:\Coding\KaraokeMaker\JapaneseTerm.py                                      | Python             |         17 |         22 |         14 |         53 |
+| e:\Coding\KaraokeMaker\KaraokeMaker.code-workspace                          | JSON with Comments |          7 |          0 |          0 |          7 |
+| e:\Coding\KaraokeMaker\KaraokeMaker.py                                      | Python             |        242 |         66 |         69 |        377 |
+| e:\Coding\KaraokeMaker\KaraokeTimestamps.py                                 | Python             |         39 |          3 |          9 |         51 |
+| e:\Coding\KaraokeMaker\RomajiSplitter.py                                    | Python             |         48 |          8 |         18 |         74 |
+| e:\Coding\KaraokeMaker\SurfaceObject.py                                     | Python             |         54 |         14 |         16 |         84 |
+| e:\Coding\KaraokeMaker\Timestamps - Copy.json                               | JSON               |        780 |          0 |          0 |        780 |
+| e:\Coding\KaraokeMaker\Timestamps.json                                      | JSON               |        780 |          0 |          0 |        780 |
+| e:\Coding\KaraokeMaker\Translation.py                                       | Python             |        162 |         28 |         24 |        214 |
+| e:\Coding\KaraokeMaker\Verse.py                                             | Python             |         36 |          6 |         12 |         54 |
+| e:\Coding\KaraokeMaker\VerseDisplay.py                                      | Python             |        233 |         45 |         84 |        362 |
+| e:\Coding\KaraokeMaker\Waveform.py                                          | Python             |         56 |          4 |         21 |         81 |
+| e:\Coding\KaraokeMaker\WordDisplay.py                                       | Python             |         82 |         13 |         27 |        122 |
+| e:\Coding\KaraokeMaker\WordType.py                                          | Python             |         17 |          0 |          3 |         20 |
+| e:\Coding\KaraokeMaker\audio_helper.py                                      | Python             |         56 |         16 |         20 |         92 |
+| e:\Coding\KaraokeMaker\config.json                                          | JSON               |         30 |          0 |          0 |         30 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\bootstrap.min.css                         | CSS                |          1 |          4 |          1 |          6 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\default.css                               | CSS                |        138 |          0 |         28 |        166 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\developer.html                            | HTML               |        742 |          1 |        121 |        864 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\faq.html                                  | HTML               |        732 |          1 |         92 |        825 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\fate.html                                 | HTML               |        297 |          1 |         34 |        332 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffmpeg-all.html                           | HTML               |     47,214 |          1 |      3,178 |     50,393 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffmpeg-bitstream-filters.html             | HTML               |        865 |          1 |         88 |        954 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffmpeg-codecs.html                        | HTML               |      5,715 |          1 |        336 |      6,052 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffmpeg-devices.html                       | HTML               |      2,205 |          1 |        205 |      2,411 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffmpeg-filters.html                       | HTML               |     28,242 |          1 |      1,999 |     30,242 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffmpeg-formats.html                       | HTML               |      4,082 |          1 |        277 |      4,360 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffmpeg-protocols.html                     | HTML               |      2,038 |          1 |        170 |      2,209 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffmpeg-resampler.html                     | HTML               |        342 |          1 |         23 |        366 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffmpeg-scaler.html                        | HTML               |        236 |          1 |         21 |        258 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffmpeg-utils.html                         | HTML               |      1,429 |          1 |         54 |      1,484 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffmpeg.html                               | HTML               |      2,570 |          1 |        149 |      2,720 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffplay-all.html                           | HTML               |     38,486 |          1 |      2,609 |     41,096 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffplay.html                               | HTML               |        814 |          1 |         38 |        853 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffprobe-all.html                          | HTML               |     38,784 |          1 |      2,636 |     41,421 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\ffprobe.html                              | HTML               |      1,112 |          1 |         65 |      1,178 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\general.html                              | HTML               |      1,206 |          1 |         57 |      1,264 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\git-howto.html                            | HTML               |        432 |          1 |         80 |        513 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\libavcodec.html                           | HTML               |         62 |          1 |         15 |         78 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\libavdevice.html                          | HTML               |         59 |          1 |         15 |         75 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\libavfilter.html                          | HTML               |         58 |          1 |         15 |         74 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\libavformat.html                          | HTML               |         62 |          1 |         15 |         78 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\libavutil.html                            | HTML               |         80 |          1 |         16 |         97 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\libswresample.html                        | HTML               |         78 |          1 |         18 |         97 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\libswscale.html                           | HTML               |         72 |          1 |         18 |         91 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\mailing-list-faq.html                     | HTML               |        376 |          1 |         73 |        450 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\nut.html                                  | HTML               |        188 |          1 |         24 |        213 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\platform.html                             | HTML               |        340 |          1 |         56 |        397 |
+| e:\Coding\KaraokeMaker\ffmpeg\doc\style.min.css                             | CSS                |          1 |         22 |          1 |         24 |
+| e:\Coding\KaraokeMaker\kysplitter.py                                        | Python             |        213 |         11 |         51 |        275 |
+| e:\Coding\KaraokeMaker\romajiToHiragana.py                                  | Python             |        132 |          4 |          9 |        145 |
+| e:\Coding\KaraokeMaker\vosk-model-ja-0.22\conf\mfcc.conf                    | Properties         |          7 |          0 |          1 |          8 |
+| e:\Coding\KaraokeMaker\vosk-model-ja-0.22\conf\model.conf                   | Properties         |         10 |          0 |          1 |         11 |
+| e:\Coding\KaraokeMaker\vosk-model-ja-0.22\graph\phones\optional_silence.csl | XML                |          1 |          0 |          1 |          2 |
+| e:\Coding\KaraokeMaker\vosk-model-ja-0.22\graph\phones\silence.csl          | XML                |          1 |          0 |          1 |          2 |
+| e:\Coding\KaraokeMaker\vosk-model-ja-0.22\ivector\online_cmvn.conf          | Properties         |          0 |          0 |          1 |          1 |
+| e:\Coding\KaraokeMaker\vosk-model-ja-0.22\ivector\splice.conf               | Properties         |          2 |          0 |          1 |          3 |
+| Total                                                                       |                    |    182,473 |        483 |     12,993 |    195,949 |
++-----------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+

@@ -20,7 +20,15 @@ class Button:
         self.border_color = border_color
         self.on_click = on_click
 
+        self.visible = True
+
+    def clear(self, screen):
+        pass
+            
     def draw(self, screen):
+        if not self.visible:
+            return
+        
         pygame.draw.rect(screen, self.border_color, self.rect)
         pygame.draw.rect(screen, self.color, self.inner_rect)
         text_surface = self.font.render(self.text, True, self.text_color)
@@ -29,7 +37,14 @@ class Button:
 
     def check_click(self, position):
         """ Invokes on_click if the position collides with this button and returns true. """
-        if self.rect.collidepoint(position):
+        collides = self.check_collission(position)
+        if collides:
             self.on_click()
-            return True
-        return False
+        return collides
+    
+    def check_collission(self, position):
+        """ Invokes on_click if the position collides with this button and returns true. """
+        return self.rect.collidepoint(position)
+    
+    def __repr__(self) -> str:
+        return "Button:" + str(self.text)

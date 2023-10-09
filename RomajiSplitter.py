@@ -32,8 +32,8 @@ def get_chōonpu(syllable, next_syllable):
     return None
 
 
-def split_romaji_into_syllables(word):
-    """ Splits the japanese romaji word into it syllables. """
+def split_romaji_into_syllables(word) -> list[str]:
+    """ Splits the japanese romaji word into it syllables.  Applied choonpu. """
 
     syllables = kysplitter.k_array_syl(word)
 

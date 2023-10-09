@@ -1,61 +1,58 @@
 from Verse import Verse
 from Translation import *
-import matplotlib.pyplot as plt
-
-# Use ChatGpt to ask for
-# import openai
-# # OpenAI GPT-3 API key (https://platform.openai.com/account/api-keys)
-# OpenAiKey = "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"
-# # Initialize the OpenAI API client
-# openai.api_key = OpenAiKey
-# # Define a prompt for generating color associations
-# prompt = "Associate the word 'ocean' with a color:"
-# # Generate color association using GPT-3
-# response = openai.Completion.create(
-#     engine="text-davinci-002",
-#     prompt=prompt,
-#     max_tokens=50  # Adjust max_tokens as needed
-# )
-# # Extract the generated color association from the response
-# color_association = response.choices[0].text.strip()
-# print(
-#     f"The AI associates 'ocean' with the color: {color_association}")
-
-
 
 Verses = [
-    Verse("Sora desu",
-          "Be sky",
-          [
-              Translation("Sora", "sky"),
-              Translation("desu", "Be"),
-          ]),
+    # Verse("Sora desu",
+    #       "Be sky",
+    #       [
+    #           Translation("Sora", "sky"),
+    #           Translation("desu", "Be"),
+    #       ]),
     Verse("Zankoku na tenshi no you ni",
           "Like a cruel angle",
           [
               Translation("Zankoku", "cruel"),
               Translation("na", ""),
-              Translation("tenshi", "angle"),#, [1, 3]),
+              Translation("tenshi", "angle"),
+            #   Translation("tenshi", "A angle", [1, 3]),
               Translation("no", ""),
-              Translation("you ni", "Like", color=LightBlue)
+              Translation("you ni", "Like")
           ]),
     Verse("Shonen yo, shinwa ni nare",
           "Oh young boy, become a legend!",
           [
               Translation("Shonen", "young boy"),
-              Translation("yo,", "Oh", color=(222, 0, 0)),
-              Translation("shinwa", "a legend"),
+              Translation("yo,", "Oh"),
+              Translation("shinwa", "legend"),
+            #   Translation("shinwa", "a legend"),
               Translation("ni"),
               Translation("nare", "become")
           ]),
-    Verse("Aoi kaze ga ima mune no doa wo tataitemo",
-          "A blue wind is now knocking at the door of the heart",
+    # Verse("Aoi kaze ga ima mune no doa wo tataitemo",
+    #       "A blue wind is now knocking at the door of the heart",
+    #       [
+    #           Translation("Aoi", "blue"),
+    #           Translation("kaze", "wind"), 
+    #           Translation("ga"),
+    #           Translation("ima", "now"), 
+    #           Translation("mune", "the heart"),  
+    #           Translation("no", "of"),  
+    #           Translation("doa", "the door"), 
+    #           Translation("wo"),
+    #           Translation("tataitemo", "knocking at") 
+    #       ]),
+    Verse("Aoi kaze ga ima",
+          "A blue wind is now",
           [
               Translation("Aoi", "blue"),
               Translation("kaze", "wind"), 
               Translation("ga"),
               Translation("ima", "now"), 
-              Translation("mune", "the heart"),  
+          ], 2),
+    Verse("mune no doa wo tataitemo",
+          "knocking at the door of the heart",
+          [
+              Translation("Mune", "the heart"),  
               Translation("no", "of"),  
               Translation("doa", "the door"), 
               Translation("wo"),
@@ -70,10 +67,10 @@ Verses = [
               Translation("tada", "nothing but"),  
               Translation("mitsumete", "look at") 
           ]),
-    Verse("Hohoendereu Anata",
-          "While you are smiling",
+    Verse("Hohoendereu anata",
+          "You smile",
           [
-              Translation("Hohoenderu", "are smiling"), 
+              Translation("Hohoenderu", "smile"), 
               Translation("anata", "you") 
           ]),
     Verse("Sotto fureru mono",
@@ -104,13 +101,13 @@ Verses = [
           ]),
 
 
-    Verse("Dakedo itsuka kizuku deshou",
+    Verse("Dakedo itsuka kizuku deshō",
           "But someday you will propably notice",
           [
               Translation("Dakedo", "But"),
               Translation("itsuka", "someday"),
               Translation("kizuku", "notice"),
-              Translation("deshou", "propably"),
+              Translation("deshō", "propably"),
           ]),
     Verse("Sono senaka ni wa",
           "On that back,",
@@ -188,3 +185,20 @@ Verses = [
               Translation("nare", "become")
           ]),
 ]
+
+# Verses = [
+#     Verse("Saisho no vasu",
+#           "First verse",
+#           [
+#               Translation("Saisho no", "First"),
+#               Translation("vasu", "verse"),
+#           ]),
+#     Verse("Nibanme no vasu",
+#           "Second verse",
+#           [
+#               Translation("Nibanme no", "vasu"),
+#               Translation("vasu", "verse"),
+#           ]),
+#           ]
+# for _ in range(2):
+#     Verses.extend(Verses)
