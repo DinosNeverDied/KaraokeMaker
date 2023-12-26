@@ -1,6 +1,6 @@
 from random import randint
 import time
-from sys import float_info
+from sys import float_info 
 
 # Regular colors
 Transparent = (0, 0, 0, 0)
