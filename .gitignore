@@ -47,5 +47,6 @@ nodeLanguageServer.*/**
 dist/**
 # translation files
 *.xlf
+*.pyc
 package.nls.*.json
 l10n/

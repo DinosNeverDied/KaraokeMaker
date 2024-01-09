@@ -3,7 +3,6 @@ from pygame.locals import *
 import numpy as np
 from os import path
 from Helper import *
-from CruelAngelsThesis import Verses
 from os.path import join, exists
 from pydub import AudioSegment
 import wave

@@ -184,6 +184,22 @@ Verses = [
               Translation("ni"),
               Translation("nare", "become")
           ]),
+
+    # Verse("____",
+    #       "____",
+    #       [
+    #           Translation("___", "___"),
+    #       ]),
+    # Verse("____",
+    #       "____",
+    #       [
+    #           Translation("___", "___"),
+    #       ]),
+    # Verse("____",
+    #       "____",
+    #       [
+    #           Translation("___", "___"),
+    #       ]),
 ]
 
 # Verses = [

@@ -3,128 +3,173 @@ from Translation import *
 
 Verses = [
 
-    # Verse 1
-
     Verse("Yowasa wo mikata ni tsuketa boku wa",
-          "With weakness as my ally",
+          "I made weakness an ally",
           [
               Translation("Yowasa", "weakness"),
-              Translation("mikata", "ally"),
-            #   Translation("ni", "to"),
-              Translation("tsuketa", "Made"),
-              Translation("boku", "my"),
+              Translation("mikata", "an ally"),
+              Translation("tsuketa", "made"),
+              Translation("boku", "I"),
           ]),
     Verse("Dare yori mo takaku toberu no dakara",
-          "I soar higher than anybody else",
+          "Therefore I soar higher than anybody else",
           [
-              Translation("___", "___"),
+              Translation("Dare", "Anybody"), # Who
+              Translation("yori", "than"),
+              Translation("mo", "else"),
+              Translation("takaku", "higher"),
+              Translation("toberu", "soar"), # sich erheben
+              Translation("dakara", "Because"), # So/therefore
           ]),
     Verse("Konna tokoro de tomattetara",
-          "It's a pity to linger in a place like this",
+          "If staying in a place like this",
           [
-              Translation("___", "___"),
+              Translation("Konna", "like this"),
+              Translation("tokoro", "place"),
+              Translation("tomattetara", "If staying"),
           ]),
     Verse("Nakushita mono ga kagayakanaku naru",
-          "For the things that's been lost will lose their spark",
+          "The lost things will not shine",
           [
-              Translation("___", "___"),
+              Translation("Nakushita", "lost"),
+              Translation("mono", "things"),
+              Translation("kagayakanaku", "not shine"),
+              Translation("naru", "will"),
           ]),
 
     # Verse 2
 
     Verse("Kimi ga dokoka mayotta toki ni",
-          "At times when you're lost somewhere",
+          "At times you got lost somewhere",
           [
-              Translation("___", "___"),
+              Translation("Kimi", "you"),
+              Translation("dokoka", "somewhere"),
+              Translation("mayotta", "got lost"),
+              Translation("toki", "At times"),
           ]),
     Verse("Boku no kokoro mo samayotteitara",
-          "If my heart is also adrift",
+          "If my heart was also wandering",
           [
-              Translation("___", "___"),
+              Translation("Boku", "my"),
+              Translation("kokoro", "heart"),
+              Translation("mo", "also"),
+              Translation("samayotteitara", "If was wandering"),
           ]),
     Verse("Mitsukete agerarenain da",
-          "I won't be able to find you",
+          "I can't help you find it",
           [
-              Translation("___", "___"),
+              Translation("Mitsukete", "find"),
+              Translation("agerarenain", "can't help you"),
           ]),
     Verse("Yasashisa dake janaku sono tsuyosa mo",
-          "Your kindness nor your strength",
+          "Isn't it just kindness but also strength",
           [
-              Translation("___", "___"),
+              Translation("Yasashisa", "kindness"),
+              Translation("dake", "just"),
+              Translation("janaku", "Isn't it"), # is not
+            #   Translation("sono", "that"),
+              Translation("tsuyosa", "strength"),
+              Translation("mo", "also"),
           ]),
 
     # Pre-Chorus
 
     Verse("Wakatterun da",
-          "I already know",
+          "I know",
           [
-              Translation("___", "___"),
+              Translation("Wakatterun", "know"),
           ]),
     Verse("Yoake no toki sa",
-          "It's the break of a dawn",
+          "It's the time of a dawn",
           [
-              Translation("___", "___"),
+              Translation("Yoake", "dawn"),
+              Translation("toki", "time"),
+              Translation("no", "of"),
           ]),
 
 
     # [Chorus]
     Verse("Saikou toutatsuten ni made",
-          "To the highest point of reach",
+          "Until the highest point of reach",
           [
-              Translation("___", "___"),
+              Translation("Saikou", "highest"),
+              Translation("toutatsuten", "point of reach"),
+              Translation("made", "until"),
           ]),
 
     Verse("Ikki ni kakenukete yuku kara yeah",
-          "I'll dash through all the way, yeah",
+          "Because I proceed dashing through in one go, yeah",
           [
-              Translation("___", "___"),
+              Translation("Ikki", "in one go"),
+              Translation("kakenukete", "dashing through"),
+              Translation("yuku", "proceed"),
+              Translation("kara", "Because"),
           ]),
     Verse("Mahi shite waratterun darou",
-          "I bet you're laughing, numbed by it all",
+          "I guess you are numbed laughing",
           [
-              Translation("___", "___"),
+              Translation("Mahi", "numbed"),
+              Translation("shite", "are"),
+              Translation("waratterun", "laughing"),
+              Translation("darou", "I guess"),
           ]),
     Verse("Ano hibi no itami mo kako dakara tabun",
-          "For the pain of those days is now in the past, perhaps",
+          "So those days of pain are also likely in the past",
           [
-              Translation("___", "___"),
+              Translation("Ano", "Those"),
+              Translation("hibi", "days"),
+              Translation("no", "of"),
+              Translation("itami", "pain"),
+              Translation("mo", "also"),
+              Translation("kako", "past"),
+              Translation("dakara", "so"),
+              Translation("tabun", "likely"),
           ]),
     Verse("Sekai wo teki ni shi nagara",
-          "With the world as my enemy",
+          "While making the world an enemy",
           [
-              Translation("___", "___"),
+              Translation("Sekai", "world"),
+              Translation("teki", "enemy"),
+              Translation("shi", "making"),
+              Translation("nagara", "While"),
           ]),
     Verse("Kuzuresou na ashi de fumitodomaru yeah",
-          "I stand my ground on quivering legs",
+          "Stay on my legs that are about to collapse",
           [
-              Translation("___", "___"),
+              Translation("Kuzuresou", "about to collapse"),
+              Translation("ashi", "legs"),
+              Translation("fumitodomaru", "Stay on"),
           ]),
 
     Verse("Ato sukoshi dake ugoite kure",
-          "Keep moving, just a bit more for me",
+          "Please only move a bit more",
           [
-              Translation("___", "___"),
+              Translation("Ato", "more"),
+              Translation("sukoshi", "a bit"),
+              Translation("dake", "only"),
+              Translation("ugoite", "move"),
+              Translation("kure", "please"),
           ]),
     Verse("Saa, fukkatsu da mezame no toki ga kita ima",
-          "The awakening moment, the time of awakening has come",
+          "Well now, the time of revival and awakening has come",
           [
-              Translation("___", "___"),
+              Translation("Saa", "Well now"),
+              Translation("fukkatsu", "revival"),
+              Translation("mezame", "awakening"),
+              Translation("no", "of"),
+              Translation("toki", "time"),
+              Translation("kita", "has come"),
           ]),
+    Verse("Saa, fukkatsu da mezame no toki ga kita ima",
+          "Well now, the time of revival and awakening has come",
+          [
+              Translation("Saa", "Well now"),
+              Translation("fukkatsu", "revival"),
+              Translation("mezame", "awakening"),
+              Translation("no", "of"),
+              Translation("toki", "time"),
+              Translation("kita", "has come"),
+          ]), 
 
 
-    # Verse("____",
-    #       "____",
-    #       [
-    #           Translation("___", "___"),
-    #       ]),
-    # Verse("____",
-    #       "____",
-    #       [
-    #           Translation("___", "___"),
-    #       ]),
-    # Verse("____",
-    #       "____",
-    #       [
-    #           Translation("___", "___"),
-    #       ]),
 ]

@@ -2,11 +2,9 @@ from JapaneseTerm import JapaneseTerm
 from Translation import *
 from Helper import *
 from ColorHelper import *
+import json
 
 class Verse:
-
-    def __repr__(self) -> str:
-        return self.romaji
     
     def __init__(self, romaji: str, english: str, translations: list[Translation], longer_fade_out_seconds = 0):
         self.romaji = romaji
@@ -47,10 +45,14 @@ class Verse:
                 # Use another color than these
                 used_colors = [it.color for it in translations]
 
+                if translation2.color not in TranslationColors:
+                    print("PLEASE EXTEND Translation.ColorByWord for:", translation2)
+                    return
+
                 # Get current index
                 index = TranslationColors.index(translation2.color)
 
-                # Increment index and get new color
+                # Try other colors until a fresh one is found
                 while translation2.color in used_colors:
                     index = (index + 1) % len(TranslationColors)
                     translation2.color = TranslationColors[index]
@@ -59,3 +61,39 @@ class Verse:
 
         for_each_distinct_pair(translations, check_distance)
         for_each_distinct_pair(translations, check_distance)
+        
+    def to_json_dict(self):
+        """ Convert verse to a dictionary for serializing. """
+        return {
+            "japanese": self.romaji,
+            "english": self.english,
+            "translations": {t.japanese_punctuated: t.english_punctuated for t in self.translations}}
+        
+    def __repr__(self) -> str:
+        return self.romaji
+    
+    
+def save_verses_to_json(verses: list[Verse], filepath: str):
+    """ Save verses a json file """
+    with open(filepath, "w") as file:
+        json.dump([verse.to_json_dict() for verse in verses], file, indent=4) 
+    
+def load_verses_from_json(filepath: str):
+    """ Load verses from a json file. """
+    with open(filepath, "r") as file:
+        verse_entries = json.load(file)
+        verses = []
+        
+        for verse_entry in verse_entries:
+            translation_entries = verse_entry["translations"]
+            translations = []
+            for japanese, english in translation_entries.items():
+                translations.append(Translation(japanese, english))
+            verse = Verse(
+                verse_entry["japanese"],
+                verse_entry["english"],
+                translations)
+            verses.append(verse)
+            
+        return verses
+        

@@ -20,7 +20,8 @@ class Translation:
         """ Indexes can be given as int or list[int] in case automatic extraction can be ambigious or not lead to expected results. """
         self.japanese_punctuated = japanese_punctuated
         """ Given in romaji without choonpu. """
-         
+        self.english_punctuated = english_punctuated
+        
          # No choonpu yet
         japanese = remove_nonletters(japanese_punctuated)
         japanese_words = japanese.split(' ')
@@ -39,7 +40,6 @@ class Translation:
             self.japanese_syllables.extend(syllable_list)
         self.japanese_syllable_count: int = len(self.japanese_syllables)
 
-        self.english_punctuated = english_punctuated
         self.english = remove_nonletters(english_punctuated)
         self.english_words = self.english.split(' ')
         self.english_words_count = len(self.english_words)

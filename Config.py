@@ -35,7 +35,7 @@ class Config(metaclass=PropertyMeta):
         "volume": 0.5,
         "audio_path": "The Cruel Angel's Thesis.mp3",
         # Window and background
-        "background_image_path": r"Background\Gang.jpg",
+        "current_project_folder": "CruelsAngleThesis",
         "window_width": 1920,
         "window_height": 1080,
         "background_alpha": 128,
@@ -50,7 +50,6 @@ class Config(metaclass=PropertyMeta):
         "starting_verse_index": 0,
         "immediately_highlight_first_syllable": True,
         "in_replay_mode": False,
-        "replay_json_path": "Replay.json",
         "replay_delay": 0.500,
         "audio_speed": 1,
         "fade_in_time": 2,
@@ -62,7 +61,7 @@ class Config(metaclass=PropertyMeta):
 
     def __init__(self, json_path):
         self.json_path = json_path
-        self.script_directory = path.dirname(path.abspath(__file__))
+        self.root_directory = path.dirname(path.abspath(__file__))
 
         try:
             with open(self.json_path, 'r', encoding='utf-8') as file:
@@ -73,7 +72,7 @@ class Config(metaclass=PropertyMeta):
 
     def get_absolute_path(self, relative_path: str):
         """ Joins the current working directory with the relative path. """
-        return path.join(self.script_directory, relative_path)
+        return path.join(self.root_directory, relative_path)
     
     def save(self):
         with open(self.json_path, 'w', encoding='utf-8') as file:
