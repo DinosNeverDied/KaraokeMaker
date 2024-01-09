@@ -6,6 +6,7 @@
     "font_path": "Font/NotoSans-Regular.ttf",
     "highlight_font_path": "Font/NotoSans-Regular.ttf",
     "video_output_path": "Output.mp4",
+    "current_project_folder2": "SekaiNoOwari",
     "current_project_folder": "CruelAngelsThesis",
     "volume": 1.0,
     "window_width": 1920,
@@ -30,6 +31,6 @@
     "fade_out_time": 1.5,
     "---IMPORTANT---": "",
     "sound_enabled": true,
-    "in_replay_mode": true,
+    "in_replay_mode": false,
     "---END---": ""
 }

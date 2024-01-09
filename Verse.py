@@ -4,6 +4,14 @@ from Helper import *
 from ColorHelper import *
 import json
 
+translations_without_color: list[Translation] = []
+
+def print_japanese_words_without_color():
+    if len(translations_without_color) > 0:
+        print("PLEASE EXTEND THE ColorByWord DICTIONARY")
+        for translation in translations_without_color:
+            print("    \"" + translation.japanese + "\": Gray, # " + translation.english)
+    
 class Verse:
     
     def __init__(self, romaji: str, english: str, translations: list[Translation], longer_fade_out_seconds = 0):
@@ -38,7 +46,7 @@ class Verse:
             translation.set_indices(self.english_words, self.japanese_words, self.japanese_syllables)
 
         # Get colors used in verse
-
+        
         def check_distance(translation1: Translation, translation2: Translation):
             distance = get_euclidean_color_distance(translation1.color, translation2.color)
             if distance == 0:
@@ -46,21 +54,26 @@ class Verse:
                 used_colors = [it.color for it in translations]
 
                 if translation2.color not in TranslationColors:
-                    print("PLEASE EXTEND Translation.ColorByWord for:", translation2)
+                    
+                    # Add translations without color to the list
+                    global translations_without_color
+                    japanese_words = [it.japanese for it in translations_without_color]
+                    if translation2.japanese not in japanese_words:
+                        translations_without_color.append(translation2)
                     return
 
                 # Get current index
                 index = TranslationColors.index(translation2.color)
 
-                # Try other colors until a fresh one is found
+                # Try other colors until a fitting one is found
                 while translation2.color in used_colors:
                     index = (index + 1) % len(TranslationColors)
                     translation2.color = TranslationColors[index]
 
-                print(self.romaji,": Color distance too low. Set another color.")
+                # print(self.romaji,": Color distance was too low. Another color has been set.")
 
-        for_each_distinct_pair(translations, check_distance)
-        for_each_distinct_pair(translations, check_distance)
+        for_each_combination(translations, check_distance)
+        for_each_combination(translations, check_distance)
         
     def to_json_dict(self):
         """ Convert verse to a dictionary for serializing. """
@@ -95,5 +108,7 @@ def load_verses_from_json(filepath: str):
                 translations)
             verses.append(verse)
             
+        print_japanese_words_without_color()
+        
         return verses
         

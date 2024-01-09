@@ -484,7 +484,7 @@ class KaraokerMaker:
 
         # When reached end of verse, blend out current verse and set visible next verse
         if self.current_display.state == VerseState.End_Of_Verse:
-            print("Blending out:", self.current_display.verse)
+            print_blending("Blending out: " + str(self.current_display.verse))
             self.current_display.blend_out(
                 self.current_display.verse.longer_fade_out_seconds
             )
@@ -518,7 +518,7 @@ class KaraokerMaker:
                     time_to_next_verse = tone.start - self.audio_time
                     # print("time to next verse:", time_to_next_verse)x
                     if time_to_next_verse < self.config.fade_in_time:
-                        print("Blending in:", self.next_display.verse)
+                        print_blending("Blending in: " + str(self.next_display.verse))
                         self.display_to_blend_in.blend_in()
                         self.verse_index_to_blend_in += 1
             else:
@@ -529,9 +529,12 @@ class KaraokerMaker:
                     and self.next_display
                 ):
                     if not self.next_display.visible:
-                        print("Blending in:", self.next_display.verse)
+                        print_blending("Blending in: " + str(self.next_display.verse))
                         self.next_display.blend_in()
 
-
+def print_blending(text):
+    if False:
+        print(text)
+        
 # Run the application
 karaoker_maker = KaraokerMaker()

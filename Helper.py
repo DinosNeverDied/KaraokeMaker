@@ -129,7 +129,8 @@ def find_index_of_list_in_list(list, bigger_list):
     return -1
 
 
-def for_each_distinct_pair(items, action):
+def for_each_combination(items, action):
+    """ Calls the given action for each distinct combination of two items. """
     for i in range(len(items)):
         for j in range(i + 1, len(items)):
             item1 = items[i]

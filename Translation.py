@@ -238,6 +238,63 @@ ColorByWord = {
     "vasu": Pink,
     "Saisho": Yellow,
     "Nibanme": Gray,
+    "boku": Green, # I
+    "agerarenain": Orange, # cant help you
+    "tōtatsuten": Blue, # point of reach
+    "kakenukete": Yellow, # dashing through
+    "sukoshi": Pink, # a bit
+    "toki": Cyan, # time
+    "tsuyosa": Red, # strength
+    "dakara": Orange, # Because
+    "fukkatsu": Purple, # revival
+    "mezame": Yellow, # awakening
+    "no": Blue, # of
+    "kokoro": Red, # heart
+    "kita": Cyan, # has come
+    "toki": Green, # At times
+    "kako": LightBlue, # past
+    "takaku": DarkPurple, # higher
+    "mo": DarkBlue, # also
+    "janaku": DarkGreen, # Isnt it
+    "mezame": Brown, # awakening
+    "kagayakanaku": Pink, # not shine
+    "tokoro": Cyan, # place
+    "hibi": Blue, # days
+    "mikata": Green, # an ally
+    "darō": Orange, # I guess
+    "shi": DarkGreen, # making
+    "kita": Red, # has come
+    "mo": Yellow, # also
+    "dakara": Purple, # so
+    "nagara": LightBlue, # While
+    "dokoka": DarkPurple, # somewhere
+    "samayotteitara": DarkBlue, # If was wandering
+    "toberu": Brown, # soar
+    "naru": LightBlue, # will
+    "fumitodomaru": DarkBlue, # Stay on
+    "yuku": Yellow, # proceed
+    "itami": Red, # pain
+    "no": Pink, # of
+    "made": Green, # until
+    "teki": DarkGreen, # enemy
+    "yori": Orange, # than
+    "toki": Cyan, # time
+    "kure": Purple, # please
+    "mo": Blue, # also
+    "ugoite": LightBlue, # move
+    "tsuketa": Brown, # made
+    "ashi": DarkBlue, # legs
+    "shite": DarkGreen, # are
+    "tabun": Yellow, # likely
+    "mayotta": Purple, # got lost
+    "waratterun": Pink, # laughing
+    "fukkatsu": Red, # revival
+    "toki": Cyan, # time
+    "mo": Blue, # else
+    "wo": Gray, # 
+    "wa": Gray, # 
+    "tomattetara": Orange, # If staying
+    "Yowasa": Red, # Weakness
 }
 
 # Partikel-Bedeutungen:
@@ -247,4 +304,4 @@ ColorByWord = {
 # ga = previous word was the subject
 # wo = previous word was the object
 # made = ... und Basta.
-# na = Verbindet: <Adjektiv> na <Nomen>
+# na = <Adjektiv> na <Nomen>
