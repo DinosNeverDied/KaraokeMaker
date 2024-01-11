@@ -41,6 +41,7 @@ class TextDisplay(SurfaceObject):
         # Debug settings
         self.print_debug_output = False
 
+
     def get_the_drawing_intent(self, is_highlighted: bool, color = White) -> DrawingIntent:
         """ Pretends to draw a text at the specified position. Returns the size of the non-highlighted font. """
 
@@ -52,8 +53,6 @@ class TextDisplay(SurfaceObject):
             surface = self.highlighted_font.render(self.text, True, color)
             (width, height) = self.font.size(self.text)
             big_rect = surface.get_rect()
-            # x += (width - big_rect.width) / 2.0
-            # y += (height - big_rect.height) / 1.6
             self.another_offset = ((width - big_rect.width) / 2.0, (height - big_rect.height) / 1.6)
         else:
             # Render the fold normal
@@ -123,6 +122,14 @@ class TextDisplay(SurfaceObject):
                 partial_width = fill_portion * intent.surface.get_width()
                 override_rect = Rect(0, 0, partial_width, intent.surface.get_height())
                 override_surface = intent.surface.subsurface(override_rect) # Get partial surface defined by the rect
+                
                 self.blit(override_surface, intent.offset)    
+            print("Drawed", self.text, " with color", fill_color, " and fill portion", fill_portion)
 
         return (self.width, self.height)
+    
+    def __str__(self) -> str:
+        return "TextDisplay: " + self.text
+    
+    def __repr__(self) -> str:
+        return self.__str__()

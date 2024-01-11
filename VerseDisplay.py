@@ -140,7 +140,11 @@ class VerseDisplay(SurfaceObject):
 
         # Collect syllable requests
         self.requests = []
-        self.requests.append(VerseStartRequest())
+        
+        # Add - in replay mode
+        if self.config.in_replay_mode:
+            self.requests.append(VerseStartRequest())
+            
         for translation in self.verse.translations:
             for syllable_list in translation.syllable_lists:
                 # Add syllables
@@ -159,7 +163,7 @@ class VerseDisplay(SurfaceObject):
 
     def create_japanese_text_displays(self):
         """ Measure total japanese width and create text displays """
-        self.japanese_text_displays = []
+        self.japanese_text_displays: list[TextDisplay] = []
         self.japanese_width = 0
         for request in self.requests:
             if isinstance(request, VerseStartRequest):
@@ -168,7 +172,7 @@ class VerseDisplay(SurfaceObject):
                 # self.japanese_text_displays.append(display)
                 self.japanese_width += self.space_distance_romaji + self.verse_start_display.width
             elif isinstance(request, SyllableRequest):
-                # Create and add word display
+                # Create and add display
                 display = TextDisplay(self.surface, self.config, request.syllable, request.translation.color, self.font_japanese, self.highlight_font_japanese)
                 display.offset = (self.japanese_width, 0)
                 self.japanese_text_displays.append(display)
@@ -241,25 +245,34 @@ class VerseDisplay(SurfaceObject):
         
         center_x = self.half_width - self.japanese_width / 2
 
-        # Draw syllables
+        # Iterate all syllable requests
         syllable_index = 0
         highlighted_request = None
         for request in self.requests:
+            
+            # Draw - at verse start
             if isinstance(request, VerseStartRequest):
                 color = self.japanese_text_displays[0].color
                 self.verse_start_display.draw_text(False, color, self.fill_portion_starting_dash)
                 self.verse_start_display.draw_on_parent((center_x, 0))
 
-            if isinstance(request, SyllableRequest):
+            # Draw syllable
+            elif isinstance(request, SyllableRequest):
+                
                 # Check if highlighted
                 if syllable_index == self.syllable_index:
                     highlighted_request = self.syllable_requests[syllable_index]
 
-                # Get fill portion
+                # Get highlighted flag and fill portion
                 is_highlighted = self.highlighting_enabled and request == highlighted_request
-                fill_portion = self.fill_portion if is_highlighted else (1 if syllable_index <= self.syllable_index else 0)
+                if is_highlighted and self.config.in_replay_mode:
+                    # Fill portion is between 0 and 1
+                    fill_portion = self.fill_portion
+                else:
+                    # Fill portion is 0 or 1 based on current index
+                    fill_portion = 1 if syllable_index <= self.syllable_index else 0
 
-                # Draw text
+                # Get display and draw
                 display : TextDisplay = self.japanese_text_displays[syllable_index]
                 display.draw_text(is_highlighted, request.translation.color, fill_portion)
                 display.draw_on_parent((center_x, 0))
@@ -270,6 +283,7 @@ class VerseDisplay(SurfaceObject):
                 syllable_index += 1
 
         self.highlighted_translation = highlighted_request.translation if highlighted_request else self.highlighted_translation
+
 
     def update(self, audio_time):
         super().update()
@@ -304,7 +318,7 @@ class VerseDisplay(SurfaceObject):
         
         center_x = self.half_width - self.english_width / 2
 
-        # Draw words
+        # Iterate all words
         for index, word in enumerate(self.verse.english_words):
 
             color = White
@@ -329,7 +343,7 @@ class VerseDisplay(SurfaceObject):
                 color = White
                 is_highlighted = False
 
-            # Draw text
+            # Draw english word
             display : TextDisplay = self.english_text_displays[index]
             display.draw_text(is_highlighted, color)
             display.draw_on_parent((center_x, 0))
