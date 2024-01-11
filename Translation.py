@@ -18,8 +18,10 @@ class Translation:
                  japanese_syllable_indices = [],
                  color=None):
         """ Indexes can be given as int or list[int] in case automatic extraction can be ambigious or not lead to expected results. """
+        
         self.japanese_punctuated = japanese_punctuated
         """ Given in romaji without choonpu. """
+        
         self.english_punctuated = english_punctuated
         
          # No choonpu yet
@@ -74,14 +76,14 @@ class Translation:
         elif color != None:
             self.color = color
             self.color_type = "override color"
-        elif self.japanese.lower() in ColorByWord:
-            color = ColorByWord[self.japanese.lower()]
+        elif color := ColorByWord.get(self.japanese.lower()):
             if isinstance(color, list):
                 color = color[0]
             # self.color = normalize_color(color)
             self.color = color
             self.color_type = "dictionary"
         else:
+            print("No color found for: " + self.japanese.lower())
             self.color = White
             self.color_type = "default"
 
@@ -167,7 +169,10 @@ Gray = (150, 150, 150)
 TranslationColors = [Green, Orange, Red, Pink, Blue, Yellow, Purple, Cyan, DarkPurple, DarkBlue, DarkRed, DarkOrange, DarkGreen, LightBlue, Brown, Gray]
 
 ColorByWord = {
-    "no": Gray,
+    "no": Gray, # of
+    "mo": Blue, # also, else
+    "wo": Gray, # 
+    "wa": Gray, # be
     "ni": Orange,  # To, with
     # "de": (255, 165, 0),  # Means, method
     # "wa": (0, 255, 0),
@@ -290,11 +295,24 @@ ColorByWord = {
     "waratterun": Pink, # laughing
     "fukkatsu": Red, # revival
     "toki": Cyan, # time
-    "mo": Blue, # else
-    "wo": Gray, # 
-    "wa": Gray, # 
     "tomattetara": Orange, # If staying
-    "Yowasa": Red, # Weakness
+    "yowasa": Red, # Weakness
+    "dare": Gray,
+    "konna": Brown,
+    "nakushita": DarkBlue,
+    "kimi": DarkPurple,
+    "mitsukete": Yellow,
+    "yasashisa": Green,
+    "wakatterun": LightBlue,
+    "yoake": LightBlue,
+    "saikō": Purple,
+    "ikki": Red,
+    "mahi": DarkPurple,
+    "ano": DarkBlue,
+    "sekai": Blue, # world
+    "kuzuresō": Orange,
+    "ato": Green, # more
+    "saa": Brown
 }
 
 # Partikel-Bedeutungen:
