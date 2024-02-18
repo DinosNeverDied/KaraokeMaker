@@ -40,9 +40,9 @@ class Translation:
         self,
         japanese_punctuated: str,
         english_punctuated: str = "",
-        english_word_indices=[],
-        japanese_word_indices=[],
-        japanese_syllable_indices=[],
+        english_word_indices: list=[],
+        japanese_word_indices: list=[],
+        japanese_syllable_indices: list=[],
         color=None,
     ):
         """Indexes can be given as int or list[int] in case automatic extraction can be ambigious or not lead to expected results."""
@@ -76,9 +76,11 @@ class Translation:
         self.japanese_syllables: list[str] = []
         """ Given in choonpu. """
         
-        self.english_word_indices: list[int] = None
-        self.japanese_word_indices: list[int] = None
-        self.japanese_syllable_indices: list[int] = None
+        # For manually assigning multiple english words to the japanese term. This will be assigned
+        self.english_word_indices: list[int] = english_word_indices
+        # TESTE ES IN JAPANISCH (weiß nicht obs funzt)
+        self.japanese_word_indices: list[int] = japanese_word_indices
+        self.japanese_syllable_indices: list[int] = japanese_syllable_indices
         
         for syllable_list in self.syllable_lists:
             self.japanese_syllables.extend(syllable_list)
@@ -87,13 +89,6 @@ class Translation:
         self.english = remove_nonletters(english_punctuated)
         self.english_words = self.english.split(" ")
         self.english_words_count = len(self.english_words)
-
-        # For manually assigning multiple english words to the japanese term. This will be assigned
-        self.english_word_indices = create_list_if_not(english_word_indices)
-        # TESTE ES IN JAPANISCH (weiß nicht obs funzt)
-        self.japanese_word_indices = create_list_if_not(japanese_word_indices)
-        self.japanese_syllable_indices = create_list_if_not(japanese_syllable_indices)
-
 
         # Get color by word or use white
         global previous_translation

@@ -2,209 +2,465 @@
     {
         "japanese": "Boku no kokoro mo samayou teitara",
         "english": "If my heart is also wandering",
-        "translations": {
-            "Boku": "my",
-            "kokoro": "heart",
-            "mo": "also",
-            "samayou": "wandering",
-            "teitara": "If is"
-        }
+        "translations": [
+            [
+                "Boku",
+                "my"
+            ],
+            [
+                "kokoro",
+                "heart"
+            ],
+            [
+                "mo",
+                "also"
+            ],
+            [
+                "samayou",
+                "wandering"
+            ],
+            [
+                "teitara",
+                "If is",
+                [
+                    0,
+                    3
+                ]
+            ]
+        ]
     },
     {
         "japanese": "Yowasa wo mikata ni tsuketa boku wa",
         "english": "I made weakness an ally",
-        "translations": {
-            "Yowasa": "weakness",
-            "wo": "",
-            "mikata": "an ally",
-            "ni": "",
-            "tsuketa": "made",
-            "boku": "I",
-            "wa": ""
-        }
+        "translations": [
+            [
+                "Yowasa",
+                "weakness"
+            ],
+            [
+                "mikata",
+                "an ally"
+            ],
+            [
+                "tsuketa",
+                "made"
+            ],
+            [
+                "boku",
+                "I"
+            ]
+        ]
     },
     {
         "japanese": "Dare yori mo takaku toberu no dakara",
         "english": "Therefore I soar higher than anybody else",
-        "translations": {
-            "Dare": "Anybody",
-            "yori": "than",
-            "mo": "else",
-            "takaku": "higher",
-            "toberu": "soar",
-            "dakara": "Because"
-        }
+        "translations": [
+            [
+                "Dare",
+                "Anybody"
+            ],
+            [
+                "yori",
+                "than"
+            ],
+            [
+                "mo",
+                "else"
+            ],
+            [
+                "takaku",
+                "higher"
+            ],
+            [
+                "toberu",
+                "soar"
+            ],
+            [
+                "dakara",
+                "Because"
+            ]
+        ]
     },
     {
         "japanese": "Konna tokoro de tomattetara",
         "english": "If staying in a place like this",
-        "translations": {
-            "Konna": "like this",
-            "tokoro": "place",
-            "tomattetara": "If staying"
-        }
+        "translations": [
+            [
+                "Konna",
+                "like this"
+            ],
+            [
+                "tokoro",
+                "place"
+            ],
+            [
+                "tomattetara",
+                "If staying"
+            ]
+        ]
     },
     {
         "japanese": "Nakushita mono ga kagayakanaku naru",
         "english": "The lost things will not shine",
-        "translations": {
-            "Nakushita": "lost",
-            "mono": "things",
-            "kagayakanaku": "not shine",
-            "naru": "will"
-        }
+        "translations": [
+            [
+                "Nakushita",
+                "lost"
+            ],
+            [
+                "mono",
+                "things"
+            ],
+            [
+                "kagayakanaku",
+                "not shine"
+            ],
+            [
+                "naru",
+                "will"
+            ]
+        ]
     },
     {
         "japanese": "Kimi ga dokoka mayotta toki ni",
         "english": "At times you got lost somewhere",
-        "translations": {
-            "Kimi": "you",
-            "dokoka": "somewhere",
-            "mayotta": "got lost",
-            "toki": "At times"
-        }
+        "translations": [
+            [
+                "Kimi",
+                "you"
+            ],
+            [
+                "dokoka",
+                "somewhere"
+            ],
+            [
+                "mayotta",
+                "got lost"
+            ],
+            [
+                "toki",
+                "At times"
+            ]
+        ]
     },
     {
         "japanese": "Boku no kokoro mo samayou teitara",
         "english": "If my heart is also wandering",
-        "translations": {
-            "Boku": "my",
-            "kokoro": "heart",
-            "mo": "also",
-            "[sama]you": "wandering",
-            "teitara": "If is"
-        }
+        "translations": [
+            [
+                "Boku",
+                "my"
+            ],
+            [
+                "kokoro",
+                "heart"
+            ],
+            [
+                "mo",
+                "also"
+            ],
+            [
+                "sama",
+                "wandering"
+            ],
+            [
+                "teitara",
+                "If is"
+            ]
+        ]
     },
     {
         "japanese": "Mitsukete agerarenain da",
         "english": "I can't help you find it",
-        "translations": {
-            "Mitsukete": "find",
-            "agerarenain": "can't help you"
-        }
+        "translations": [
+            [
+                "Mitsukete",
+                "find"
+            ],
+            [
+                "agerarenain",
+                "can't help you"
+            ]
+        ]
     },
     {
         "japanese": "Yasashisa dake janaku sono tsuyosa mo",
         "english": "Isn't it just kindness but also strength",
-        "translations": {
-            "Yasashisa": "kindness",
-            "dake": "just",
-            "janaku": "Isn't it",
-            "tsuyosa": "strength",
-            "mo": "also"
-        }
+        "translations": [
+            [
+                "Yasashisa",
+                "kindness"
+            ],
+            [
+                "dake",
+                "just"
+            ],
+            [
+                "janaku",
+                "Isn't it"
+            ],
+            [
+                "tsuyosa",
+                "strength"
+            ],
+            [
+                "mo",
+                "also"
+            ]
+        ]
     },
     {
         "japanese": "Wakatterun da",
         "english": "I know",
-        "translations": {
-            "Wakatterun": "know"
-        }
+        "translations": [
+            [
+                "Wakatterun",
+                "know"
+            ]
+        ]
     },
     {
         "japanese": "Yoake no toki sa",
         "english": "It's the time of a dawn",
-        "translations": {
-            "Yoake": "dawn",
-            "toki": "time",
-            "no": "of"
-        }
+        "translations": [
+            [
+                "Yoake",
+                "dawn"
+            ],
+            [
+                "toki",
+                "time"
+            ],
+            [
+                "no",
+                "of"
+            ]
+        ]
     },
     {
         "japanese": "Saikou toutatsuten ni made",
         "english": "Until the highest point of reach",
-        "translations": {
-            "Saikou": "highest",
-            "toutatsuten": "point of reach",
-            "made": "until"
-        }
+        "translations": [
+            [
+                "Saikou",
+                "highest"
+            ],
+            [
+                "toutatsuten",
+                "point of reach"
+            ],
+            [
+                "made",
+                "until"
+            ]
+        ]
     },
     {
         "japanese": "Ikki ni kakenukete yuku kara yeah",
         "english": "Because I proceed dashing through in one go, yeah",
-        "translations": {
-            "Ikki": "in one go",
-            "kakenukete": "dashing through",
-            "yuku": "proceed",
-            "kara": "Because"
-        }
+        "translations": [
+            [
+                "Ikki",
+                "in one go"
+            ],
+            [
+                "kakenukete",
+                "dashing through"
+            ],
+            [
+                "yuku",
+                "proceed"
+            ],
+            [
+                "kara",
+                "Because"
+            ]
+        ]
     },
     {
         "japanese": "Mahi shite waratterun darou",
         "english": "I guess you are numbed laughing",
-        "translations": {
-            "Mahi": "numbed",
-            "shite": "are",
-            "waratterun": "laughing",
-            "darou": "I guess"
-        }
+        "translations": [
+            [
+                "Mahi",
+                "numbed"
+            ],
+            [
+                "shite",
+                "are"
+            ],
+            [
+                "waratterun",
+                "laughing"
+            ],
+            [
+                "darou",
+                "I guess"
+            ]
+        ]
     },
     {
         "japanese": "Ano hibi no itami mo kako dakara tabun",
         "english": "So those days of pain are also likely in the past",
-        "translations": {
-            "Ano": "Those",
-            "hibi": "days",
-            "no": "of",
-            "itami": "pain",
-            "mo": "also",
-            "kako": "past",
-            "dakara": "so",
-            "tabun": "likely"
-        }
+        "translations": [
+            [
+                "Ano",
+                "Those"
+            ],
+            [
+                "hibi",
+                "days"
+            ],
+            [
+                "no",
+                "of"
+            ],
+            [
+                "itami",
+                "pain"
+            ],
+            [
+                "mo",
+                "also"
+            ],
+            [
+                "kako",
+                "past"
+            ],
+            [
+                "dakara",
+                "so"
+            ],
+            [
+                "tabun",
+                "likely"
+            ]
+        ]
     },
     {
         "japanese": "Sekai wo teki ni shi nagara",
         "english": "While making the world an enemy",
-        "translations": {
-            "Sekai": "world",
-            "teki": "enemy",
-            "shi": "making",
-            "nagara": "While"
-        }
+        "translations": [
+            [
+                "Sekai",
+                "world"
+            ],
+            [
+                "teki",
+                "enemy"
+            ],
+            [
+                "shi",
+                "making"
+            ],
+            [
+                "nagara",
+                "While"
+            ]
+        ]
     },
     {
         "japanese": "Kuzuresou na ashi de fumitodomaru yeah",
         "english": "Stay on my legs that are about to collapse",
-        "translations": {
-            "Kuzuresou": "about to collapse",
-            "ashi": "legs",
-            "fumitodomaru": "Stay on"
-        }
+        "translations": [
+            [
+                "Kuzuresou",
+                "about to collapse"
+            ],
+            [
+                "ashi",
+                "legs"
+            ],
+            [
+                "fumitodomaru",
+                "Stay on"
+            ]
+        ]
     },
     {
         "japanese": "Ato sukoshi dake ugoite kure",
         "english": "Please only move a bit more",
-        "translations": {
-            "Ato": "more",
-            "sukoshi": "a bit",
-            "dake": "only",
-            "ugoite": "move",
-            "kure": "please"
-        }
+        "translations": [
+            [
+                "Ato",
+                "more"
+            ],
+            [
+                "sukoshi",
+                "a bit"
+            ],
+            [
+                "dake",
+                "only"
+            ],
+            [
+                "ugoite",
+                "move"
+            ],
+            [
+                "kure",
+                "please"
+            ]
+        ]
     },
     {
         "japanese": "Saa, fukkatsu da mezame no toki ga kita ima",
         "english": "Well now, the time of revival and awakening has come",
-        "translations": {
-            "Saa": "Well now",
-            "fukkatsu": "revival",
-            "mezame": "awakening",
-            "no": "of",
-            "toki": "time",
-            "kita": "has come"
-        }
+        "translations": [
+            [
+                "Saa",
+                "Well now"
+            ],
+            [
+                "fukkatsu",
+                "revival"
+            ],
+            [
+                "mezame",
+                "awakening"
+            ],
+            [
+                "no",
+                "of"
+            ],
+            [
+                "toki",
+                "time"
+            ],
+            [
+                "kita",
+                "has come"
+            ]
+        ]
     },
     {
         "japanese": "Saa, fukkatsu da mezame no toki ga kita ima",
         "english": "Well now, the time of revival and awakening has come",
-        "translations": {
-            "Saa": "Well now",
-            "fukkatsu": "revival",
-            "mezame": "awakening",
-            "no": "of",
-            "toki": "time",
-            "kita": "has come"
-        }
+        "translations": [
+            [
+                "Saa",
+                "Well now"
+            ],
+            [
+                "fukkatsu",
+                "revival"
+            ],
+            [
+                "mezame",
+                "awakening"
+            ],
+            [
+                "no",
+                "of"
+            ],
+            [
+                "toki",
+                "time"
+            ],
+            [
+                "kita",
+                "has come"
+            ]
+        ]
     }
 ]

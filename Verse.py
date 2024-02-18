@@ -114,13 +114,24 @@ def load_verses_from_json(filepath: str):
     translations_without_color: list[Translation] = []
 
     for verse_entry in verse_entries:
+        japanese = verse_entry["japanese"]
+        english = verse_entry["english"]
+            
         translation_entries = verse_entry["translations"]
         translations = []
-        for japanese, english in translation_entries.items():
-            translations.append(Translation(japanese, english))
+        
+        for entry in translation_entries:
+
+            japanese_word, english_word = entry[0], entry[1]
+            english_word_indices = entry[2] if len(entry) > 2 else []
+            japanese_word_indices = entry[3] if len(entry) > 3 else []
+            translations.append(Translation(japanese_word, english_word, english_word_indices, japanese_word_indices))
+            
+        # Add missing translations
+            
         verse = Verse(
-            verse_entry["japanese"],
-            verse_entry["english"],
+            japanese,
+            english,
             translations,
             0,
             translations_without_color,
