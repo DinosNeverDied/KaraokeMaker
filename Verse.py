@@ -16,6 +16,8 @@ class Verse:
         longer_fade_out_seconds=0,
         translations_without_color: list[Translation] = None,
     ):
+        self.add_missing_translations(romaji, translations)
+        
         self.romaji = romaji
         self.english = english
         self.translations = translations
@@ -95,6 +97,36 @@ class Verse:
             },
         }
 
+
+    def add_missing_translations(self, romaji, translations):
+        """ Add missing translations, particles for instance. """
+        translations_copy = list(translations)
+        translation = translations_copy.pop(0)
+        offset = 0
+        romaji_lettersonly = remove_nonletters(romaji)
+        splits = romaji_lettersonly.split()
+        # Go from word to word.
+        for word in splits:
+            # Check if current translation has the word
+            if translation and translation.japanese_words_plain[offset] == word:
+                offset += 1
+                if offset >= len(translation.japanese_words_plain):
+                    if translations_copy:
+                        # Get the next translation
+                        translation = translations_copy.pop(0)
+                        offset = 0
+                    else:
+                        # There are no translations left but maybe there is one word left at the end
+                        translation = None
+            else:
+                # If the word is not in the translation, add a new translation for the word
+                translations.insert(translations.index(translation) if translation else len(translations), Translation(word, ""))
+                offset = 0
+              
+        romaji_from_translations = " ".join([it.japanese_plain for it in translations])
+        assert(romaji_from_translations == romaji_lettersonly)
+              
+              
     def __repr__(self) -> str:
         return self.romaji
 
@@ -114,11 +146,11 @@ def load_verses_from_json(filepath: str):
     translations_without_color: list[Translation] = []
 
     for verse_entry in verse_entries:
-        japanese = verse_entry["japanese"]
-        english = verse_entry["english"]
+        japanese: str = verse_entry["japanese"]
+        english: str = verse_entry["english"]
             
         translation_entries = verse_entry["translations"]
-        translations = []
+        translations: list[Translation] = []
         
         for entry in translation_entries:
 
@@ -126,8 +158,6 @@ def load_verses_from_json(filepath: str):
             english_word_indices = entry[2] if len(entry) > 2 else []
             japanese_word_indices = entry[3] if len(entry) > 3 else []
             translations.append(Translation(japanese_word, english_word, english_word_indices, japanese_word_indices))
-            
-        # Add missing translations
             
         verse = Verse(
             japanese,

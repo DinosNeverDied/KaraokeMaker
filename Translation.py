@@ -55,13 +55,14 @@ class Translation:
 
         self.english_punctuated = english_punctuated
 
-        japanese = remove_nonletters(japanese_punctuated, True, ["[", "]"])
+        self.japanese_plain = remove_nonletters(japanese_punctuated, True, ["[", "]"])
         """ Japanese translation without symbols, without choonpu. """
-
-        japanese_words = japanese.split(" ")
+        
+        self.japanese_words_plain = self.japanese_plain.split(" ")
+        """ Without symbols and choonpu. """
 
         self.syllable_lists = [
-            split_romaji_into_syllables_with_chōonpu(word) for word in japanese_words
+            split_romaji_into_syllables_with_chōonpu(word) for word in self.japanese_words_plain
         ]
         """ Given in choonpu. """
 
@@ -157,13 +158,24 @@ class Translation:
                 # print(str(self) + ": " +
                 #         ' '.join(str(index) for index in [self.japanese_syllable_indices]))
 
+
     def __str__(self) -> str:
         return self.japanese_punctuated + " → " + self.english
+
 
     def __repr__(self) -> str:
         return str(self)
 
 
+    def copy(self):
+        return Translation(
+            self.japanese_punctuated, 
+            self.english_punctuated, 
+            self.english_word_indices, 
+            self.japanese_word_indices, 
+            self.japanese_syllable_indices)
+        
+        
 def find_substring_indices(items, sub_items):
     """Returns all indices of the sub items in the list of items."""
     indices = []

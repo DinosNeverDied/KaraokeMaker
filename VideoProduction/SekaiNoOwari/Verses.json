@@ -53,7 +53,7 @@
     },
     {
         "japanese": "Dare yori mo takaku toberu no dakara",
-        "english": "Therefore I soar higher than anybody else",
+        "english": "Because I soar higher than anybody else",
         "translations": [
             [
                 "Dare",
@@ -160,12 +160,16 @@
                 "also"
             ],
             [
-                "sama",
+                "samayou",
                 "wandering"
             ],
             [
                 "teitara",
-                "If is"
+                "If is",
+                [
+                    0,
+                    3
+                ]
             ]
         ]
     },
@@ -185,7 +189,7 @@
     },
     {
         "japanese": "Yasashisa dake janaku sono tsuyosa mo",
-        "english": "Isn't it just kindness but also strength",
+        "english": "Isn't it just that kindness but also strength",
         "translations": [
             [
                 "Yasashisa",
@@ -206,6 +210,10 @@
             [
                 "mo",
                 "also"
+            ],
+            [
+                "sono",
+                "that"
             ]
         ]
     },
@@ -230,10 +238,6 @@
             [
                 "toki",
                 "time"
-            ],
-            [
-                "no",
-                "of"
             ]
         ]
     },
@@ -361,7 +365,7 @@
     },
     {
         "japanese": "Kuzuresou na ashi de fumitodomaru yeah",
-        "english": "Stay on my legs that are about to collapse",
+        "english": "Staying on legs that are about to collapse",
         "translations": [
             [
                 "Kuzuresou",
@@ -373,7 +377,7 @@
             ],
             [
                 "fumitodomaru",
-                "Stay on"
+                "Staying on"
             ]
         ]
     },
@@ -409,7 +413,7 @@
         "translations": [
             [
                 "Saa",
-                "Well now"
+                "Well"
             ],
             [
                 "fukkatsu",
@@ -430,6 +434,10 @@
             [
                 "kita",
                 "has come"
+            ],
+            [
+                "ima",
+                "now"
             ]
         ]
     },

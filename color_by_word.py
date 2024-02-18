@@ -16,7 +16,7 @@ DarkGreen = (20, 160, 120)
 # Other colors
 LightBlue = (110, 180, 240)
 Brown = (150, 110, 70)
-Gray = (150, 150, 150)
+Gray = (130, 130, 130)
 
 
 TranslationColors = [Green, Orange, Red, Pink, Blue, Yellow, Purple, Cyan, DarkPurple, DarkBlue, DarkRed, DarkOrange, DarkGreen, LightBlue, Brown, Gray]
@@ -67,7 +67,7 @@ color_by_word = {
     "itsuka": Orange,  # Someday (Orange)
     "kizuku": Yellow,  # Notice (Yellow)
     "deshou": Green,  # I Suppose (Green)
-    "sono": Gray,  # That (Orange)
+    "sono": Orange,  # That (Orange)
     "senaka": DarkOrange,  # Back (Gray)
     "hane": Yellow,  # Feathers/Wings (Yellow)
     "aru": Green,  # Exists (Green)
@@ -129,7 +129,7 @@ color_by_word = {
     "dokoka": DarkPurple, # somewhere
     "samayō": DarkBlue,
     "toberu": Brown, # soar
-    "naru": LightBlue, # will
+    "naru": Green, # will
     "fumitodomaru": DarkBlue, # Stay on
     "yuku": Yellow, # proceed
     "itami": Red, # pain
@@ -151,7 +151,7 @@ color_by_word = {
     "toki": Cyan, # time
     "tomattetara": Orange, # If staying
     "yowasa": Red, # Weakness
-    "dare": Gray,
+    "dare": Orange,
     "konna": Brown,
     "nakushita": DarkBlue,
     "kimi": DarkPurple,
@@ -167,7 +167,7 @@ color_by_word = {
     "kuzuresō": Orange,
     "ato": Green, # more
     "saa": Brown,
-    "teitara": Gray, # If is
+    "teitara": Yellow, # If is
     "wa": Gray, #
 }
 
