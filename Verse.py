@@ -4,17 +4,9 @@ from Helper import *
 from ColorHelper import *
 import json
 
-translations_without_color: list[Translation] = []
-
-def print_japanese_words_without_color():
-    if len(translations_without_color) > 0:
-        print("PLEASE EXTEND THE ColorByWord DICTIONARY")
-        for translation in translations_without_color:
-            print("    \"" + translation.japanese + "\": Gray, # " + translation.english)
-    
 class Verse:
     
-    def __init__(self, romaji: str, english: str, translations: list[Translation], longer_fade_out_seconds = 0):
+    def __init__(self, romaji: str, english: str, translations: list[Translation], longer_fade_out_seconds = 0, translations_without_color = None):
         self.romaji = romaji
         self.english = english
         self.translations = translations
@@ -55,11 +47,11 @@ class Verse:
 
                 if translation2.color not in TranslationColors:
                     
-                    # Add translations without color to the list
-                    global translations_without_color
-                    japanese_words = [it.japanese for it in translations_without_color]
-                    if translation2.japanese not in japanese_words:
-                        translations_without_color.append(translation2)
+                    if translations_without_color:
+                        # Add translations missing colors to the list
+                        japanese_words = [it.japanese for it in translations_without_color]
+                        if translation2.japanese not in japanese_words:
+                            translations_without_color.append(translation2)
                     return
 
                 # Get current index
@@ -90,25 +82,35 @@ def save_verses_to_json(verses: list[Verse], filepath: str):
     """ Save verses a json file """
     with open(filepath, "w") as file:
         json.dump([verse.to_json_dict() for verse in verses], file, indent=4) 
+ 
     
 def load_verses_from_json(filepath: str):
     """ Load verses from a json file. """
     with open(filepath, "r") as file:
         verse_entries = json.load(file)
-        verses = []
         
-        for verse_entry in verse_entries:
-            translation_entries = verse_entry["translations"]
-            translations = []
-            for japanese, english in translation_entries.items():
-                translations.append(Translation(japanese, english))
-            verse = Verse(
-                verse_entry["japanese"],
-                verse_entry["english"],
-                translations)
-            verses.append(verse)
+    verses = []
+    translations_without_color: list[Translation] = []
+
+    for verse_entry in verse_entries:
+        translation_entries = verse_entry["translations"]
+        translations = []
+        
+        for japanese, english in translation_entries.items():
+            translations.append(Translation(japanese, english))
             
-        print_japanese_words_without_color()
+        verse = Verse(
+            verse_entry["japanese"],
+            verse_entry["english"],
+            translations,
+            0,
+            translations_without_color)
+        verses.append(verse)
         
-        return verses
-        
+    if len(translations_without_color) > 0:
+        print("PLEASE EXTEND THE ColorByWord DICTIONARY")
+        for translation in translations_without_color:
+            print("    \"" + translation.japanese + "\": Gray, # " + translation.english)
+
+    return verses
+    

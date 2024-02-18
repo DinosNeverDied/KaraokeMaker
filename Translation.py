@@ -29,7 +29,7 @@ class Translation:
         
         japanese_words = japanese.split(' ')
         
-        self.syllable_lists = [split_romaji_into_syllables(word) for word in japanese_words]
+        self.syllable_lists = [split_romaji_into_syllables_with_chōonpu(word) for word in japanese_words]
         """ Given in choonpu. """
         
         self.japanese_words = [''.join(it) for it in self.syllable_lists]
