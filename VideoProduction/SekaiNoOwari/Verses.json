@@ -1,5 +1,16 @@
 [
     {
+        "japanese": "Boku no kokoro mo samayou teitara",
+        "english": "If my heart is also wandering",
+        "translations": {
+            "Boku": "my",
+            "kokoro": "heart",
+            "mo": "also",
+            "samayou": "wandering",
+            "teitara": "If is"
+        }
+    },
+    {
         "japanese": "Yowasa wo mikata ni tsuketa boku wa",
         "english": "I made weakness an ally",
         "translations": {
@@ -60,7 +71,7 @@
             "Boku": "my",
             "kokoro": "heart",
             "mo": "also",
-            "samayotteitara": "If was wandering"
+            "[sama]yo[ttei]tara": "If was wandering"
         }
     },
     {

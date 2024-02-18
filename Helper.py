@@ -42,6 +42,9 @@ ForestBrown = (139, 69, 19)
 RoseGold = (183, 110, 121)
 RoyalBlue = (65, 105, 225)
 
+def get_reversed_list(original_list):
+    return original_list[::-1]
+
 class Watch:
     """ Create a watch to start a measure. Get elapsed seconds with "elapsed" or print them with "print()". """
     def __init__(self, printing_enabled = True) -> None:
@@ -94,11 +97,13 @@ def calculate_average(float_list):
     return average
 
 
-def remove_nonletters(text, allow_whitespace=True):
+def remove_nonletters(text, allow_whitespace=True, allowed_nonletters = []):
     if allow_whitespace:
-        return ''.join(char for char in text if char.isalpha() or char == ' ')
+        return ''.join(char for char in text if char.isalpha()
+                       or char in allowed_nonletters or char == ' ')
     else:
-        return ''.join(char for char in text if char.isalpha())
+        return ''.join(char for char in text if char.isalpha()
+                       or char in allowed_nonletters)
 
 
 def get_random_color():

@@ -124,7 +124,8 @@ class TextDisplay(SurfaceObject):
                 override_surface = intent.surface.subsurface(override_rect) # Get partial surface defined by the rect
                 
                 self.blit(override_surface, intent.offset)    
-            print("Drawed", self.text, " with color", fill_color, " and fill portion", fill_portion)
+                
+            # print("Drawed", self.text, " with color", fill_color, " and fill portion", fill_portion)
 
         return (self.width, self.height)
     

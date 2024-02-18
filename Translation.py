@@ -24,15 +24,19 @@ class Translation:
         
         self.english_punctuated = english_punctuated
         
-         # No choonpu yet
-        japanese = remove_nonletters(japanese_punctuated)
+        japanese = remove_nonletters(japanese_punctuated, True, ["[" , "]"])
+        """ Japanese translation without symbols, without choonpu. """
+        
         japanese_words = japanese.split(' ')
         
         self.syllable_lists = [split_romaji_into_syllables(word) for word in japanese_words]
         """ Given in choonpu. """
+        
         self.japanese_words = [''.join(it) for it in self.syllable_lists]
         """ Given in choonpu. """
+        
         self.japanese_words_count: int = len(self.japanese_words)
+        
         self.japanese = ' '.join(self.japanese_words)
         """ Given in choonpu. """
 

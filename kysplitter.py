@@ -42,7 +42,6 @@ def k_array_word(karaText):
 
 
 def k_array_syl(karaText):
-    karaString=""
     karaSplit_array = []
     ln = len (karaText)
     l=0
