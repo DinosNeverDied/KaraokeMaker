@@ -141,3 +141,8 @@ def for_each_combination(items, action):
             item1 = items[i]
             item2 = items[j]
             action(item1, item2)
+            
+            
+def create_list_if_not(object):
+    """ Convert the object to a list if it is no list yet. """
+    return [object] if not isinstance(object, list) else object

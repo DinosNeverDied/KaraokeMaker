@@ -1,5 +1,6 @@
 jamdict.db
 
+.pyc
 .DS_Store
 .huskyrc.json
 out

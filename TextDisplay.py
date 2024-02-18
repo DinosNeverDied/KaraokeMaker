@@ -40,6 +40,7 @@ class TextDisplay(SurfaceObject):
 
         # Debug settings
         self.print_debug_output = False
+        self.print_debug_output = True
 
 
     def get_the_drawing_intent(self, is_highlighted: bool, color = White) -> DrawingIntent:
@@ -129,8 +130,10 @@ class TextDisplay(SurfaceObject):
 
         return (self.width, self.height)
     
+    
     def __str__(self) -> str:
         return "TextDisplay: " + self.text
+    
     
     def __repr__(self) -> str:
         return self.__str__()

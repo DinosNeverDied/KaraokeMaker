@@ -65,13 +65,14 @@
         }
     },
     {
-        "japanese": "Boku no kokoro mo samayotteitara",
-        "english": "If my heart was also wandering",
+        "japanese": "Boku no kokoro mo samayou teitara",
+        "english": "If my heart is also wandering",
         "translations": {
             "Boku": "my",
             "kokoro": "heart",
             "mo": "also",
-            "[sama]yo[ttei]tara": "If was wandering"
+            "[sama]you": "wandering",
+            "teitara": "If is"
         }
     },
     {

@@ -3,29 +3,38 @@ from Translation import *
 from Helper import *
 from ColorHelper import *
 import json
+from color_by_word import *
+
 
 class Verse:
-    
-    def __init__(self, romaji: str, english: str, translations: list[Translation], longer_fade_out_seconds = 0, translations_without_color = None):
+
+    def __init__(
+        self,
+        romaji: str,
+        english: str,
+        translations: list[Translation],
+        longer_fade_out_seconds=0,
+        translations_without_color: list[Translation] = None,
+    ):
         self.romaji = romaji
         self.english = english
         self.translations = translations
         self.longer_fade_out_seconds = longer_fade_out_seconds
-        
+
         self.syllables: list[str] = sum(
-            (translation.japanese_syllables for translation in translations), [])
+            (translation.japanese_syllables for translation in translations), []
+        )
         self.syllable_count = len(self.syllables)
 
         # self.remove_nonletters(word) for word in romaji.split(' ')]
         self.terms: list[JapaneseTerm] = [
-            JapaneseTerm(translation) for translation in translations]
+            JapaneseTerm(translation) for translation in translations
+        ]
         self.word_count = len(self.terms)
-        self.japanese_words: list[str] = sum(
-            (term.words for term in self.terms), [])
+        self.japanese_words: list[str] = sum((term.words for term in self.terms), [])
 
-        splits = english.split(' ')
-        self.english_words: list[str] = [
-            remove_nonletters(split) for split in splits]
+        splits = english.split(" ")
+        self.english_words: list[str] = [remove_nonletters(split) for split in splits]
         self.english_word_count = len(self.english_words)
         self.japanese_word_count = len(self.japanese_words)
 
@@ -35,82 +44,92 @@ class Verse:
 
         # Create indices of english words and japanese syllables
         for translation in translations:
-            translation.set_indices(self.english_words, self.japanese_words, self.japanese_syllables)
+            translation.set_indices(
+                self.english_words, self.japanese_words, self.japanese_syllables
+            )
 
         # Get colors used in verse
-        
-        def check_distance(translation1: Translation, translation2: Translation):
-            distance = get_euclidean_color_distance(translation1.color, translation2.color)
+
+        def change_second_color_when_too_close(
+            translation1: Translation, translation2: Translation
+        ):
+            """Get color distance between translations and may change color of translation2"""
+            
+            if translation2.color_type == ColorType.Particle:
+                return
+            
+            distance = get_euclidean_color_distance(
+                translation1.color, translation2.color
+            )
             if distance == 0:
-                # Use another color than these
-                used_colors = [it.color for it in translations]
-
+                # Particles are allowed to have same colors on multiple elements
                 if translation2.color not in TranslationColors:
-                    
-                    if translations_without_color:
-                        # Add translations missing colors to the list
-                        japanese_words = [it.japanese for it in translations_without_color]
-                        if translation2.japanese not in japanese_words:
-                            translations_without_color.append(translation2)
+                    # Add translations without color to the list
+                    japanese_words = [it.japanese for it in translations_without_color]
+                    if translation2.japanese not in japanese_words:
+                        translations_without_color.append(translation2)
                     return
+                else:
+                    # Use another color than these
+                    used_colors = [it.color for it in translations]
 
-                # Get current index
-                index = TranslationColors.index(translation2.color)
+                    # Get current index
+                    index = TranslationColors.index(translation2.color)
 
-                # Try other colors until a fitting one is found
-                while translation2.color in used_colors:
-                    index = (index + 1) % len(TranslationColors)
-                    translation2.color = TranslationColors[index]
+                    # Use another color until a fitting one is found
+                    while translation2.color in used_colors:
+                        index = (index + 1) % len(TranslationColors)
+                        translation2.color = TranslationColors[index]
 
-                # print(self.romaji,": Color distance was too low. Another color has been set.")
+                    # print(self.romaji,": Color distance was too low. Another color has been set.")
 
-        for_each_combination(translations, check_distance)
-        for_each_combination(translations, check_distance)
-        
+        for_each_combination(translations, change_second_color_when_too_close)
+
     def to_json_dict(self):
-        """ Convert verse to a dictionary for serializing. """
+        """Convert verse to a dictionary for serializing."""
         return {
             "japanese": self.romaji,
             "english": self.english,
-            "translations": {t.japanese_punctuated: t.english_punctuated for t in self.translations}}
-        
+            "translations": {
+                t.japanese_punctuated: t.english_punctuated for t in self.translations
+            },
+        }
+
     def __repr__(self) -> str:
         return self.romaji
-    
-    
+
+
 def save_verses_to_json(verses: list[Verse], filepath: str):
-    """ Save verses a json file """
+    """Save verses a json file"""
     with open(filepath, "w") as file:
-        json.dump([verse.to_json_dict() for verse in verses], file, indent=4) 
- 
-    
+        json.dump([verse.to_json_dict() for verse in verses], file, indent=4)
+
+
 def load_verses_from_json(filepath: str):
-    """ Load verses from a json file. """
+    """Load verses from a json file."""
     with open(filepath, "r") as file:
         verse_entries = json.load(file)
-        
+
     verses = []
     translations_without_color: list[Translation] = []
 
     for verse_entry in verse_entries:
         translation_entries = verse_entry["translations"]
         translations = []
-        
         for japanese, english in translation_entries.items():
             translations.append(Translation(japanese, english))
-            
         verse = Verse(
             verse_entry["japanese"],
             verse_entry["english"],
             translations,
             0,
-            translations_without_color)
+            translations_without_color,
+        )
         verses.append(verse)
-        
+
     if len(translations_without_color) > 0:
-        print("PLEASE EXTEND THE ColorByWord DICTIONARY")
+        print("\n⚠ Please extend the color_by_word dictionary.\n" + "Copy this text:")
         for translation in translations_without_color:
-            print("    \"" + translation.japanese + "\": Gray, # " + translation.english)
+            print('    "' + translation.japanese + '": Gray, # ' + translation.english)
 
     return verses
-    

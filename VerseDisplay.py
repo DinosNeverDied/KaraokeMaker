@@ -16,6 +16,7 @@ from PygameHelper import *
 from KaraokeTimestamps import *
 
 class VerseDisplay(SurfaceObject):
+    
     def __init__(self, screen, config: Config, verse: Verse,
                  verse_index: int, name: str, timestamps: KaraokeTimestamps = None):
         super().__init__(screen, config.window_width, 0.4 * config.window_height, name)
@@ -47,11 +48,14 @@ class VerseDisplay(SurfaceObject):
         self.setup_verse()
         self.request_redraw()
     
+    
     def blend_in(self, time_offset = 0, callback = None):
         self.start_blending(0, 350, self.config.fade_in_time + time_offset, callback)
 
+
     def blend_out(self, time_offset = 0):
         self.start_blending(350, 0, self.config.fade_out_time + time_offset)
+
 
     @property
     def max_width_using_default_font(self):
@@ -61,6 +65,7 @@ class VerseDisplay(SurfaceObject):
         romaji_width = measure_text(self.verse.romaji, self.default_font).width + total_space_distance_japanese
         english_width = measure_text(self.verse.english, self.default_font).width + total_space_distance_english
         return max(romaji_width, english_width)
+    
     
     @property
     def state(self) -> VerseState:
@@ -92,15 +97,18 @@ class VerseDisplay(SurfaceObject):
         else:
             return VerseState.Invalid
         
+        
     @property
     def remaining_verse_syllable_count(self):
         """ Gets the count of remaining syllables in the current verse. """
         return self.verse.syllable_count - self.syllable_index
         
+        
     @property
     def syllable_count(self):
         """ Gets the count of syllables in the current verse. """
         return self.verse.syllable_count
+
 
     @property
     def current_japanese_syllable(self):
@@ -109,14 +117,17 @@ class VerseDisplay(SurfaceObject):
         
         return self.verse.syllables[self.syllable_index]
     
+    
     def reset(self):
         """ Go to start of verse. """
         self.syllable_index = 0
+
 
     def update_config(self, config):
         self.config = config
         self.setup_verse()
         self.request_redraw()
+
 
     def setup_verse(self):
         """ Sets up all configuration (scaling, spacing) for the current verse. """
@@ -161,6 +172,7 @@ class VerseDisplay(SurfaceObject):
 
         # print("Widths: japanese =:", str0(self.japanese_width), "| english =", str0(self.english_width))
 
+
     def create_japanese_text_displays(self):
         """ Measure total japanese width and create text displays """
         self.japanese_text_displays: list[TextDisplay] = []
@@ -182,6 +194,7 @@ class VerseDisplay(SurfaceObject):
                 # Increment width
                 self.japanese_width += self.space_distance_romaji
 
+
     def create_english_text_displays(self):
         """ Measure total english width and create text displays """
         self.english_text_displays = []
@@ -196,9 +209,11 @@ class VerseDisplay(SurfaceObject):
             # Increment width
             self.english_width += self.space_distance_english + display.width
     
+    
     def get_total_height(self):
         """ Gets the total height in pixels of the two fonts and the space inbetween. """
         return self.font_size * (1 + self.config.distance_between_lines_multiplier)
+    
     
     def advance_syllable(self) -> bool:
         """ Goes to the next syllable or word. Returns true when end is reached. """
@@ -216,6 +231,7 @@ class VerseDisplay(SurfaceObject):
 
         return False
 
+
     def finish_syllable(self):
         """ Unhighlights the current syllable if unhighlighting is enabled. """
 
@@ -226,6 +242,7 @@ class VerseDisplay(SurfaceObject):
 
         # print("Unhighlighting", self.current_japanese_syllable)
 
+
     def draw(self):
         """ Resets the surface and draws japanese and english lyrics to it. """
         self.surface.fill(Transparent)
@@ -233,9 +250,11 @@ class VerseDisplay(SurfaceObject):
         self.draw_japanese_words()
         self.draw_english_words()
 
+
     @property
     def drawing_enabled(self):
         return self.verse and self.visible
+    
     
     def draw_japanese_words(self):
         """ Creates syllables requests and uses them later to draw the syllables. """

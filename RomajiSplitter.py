@@ -39,8 +39,21 @@ class StringMatch:
     
     def __init__(self, start_index: int):
         self.text: str = ""
+        """ The text inside the delimiters. """
+        
         self.start_index: int = start_index
+        """ The index of the start delimiter."""
+        
         self.end_index: int = -1
+        """ The index of the end delimiter."""
+        
+        self.text_length: int = 0
+        """ The total length of start to end index."""
+
+
+    def set_end_index(self, end_index):
+        self.end_index = end_index
+        self.text_length = len(self.text)
 
 
     def __str__(self) -> str:
@@ -53,20 +66,26 @@ class StringMatch:
     
     @staticmethod
     def find_matches(text, start_delimiter, end_delimiter):
-        """ Goes through the text and finds matches defined by start and end delimiter."""
+        """ Goes through the text and finds matches defined by start and end delimiter. Returns the text without delimiters and the matches. """
+        text_without_delimiters = ""
         match = None
+        offset = 0
         matches: list[StringMatch] = []
         for index, char in enumerate(text):
             if char == start_delimiter:
-                match = StringMatch(index)
+                match = StringMatch(index + offset)
+                offset -= 1
                 matches.append(match)
             elif char == end_delimiter:
-                match.end_index = index
+                offset -= 1
+                match.set_end_index(index + offset)
                 match = None
-            elif match != None:
-                match.text += char
+            else:
+                text_without_delimiters += char
+                if match != None:
+                    match.text += char
                 
-        return matches
+        return (text_without_delimiters, matches)
 
 
 def truncate_inbetween(text, start_index, end_index):
@@ -85,30 +104,44 @@ def split_romaji_into_syllables_with_chōonpu(word) -> list[str]:
 def split_romaji_into_syllables(word) -> list[str]:
     """ Splits the japanese romaji word into its syllables. """
 
-    # [foo] marks syllables that are not splitted
-    # Find matches of text inside braces braces
-    matches = StringMatch.find_matches(word, '[', ']')
+    if word == "[sama]yo[ttei]tara":
+        print("")
+        
+    if '[' in word:
+        # [foo] marks syllables that are not splitted
+        # Find matches of text inside braces braces
+        (word_without_delimiters, matches) = StringMatch.find_matches(word, '[', ']')
     
-    if matches:
         # Remove text inside matches as this text must not be not split.
         # Do this in reverse order so index is correct.
-        truncated_word = word
+        word_without_matches = word_without_delimiters
         matches_reverse = get_reversed_list(matches)
         for match in matches_reverse:
-            truncated_word = truncate_inbetween(truncated_word, match.start_index, match.end_index)
+            word_without_matches = truncate_inbetween(word_without_matches, match.start_index, match.end_index)
             
         # Split word using kysplitter
-        syllables = kysplitter.k_array_syl(truncated_word)
+        syllables = kysplitter.k_array_syl(word_without_matches)
 
-        # Readd matches after splitting
-        for match in matches:
-            index = 0
-            for syllable_index, syllable in enumerate(syllables):
-                if index == match.start_index:
-                    syllables.insert(syllable_index, match.text)
-                    index += len(match.text)
-                index += len(syllable)
+        # Reinsert the text from the matches
+        current_length = 0
+        index_offset = 0
+        for syllable_index, syllable in enumerate(syllables):
+            # Check if there are matches and if the current syllable matches the start index
+            while matches and (match := matches[0]).start_index == current_length:
+                # Insert match text into syllables
+                syllables.insert(syllable_index + index_offset, match.text)
+                current_length += match.text_length
+                index_offset += 1
                 
+                # Remove the processed match
+                matches.pop(0)
+            
+            # Update current length
+            current_length += len(syllable)
+            
+        # Syllables joined must make the whole word
+        assert("".join(syllables) == word_without_delimiters)
+        
         syllablesNormal = kysplitter.k_array_syl(word)
         print("Splitted word with matches: ", word, " => ", syllables)
     else:
