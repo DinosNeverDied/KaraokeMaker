@@ -4,11 +4,11 @@ from VerseState import *
 from pygame.rect import Rect
 from Config import *
 from Helper import *
-from Verse import *
+from BilingualVerse import *
 from pygame.font import Font
 import pygame
 from pygame import *
-from Translation import *
+from WordTranslation import *
 from WhitespaceRequest import *
 from TextDisplay import *
 import time
@@ -17,7 +17,7 @@ from KaraokeTimestamps import *
 
 class VerseDisplay(SurfaceObject):
     
-    def __init__(self, screen, config: Config, verse: Verse,
+    def __init__(self, screen, config: Config, verse: BilingualVerse,
                  verse_index: int, name: str, timestamps: KaraokeTimestamps = None):
         super().__init__(screen, config.window_width, 0.4 * config.window_height, name)
 

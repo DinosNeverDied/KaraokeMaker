@@ -34,7 +34,8 @@ class ColorType(Enum):
         return self.__str__()
     
     
-class Translation:
+class TermTranslation:
+    """ A translation of a word or term from Japanese to English. """
 
     def __init__(
         self,
@@ -168,7 +169,7 @@ class Translation:
 
 
     def copy(self):
-        return Translation(
+        return TermTranslation(
             self.japanese_punctuated, 
             self.english_punctuated, 
             self.english_word_indices, 

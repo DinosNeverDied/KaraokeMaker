@@ -1,6 +1,6 @@
 import json
 from Helper import *
-from Verse import *
+from BilingualVerse import *
 from os.path import exists
 
 class Tone:
@@ -97,7 +97,7 @@ class KaraokeTimestamps:
         index = self.get_tone_index_by_time(time)
         return self.tones[index + index_offset]
 
-    def improve(self, verses: list[Verse]):
+    def improve(self, verses: list[BilingualVerse]):
         """ Improves the timestamps by merging next and previous timestamps."""
 
         if len(self.tones) == 0:

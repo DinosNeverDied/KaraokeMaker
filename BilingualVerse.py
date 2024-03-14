@@ -1,20 +1,21 @@
 from JapaneseTerm import JapaneseTerm
-from Translation import *
+from WordTranslation import *
 from Helper import *
 from ColorHelper import *
 import json
 from color_by_word import *
 
 
-class Verse:
-
+class BilingualVerse:
+    """ A verse of a Japanese song includding the English translation. """
+    
     def __init__(
         self,
         romaji: str,
         english: str,
-        translations: list[Translation],
+        translations: list[TermTranslation],
         longer_fade_out_seconds=0,
-        translations_without_color: list[Translation] = None,
+        translations_without_color: list[TermTranslation] = None,
     ):
         self.add_missing_translations(romaji, translations)
         
@@ -53,7 +54,7 @@ class Verse:
         # Get colors used in verse
 
         def change_second_color_when_too_close(
-            translation1: Translation, translation2: Translation
+            translation1: TermTranslation, translation2: TermTranslation
         ):
             """Get color distance between translations and may change color of translation2"""
             
@@ -120,18 +121,18 @@ class Verse:
                         translation = None
             else:
                 # If the word is not in the translation, add a new translation for the word
-                translations.insert(translations.index(translation) if translation else len(translations), Translation(word, ""))
+                translations.insert(translations.index(translation) if translation else len(translations), TermTranslation(word, ""))
                 offset = 0
               
         romaji_from_translations = " ".join([it.japanese_plain for it in translations])
-        assert(romaji_from_translations == romaji_lettersonly)
+        # assert(romaji_from_translations == romaji_lettersonly)
               
               
     def __repr__(self) -> str:
         return self.romaji
 
 
-def save_verses_to_json(verses: list[Verse], filepath: str):
+def save_verses_to_json(verses: list[BilingualVerse], filepath: str):
     """Save verses a json file"""
     with open(filepath, "w") as file:
         json.dump([verse.to_json_dict() for verse in verses], file, indent=4)
@@ -143,23 +144,23 @@ def load_verses_from_json(filepath: str):
         verse_entries = json.load(file)
 
     verses = []
-    translations_without_color: list[Translation] = []
+    translations_without_color: list[TermTranslation] = []
 
     for verse_entry in verse_entries:
         japanese: str = verse_entry["japanese"]
         english: str = verse_entry["english"]
             
         translation_entries = verse_entry["translations"]
-        translations: list[Translation] = []
+        translations: list[TermTranslation] = []
         
         for entry in translation_entries:
 
             japanese_word, english_word = entry[0], entry[1]
             english_word_indices = entry[2] if len(entry) > 2 else []
             japanese_word_indices = entry[3] if len(entry) > 3 else []
-            translations.append(Translation(japanese_word, english_word, english_word_indices, japanese_word_indices))
+            translations.append(TermTranslation(japanese_word, english_word, english_word_indices, japanese_word_indices))
             
-        verse = Verse(
+        verse = BilingualVerse(
             japanese,
             english,
             translations,

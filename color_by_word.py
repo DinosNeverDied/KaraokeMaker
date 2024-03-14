@@ -169,6 +169,7 @@ color_by_word = {
     "saa": Brown,
     "teitara": Yellow, # If is
     "wa": Gray, #
+    "yeah": Gray, #
 }
 
 # Partikel-Bedeutungen:
