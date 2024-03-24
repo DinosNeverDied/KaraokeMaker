@@ -70,13 +70,13 @@ class KaraokerMaker:
             self.clock.tick(30)  # Adjust the fps for playback speed
 
     @property
-    def previous_display(self):
+    def previous_verse_display(self):
         return (
             self.displays[self.verse_index - 1] if self.verse_index - 1 >= 0 else None
         )
 
     @property
-    def current_display(self):
+    def verse_display(self):
         return (
             self.displays[self.verse_index]
             if self.verse_index < len(self.displays)
@@ -84,7 +84,7 @@ class KaraokerMaker:
         )
 
     @property
-    def next_display(self):
+    def next_verse_display(self):
         return (
             self.displays[self.verse_index + 1]
             if self.verse_index + 1 < len(self.displays)
@@ -343,12 +343,12 @@ class KaraokerMaker:
 
         self.may_blend_verse_in()
 
-        if self.previous_display:
-            self.previous_display.update(self.audio_time)
-        if self.current_display:
-            self.current_display.update(self.audio_time)
-        if self.next_display:
-            self.next_display.update(self.audio_time)
+        if self.previous_verse_display:
+            self.previous_verse_display.update(self.audio_time)
+        if self.verse_display:
+            self.verse_display.update(self.audio_time)
+        if self.next_verse_display:
+            self.next_verse_display.update(self.audio_time)
 
         if self.is_f_key_down and self.in_record_mode:
             self.advance_syllable()
@@ -376,20 +376,20 @@ class KaraokerMaker:
             )
 
         # Draw verses
-        if self.previous_display and self.previous_display.visible:
-            self.previous_display.draw()
-        if self.current_display:
-            self.current_display.draw_if_requested()
-        if self.next_display:
-            self.next_display.draw_if_requested()
+        if self.previous_verse_display and self.previous_verse_display.visible:
+            self.previous_verse_display.draw()
+        if self.verse_display:
+            self.verse_display.draw_if_requested()
+        if self.next_verse_display:
+            self.next_verse_display.draw_if_requested()
 
         # Draw verses on parent
-        if self.previous_display:
-            self.previous_display.draw_on_parent()
-        if self.current_display:
-            self.current_display.draw_on_parent()
-        if self.next_display:
-            self.next_display.draw_on_parent()
+        if self.previous_verse_display:
+            self.previous_verse_display.draw_on_parent()
+        if self.verse_display:
+            self.verse_display.draw_on_parent()
+        if self.next_verse_display:
+            self.next_verse_display.draw_on_parent()
 
     def handle_events(self):
         """Handle events/input."""
@@ -491,7 +491,7 @@ class KaraokerMaker:
             #                 self.unhighlight_syllable()
         # Key up
         if type == KEYUP:
-            if key in [K_SPACE, K_x]:
+            if key in [K_y, K_x]:
                 if self.in_record_mode:
                     self.unhighlight_syllable()
             if key == K_f:
@@ -500,12 +500,12 @@ class KaraokerMaker:
     def advance_syllable(self):
         """Highlights the next syllable."""
 
-        if not self.current_display:
+        if not self.verse_display:
             return
 
         self.last_highlight_time = self.audio_time
 
-        self.current_display.advance_syllable()
+        self.verse_display.advance_syllable()
 
         if self.config.waveform_enabled:
             self.waveform.marker_times.append(self.audio_time)
@@ -513,7 +513,7 @@ class KaraokerMaker:
     def unhighlight_syllable(self):
         """Unhighlights the current syllable."""
 
-        if not self.current_display:
+        if not self.verse_display:
             return
 
         # Append timestamp in record mode
@@ -521,25 +521,25 @@ class KaraokerMaker:
             self.timestamps.append(
                 self.last_highlight_time,
                 self.audio_time,
-                self.current_display.verse_index,
-                self.current_display.syllable_index,
-                self.current_display.current_japanese_syllable,
+                self.verse_display.verse_index,
+                self.verse_display.syllable_index,
+                self.verse_display.current_japanese_syllable,
             )
 
-        self.current_display.finish_syllable()
+        self.verse_display.finish_syllable()
 
         # When reached end of verse, blend out current verse and set visible next verse
-        if self.current_display.state == VerseState.End_Of_Verse:
-            print_blending("Blending out: " + str(self.current_display.verse))
-            self.current_display.blend_out(
-                self.current_display.verse.longer_fade_out_seconds
+        if self.verse_display.state == VerseState.End_Of_Verse:
+            print_blending("Blending out: " + str(self.verse_display.verse))
+            self.verse_display.blend_out(
+                self.verse_display.verse.longer_fade_out_seconds
             )
 
             self.verse_index += 1
 
-            if self.current_display:
+            if self.verse_display:
                 info(
-                    f"\nCurrent display = {self.current_display.verse} ({self.verse_index})"
+                    f"\nCurrent display = {self.verse_display.verse} ({self.verse_index})"
                 )
 
     def may_blend_verse_in(self):
@@ -560,19 +560,19 @@ class KaraokerMaker:
                     time_to_next_verse = tone.start - self.audio_time
                     # info("time to next verse:", time_to_next_verse)x
                     if time_to_next_verse < self.config.fade_in_time:
-                        print_blending("Blending in: " + str(self.next_display.verse))
+                        print_blending("Blending in: " + str(self.next_verse_display.verse))
                         self.display_to_blend_in.blend_in()
                         self.verse_index_to_blend_in += 1
             else:
                 # Record mode: Advance at third last syllable
                 if (
-                    self.current_display
-                    and self.current_display.remaining_verse_syllable_count <= 3
-                    and self.next_display
+                    self.verse_display
+                    and self.verse_display.remaining_verse_syllable_count <= 3
+                    and self.next_verse_display
                 ):
-                    if not self.next_display.visible:
-                        print_blending("Blending in: " + str(self.next_display.verse))
-                        self.next_display.blend_in()
+                    if not self.next_verse_display.visible:
+                        print_blending("Blending in: " + str(self.next_verse_display.verse))
+                        self.next_verse_display.blend_in()
 
 
 def print_blending(text):
