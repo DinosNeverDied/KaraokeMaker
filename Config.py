@@ -1,85 +1,68 @@
 import json
-from os import path
+from logging import *
 
-class PropertyMeta(type):
-    def __new__(_class, name, bases, dictionary):
-        for name, default_value in dictionary.get('properties', {}).items():
-            def getter(self, name=name):
-                return self.value_by_name.get(name, default_value)
-            
-            def setter(self, value, name=name):
-                self.value_by_name[name] = value
-            
-            dictionary[name] = property(getter, setter) 
-        return super(PropertyMeta, _class).__new__(_class, name, bases, dictionary)
 
-class Config(metaclass=PropertyMeta):
+class Config:
     """Config of the KaraokeMakerGui"""
-    properties = {
-        # Audio, background and output
-        "video_output_path": "Output.mp4",
-        # Font
-        "font_path": "Font/NotoSans-Light.ttf",
-        "highlight_font_path": "Font/NotoSans-Bold.ttf",
-        "font_size": 40,
-        "font_size_highlight_multiplier": 1.1,
-        "font_size_english_multiplier": 0.85,
-        "lyrics_screen_width": 0.7, # 1 = full width
-        "max_unhighlighted_font_size": 100,
-        "space_distance_japanese_multiplier": 0.15,
-        "space_distance_english_multiplier": 0.2,
-        "distance_between_lines_multiplier": 1.1,
-        "lyrics_drawing_height_portion": 0.7,
-        # Sound
-        "sound_enabled": True,
-        "volume": 0.5,
-        "audio_path": "The Cruel Angel's Thesis.mp3",
-        # Window and background
-        "current_project_folder": "CruelsAngleThesis",
-        "window_width": 1920,
-        "window_height": 1080,
-        "background_alpha": 128,
-        "text_distance_from_border": 200,
-        "show_ui": False,
-        # UC
-        "show_buttons": False,
-        "waveform_enabled": False,
-        "verse_starting_sign": "—",
-        # Settings
-        "color_distance_from_white": True,
-        "starting_verse_index": 0,
-        "immediately_highlight_first_syllable": True,
-        "in_replay_mode": False,
-        "replay_delay": 0.500,
-        "audio_speed": 1,
-        "fade_in_time": 2,
-        "fade_out_time": 2,
-    }
-
-    # Composited properties
-    # highlight_font_size = property(lambda self: self.font_size + self.font_size_increment)
 
     def __init__(self, json_path):
         self.json_path = json_path
-        self.root_directory = path.dirname(path.abspath(__file__))
+        """ The path of the json when save() is called."""
 
+        self.video_output_path: str = "Output.mp4"
+        self.font_path: str = "Font/NotoSans-Light.ttf"
+        self.highlight_font_path: str = "Font/NotoSans-Bold.ttf"
+        self.font_size: int = 40
+        self.font_size_highlight_multiplier: float = 1.1
+        self.font_size_english_multiplier: float = 0.85
+        self.lyrics_screen_width: float = 0.7  # 1 = full width
+        self.max_unhighlighted_font_size: int = 100
+        self.space_distance_japanese_multiplier: float = 0.15
+        self.space_distance_english_multiplier: float = 0.2
+        self.distance_between_lines_multiplier: float = 1.1
+        self.lyrics_drawing_height_portion: float = 0.7
+        self.sound_enabled: bool = True
+        self.volume: float = 0.5
+        self.audio_path: str = "The Cruel Angel's Thesis.mp3"
+        self.current_project_folder: str = "CruelsAngleThesis"
+        self.window_width: int = 1920
+        self.window_height: int = 1080
+        self.background_alpha: int = 128
+        self.text_distance_from_border: int = 200
+        self.show_ui: bool = False
+        self.show_buttons: bool = False
+        self.waveform_enabled: bool = False
+        self.verse_starting_sign: str = "—"
+        self.color_distance_from_white: bool = True
+        self.starting_verse_index: int = 0
+        self.immediately_highlight_first_syllable: bool = True
+        self.in_replay_mode: bool = False
+        self.replay_delay: float = 0.500
+        self.audio_speed: float = 1
+        self.fade_in_time: int = 2
+        self.fade_out_time: int = 2
+
+        if json_path:
+            self.load(json_path)
+
+    def load(self, json_path):
+        """Set attributes by using the dictionary from the specified json path."""
         try:
-            with open(self.json_path, 'r', encoding='utf-8') as file:
-                self.value_by_name = json.load(file)
+            with open(json_path, "r", encoding="utf-8") as file:
+                value_by_name: dict[str, object] = json.load(file)
+                for name, value in value_by_name.items():
+                    setattr(self, name, value)
+                pass
         except FileNotFoundError:
-            # If the file doesn't exist, create a default config
-            self.value_by_name = {}
+            info(f"Config could not be loaded: {json_path}")
 
-    def get_absolute_path(self, relative_path: str):
-        """ Joins the current working directory with the relative path. """
-        return path.join(self.root_directory, relative_path)
-    
     def save(self):
-        with open(self.json_path, 'w', encoding='utf-8') as file:
-            json.dump(self.value_by_name, file, indent=4)
+        """Creates a dictionary from class attributes and saves it as json."""
+        value_by_name = {
+            attr_name: getattr(self, attr_name)
+            for attr_name in dir(self)
+            if not callable(getattr(self, attr_name)) and not attr_name.startswith("__")
+        }
 
-
-
-
-
-
+        with open(self.json_path, "w", encoding="utf-8") as file:
+            json.dump(value_by_name, file, indent=4)
