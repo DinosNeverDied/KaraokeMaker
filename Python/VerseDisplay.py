@@ -29,6 +29,8 @@ class VerseDisplay(SurfaceObject):
     ):
         super().__init__(screen, config.window_width, 0.4 * config.window_height, name)
 
+        self.is_syllable_highlighted = False
+
         self.config = config
         self.verse = verse
         self.timestamps = timestamps
@@ -275,19 +277,24 @@ class VerseDisplay(SurfaceObject):
 
     def advance_syllable(self) -> bool:
         """Goes to the next syllable or word. Returns true when end is reached."""
+
+        if self.is_syllable_highlighted:
+            info("Syllable was highlighted already")
+            return
+
+        # Increment syllable
         self.syllable_index += 1
 
         self.fill_portion = 0
         self.highlighting_enabled = True
         self.request_redraw()
 
-        # info("Highlighting", self.current_japanese_syllable)
+        self.is_syllable_highlighted = True
 
-        # current_verse may be None at start
-        if not self.verse or self.syllable_index >= self.verse.syllable_count:
-            return True
+        info(f"Highlighting {self.current_japanese_syllable}")
 
-        return False
+    # def is_syllable_highlighted(self):
+    #     return self.highlighting_enabled
 
     def finish_syllable(self):
         """Unhighlights the current syllable if unhighlighting is enabled."""
@@ -297,7 +304,9 @@ class VerseDisplay(SurfaceObject):
 
         self.request_redraw()
 
-        # info("Unhighlighting", self.current_japanese_syllable)
+        self.is_syllable_highlighted = False
+
+        info(f"Finishing {self.current_japanese_syllable}")
 
     def draw(self):
         """Resets the surface and draws japanese and english lyrics to it."""

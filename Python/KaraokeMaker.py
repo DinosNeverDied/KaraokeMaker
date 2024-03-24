@@ -39,6 +39,8 @@ class KaraokerMaker:
             self.root_directory, "VideoProduction", self.config.current_project_folder
         )
 
+        self.keys_down = []
+
         # Load verses
         self.verses = load_verses_from_json(
             path.join(self.project_directory, "Verses.json"), self.config
@@ -324,9 +326,6 @@ class KaraokerMaker:
         return self.audio_start_time + self.seconds_since_music_playing
 
     def update(self):
-
-        info(self.audio_time)
-
         """All logic before drawing here"""
         pygame.display.set_caption(f"Karaoke Maker {str3(self.audio_time)}")
 
@@ -459,6 +458,7 @@ class KaraokerMaker:
     def process_key_input(self, key, type):
         # Key down
         if type == KEYDOWN:
+            self.keys_down.append(key)
             if key == K_r:
                 # R = Record mode will be enabled
                 self.config.in_replay_mode = True
@@ -473,8 +473,11 @@ class KaraokerMaker:
             if key == K_SPACE:
                 self.play_or_pause()
             if key in [K_y, K_x]:
+                # if K_y not in self.keys_down and K_x not in self.keys_down:
                 # X or y will advance the syllable
                 if self.in_record_mode:
+                    if self.verse_display.is_syllable_highlighted:
+                        self.unhighlight_syllable
                     self.advance_syllable()
             if key == K_LEFT:
                 self.jump_in_audio(-2)
@@ -491,6 +494,7 @@ class KaraokerMaker:
             #                 self.unhighlight_syllable()
         # Key up
         if type == KEYUP:
+            self.keys_down.remove(key)
             if key in [K_y, K_x]:
                 if self.in_record_mode:
                     self.unhighlight_syllable()
@@ -560,7 +564,9 @@ class KaraokerMaker:
                     time_to_next_verse = tone.start - self.audio_time
                     # info("time to next verse:", time_to_next_verse)x
                     if time_to_next_verse < self.config.fade_in_time:
-                        print_blending("Blending in: " + str(self.next_verse_display.verse))
+                        print_blending(
+                            "Blending in: " + str(self.next_verse_display.verse)
+                        )
                         self.display_to_blend_in.blend_in()
                         self.verse_index_to_blend_in += 1
             else:
@@ -571,7 +577,9 @@ class KaraokerMaker:
                     and self.next_verse_display
                 ):
                     if not self.next_verse_display.visible:
-                        print_blending("Blending in: " + str(self.next_verse_display.verse))
+                        print_blending(
+                            "Blending in: " + str(self.next_verse_display.verse)
+                        )
                         self.next_verse_display.blend_in()
 
 
