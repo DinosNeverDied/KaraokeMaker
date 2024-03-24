@@ -6,9 +6,9 @@
     "configurations": [
         {
             "name": "JapaneseLyricsVideos",
-            "type": "python",
+            "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/KaraokeMaker.py",
+            "program": "${workspaceFolder}/main.py",
             "console": "integratedTerminal",
             "justMyCode": true
         }

@@ -532,9 +532,7 @@ class KaraokerMaker:
                         print_blending("Blending in: " + str(self.next_display.verse))
                         self.next_display.blend_in()
 
+
 def print_blending(text):
     if False:
-        print(text)
-        
-# Run the application
-karaoker_maker = KaraokerMaker()
+        info(text)
