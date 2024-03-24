@@ -1,4 +1,4 @@
-from WordTranslation import TermTranslation
+from TermTranslation import TermTranslation
 from WordType import WordType
 import kysplitter
 from romajiToHiragana import romajiToHiragana, romajiToKatakana
@@ -10,12 +10,12 @@ from Helper import *
 
 
 class JapaneseTerm:
-    """ This is a single Japanese word with extra information like color. """
+    """This is a single Japanese word with extra information like color."""
 
     def __init__(self, translation: TermTranslation):
         self.translation = translation
         self.romaji = translation.japanese
-        self.words = [remove_nonletters(split) for split in self.romaji.split(' ')]
+        self.words = [remove_nonletters(split) for split in self.romaji.split(" ")]
         self.syllables = translation.japanese_syllables
         self.syllable_count = translation.japanese_syllable_count
 

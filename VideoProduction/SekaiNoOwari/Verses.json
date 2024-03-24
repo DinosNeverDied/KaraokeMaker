@@ -1,35 +1,5 @@
 [
     {
-        "japanese": "Boku no kokoro mo samayou teitara",
-        "english": "If my heart is also wandering",
-        "translations": [
-            [
-                "Boku",
-                "my"
-            ],
-            [
-                "kokoro",
-                "heart"
-            ],
-            [
-                "mo",
-                "also"
-            ],
-            [
-                "samayou",
-                "wandering"
-            ],
-            [
-                "teitara",
-                "If is",
-                [
-                    0,
-                    3
-                ]
-            ]
-        ]
-    },
-    {
         "japanese": "Yowasa wo mikata ni tsuketa boku wa",
         "english": "I made weakness an ally",
         "translations": [
@@ -144,8 +114,9 @@
         ]
     },
     {
-        "japanese": "Boku no kokoro mo samayou teitara",
+        "japanese": "Boku no kokoro mo [sama]you [tei]tara",
         "english": "If my heart is also wandering",
+        "englishOrdered": "My heart also wandering. When so",
         "translations": [
             [
                 "Boku",
@@ -160,11 +131,11 @@
                 "also"
             ],
             [
-                "samayou",
+                "[sama]you",
                 "wandering"
             ],
             [
-                "teitara",
+                "[tei]tara",
                 "If is",
                 [
                     0,

@@ -1,6 +1,7 @@
 from random import randint
 import time
-from sys import float_info
+from logging import *
+from os import path
 
 # Regular colors
 Transparent = (0, 0, 0, 0)
@@ -42,42 +43,65 @@ ForestBrown = (139, 69, 19)
 RoseGold = (183, 110, 121)
 RoyalBlue = (65, 105, 225)
 
+
 def get_reversed_list(original_list):
     return original_list[::-1]
 
+
+def get_absolute_path(relative_path: str):
+    """Gets the path where the current file directory is joined with the relative path."""
+    file_directory = path.dirname(path.abspath(__file__))
+    return path.join(file_directory, relative_path)
+
+
 class Watch:
-    """ Create a watch to start a measure. Get elapsed seconds with "elapsed" or print them with "print()". """
-    def __init__(self, printing_enabled = True) -> None:
+    """Create a watch to start a measure. Get elapsed seconds with "elapsed" or print them with "print()"."""
+
+    def __init__(self, printing_enabled=True) -> None:
         self.start = time.time()
         self.printing_enabled = printing_enabled
 
-    def print(self, name = "Watch"):
+    def print(self, name="Watch"):
         if self.printing_enabled:
             print(f"{name}: {self.elapsed:.3f}")
 
     @property
     def elapsed(self) -> float:
-        return time.time() - self.start 
+        return time.time() - self.start
+
 
 def str0(float):
     return str(int(float))
 
+
 def str2(float):
     return str(round(float, 2))
 
-def get_value_on_linear_function(x, point1: tuple[float, float], point2: tuple[float, float]):
+
+def get_value_on_linear_function(
+    x, point1: tuple[float, float], point2: tuple[float, float]
+):
     # Get y value on linear function that is defined by point1 and point2
     y = (point2[1] - point1[1]) / (point2[0] - point1[0]) * (x - point1[0]) + point1[1]
     return y
 
-def get_value_on_linear_function_clamped(x, point1: tuple[float, float], point2: tuple[float, float], clamp_min: float, clamp_max: float):
+
+def get_value_on_linear_function_clamped(
+    x,
+    point1: tuple[float, float],
+    point2: tuple[float, float],
+    clamp_min: float,
+    clamp_max: float,
+):
     # Get y value on linear function that is defined by point1 and point2 (maybe with clamping)
     y = get_value_on_linear_function(x, point1, point2)
     y = clamp(y, clamp_min, clamp_max)
     return y
-    
+
+
 def clamp(value, min_val, max_val):
     return min(max(value, min_val), max_val)
+
 
 # Function e.g.: lambda x: x % 2 == 0
 def find_index_where(list, function):
@@ -97,13 +121,17 @@ def calculate_average(float_list):
     return average
 
 
-def remove_nonletters(text, allow_whitespace=True, allowed_nonletters = []):
+def remove_nonletters(text, allow_whitespace=True, allowed_nonletters=[]):
     if allow_whitespace:
-        return ''.join(char for char in text if char.isalpha()
-                       or char in allowed_nonletters or char == ' ')
+        return "".join(
+            char
+            for char in text
+            if char.isalpha() or char in allowed_nonletters or char == " "
+        )
     else:
-        return ''.join(char for char in text if char.isalpha()
-                       or char in allowed_nonletters)
+        return "".join(
+            char for char in text if char.isalpha() or char in allowed_nonletters
+        )
 
 
 def get_random_color():
@@ -112,7 +140,7 @@ def get_random_color():
 
 def find_index_of_list_in_list(list, bigger_list):
     """
-    bigger_list = ["a", "b", "c", "d", "e"] 
+    bigger_list = ["a", "b", "c", "d", "e"]
     list= ["c", "d"]
 
     Then it returns 2, because "c" and "d" start at index 2.
@@ -135,14 +163,19 @@ def find_index_of_list_in_list(list, bigger_list):
 
 
 def for_each_combination(items, action):
-    """ Calls the given action for each distinct combination of two items. """
+    """Calls the given action for each distinct combination of two items."""
     for i in range(len(items)):
         for j in range(i + 1, len(items)):
             item1 = items[i]
             item2 = items[j]
             action(item1, item2)
-            
-            
+
+
 def create_list_if_not(object):
-    """ Convert the object to a list if it is no list yet. """
+    """Convert the object to a list if it is no list yet."""
     return [object] if not isinstance(object, list) else object
+
+
+def element_at(items: list, index: int, default=None):
+    """Gets the elemtent at the given index or the default value."""
+    return items[index] if index < len(items) else default

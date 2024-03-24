@@ -6,6 +6,7 @@ import json
 from color_by_word import *
 from logging import *
 from Config import *
+import itertools
 
 
 class BilingualVerse:
@@ -109,36 +110,44 @@ class BilingualVerse:
         }
 
     def add_missing_translations(self, romaji, translations):
-        """Add missing translations, particles for instance."""
-        translations_copy = list(translations)
-        translation = translations_copy.pop(0)
+        """Add missing translations into empty, especially for particles."""
+        # The translations that will be popped ony by more
+        translations_to_pop = list(translations)
+        # word_to_pop = list(translation.japanese_words_plain)
         offset = 0
         romaji_lettersonly = remove_nonletters(romaji, allowed_nonletters=["[", "]"])
-        splits = romaji_lettersonly.split()
-        # Go from word to word.
-        for word in splits:
+        words = romaji_lettersonly.split()
+
+        # Go from word to word
+        translation = translations_to_pop.pop(0)
+        for word in words:
             # Check if current translation has the word
-            if translation and translation.japanese_words_plain[offset] == word:
+            origin_word = (
+                translation.japanese_words_plain[offset] if translation else None
+            )
+            if translation and origin_word == word:
+                # word_to_pop.pop(0)
                 offset += 1
                 if offset >= len(translation.japanese_words_plain):
-                    if translations_copy:
+                    if translations_to_pop:
                         # Get the next translation
-                        translation = translations_copy.pop(0)
+                        translation = translations_to_pop.pop(0)
                         offset = 0
                     else:
                         # There are no translations left but maybe there is one word left at the end
                         translation = None
             else:
                 # If the word is not in the translation, add a new translation for the word
-                translations.insert(
-                    (
-                        translations.index(translation)
-                        if translation
-                        else len(translations)
-                    ),
-                    TermTranslation(word, ""),
+                index = (
+                    translations.index(translation)
+                    if translation
+                    else len(translations)
                 )
+                new_translation = TermTranslation(word, "")
+                translations.insert(index, new_translation)
+                info(f"Added missing translation: {translation}")
                 offset = 0
+                # offset += 1
 
         romaji_from_translations = " ".join([it.japanese_plain for it in translations])
         # assert(romaji_from_translations == romaji_lettersonly)

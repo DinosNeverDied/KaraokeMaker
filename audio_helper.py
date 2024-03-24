@@ -8,16 +8,20 @@ from pydub import AudioSegment
 import wave
 import json
 from vosk import Model, KaldiRecognizer
-
+from logging import *
 from scipy.signal import lfilter
 
-def return_mp3_with_changed_tempo(path, speed = 2, appendix = "_changed_tempo"):
-    """ Returns new path """
+
+def return_mp3_with_changed_tempo(path, speed=2, appendix="_changed_tempo"):
+    """Returns new path"""
     sound = AudioSegment.from_file(path)
-    half_speed_sound = sound._spawn(sound.raw_data, overrides={"frame_rate": int(sound.frame_rate * speed)})
+    half_speed_sound = sound._spawn(
+        sound.raw_data, overrides={"frame_rate": int(sound.frame_rate * speed)}
+    )
     new_path = path + appendix
     half_speed_sound.export(new_path)
     return new_path
+
 
 # music_folder = "Music"
 # mp3_path = join(music_folder, "The Cruel Angel's Thesis short.mp3")
@@ -34,9 +38,14 @@ def return_mp3_with_changed_tempo(path, speed = 2, appendix = "_changed_tempo"):
 
 
 def butter_bandpass(lower_frequency, upper_frequency, sampling_rate, order=5):
-    return butter(order, [lower_frequency, upper_frequency], fs=sampling_rate, btype='band')
+    return butter(
+        order, [lower_frequency, upper_frequency], fs=sampling_rate, btype="band"
+    )
 
-def butter_bandpass_filter(data, lower_frequency, upper_frequency, sampling_rate, order=5):
+
+def butter_bandpass_filter(
+    data, lower_frequency, upper_frequency, sampling_rate, order=5
+):
     b, a = butter_bandpass(lower_frequency, upper_frequency, sampling_rate, order=order)
     y = lfilter(b, a, data)
     return y
@@ -48,7 +57,14 @@ def convert_mp3_to_wave(mp3_path, wave_path):
     # song = song.set_frame_rate(16000)
     song.export(wave_path, format="wav")
 
-def bandpass_filter_wave_file(wave_input_path, wave_output_path, lower_frequency: int, upper_frequency: int, order = 5):
+
+def bandpass_filter_wave_file(
+    wave_input_path,
+    wave_output_path,
+    lower_frequency: int,
+    upper_frequency: int,
+    order=5,
+):
     wave_file = wave.open(wave_input_path, "rb")
 
     # Get sampling rate
@@ -59,7 +75,9 @@ def bandpass_filter_wave_file(wave_input_path, wave_output_path, lower_frequency
     data = np.frombuffer(data, dtype=np.int16)  # Convert to NumPy array
 
     # Apply the bandpass
-    filtered_audio = butter_bandpass_filter(data, lower_frequency, upper_frequency, sampling_rate, order)
+    filtered_audio = butter_bandpass_filter(
+        data, lower_frequency, upper_frequency, sampling_rate, order
+    )
 
     # Optionally, save the filtered audio as a new wave file
     with wave.open(wave_output_path, "wb") as filtered_wave_file:
@@ -68,6 +86,7 @@ def bandpass_filter_wave_file(wave_input_path, wave_output_path, lower_frequency
 
     # Close the wave file
     wave_file.close()
+
 
 def get_japanese_from_wave(wave_path):
     model_path = "vosk-model-ja-0.22"
@@ -86,5 +105,5 @@ def get_japanese_from_wave(wave_path):
         if recognizer.AcceptWaveform(data):
             result = recognizer.Result()
             text += result
-    print("Text:", text)
+    info(f"Text: {text}")
     return text

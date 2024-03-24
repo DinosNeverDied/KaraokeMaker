@@ -41,6 +41,7 @@ class Config:
         self.audio_speed: float = 1
         self.fade_in_time: int = 2
         self.fade_out_time: int = 2
+        self.max_verse_count: int = 1
 
         if json_path:
             self.load(json_path)

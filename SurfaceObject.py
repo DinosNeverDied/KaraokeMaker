@@ -2,6 +2,8 @@ import pygame
 from pygame import Surface
 from PygameHelper import *
 from Helper import *
+from logging import *
+
 
 class SurfaceObject:
     """
@@ -11,8 +13,14 @@ class SurfaceObject:
     Also supports blending in and out, efficient drawing using self.request_redraw and much more.
     """
 
-    def __init__(self, parent_surface: Surface, surface_width: float, surface_height: float, name: str = None):
-        self.parent_surface = parent_surface # The surface to draw on
+    def __init__(
+        self,
+        parent_surface: Surface,
+        surface_width: float,
+        surface_height: float,
+        name: str = None,
+    ):
+        self.parent_surface = parent_surface  # The surface to draw on
         self.size = (surface_width, surface_height)
         self.width = surface_width
         self.height = surface_height
@@ -21,8 +29,9 @@ class SurfaceObject:
         self.half_height = surface_height // 2
         self.visible = True
         self.surface = Surface(
-            (surface_width, surface_height), pygame.SRCALPHA, 32).convert_alpha()
-        
+            (surface_width, surface_height), pygame.SRCALPHA, 32
+        ).convert_alpha()
+
         self.was_redraw_requested = False
         """ Is set to true by self.request_redraw. This will trigger self.draw in self.redraw_if_needed. """
 
@@ -30,25 +39,28 @@ class SurfaceObject:
         """ Is the surface object currently blending in or out? """
 
         self.offset = (0, 0)
-        self.another_offset = (0, 0) 
-    
+        self.another_offset = (0, 0)
+
     def set_visible(self, visible):
-        """ Returns true when visible states changed. """
+        """Returns true when visible states changed."""
         if self.visible != visible:
             self.visible = visible
             self.request_redraw()
-        
+
     @property
     def alpha(self):
-        return self.surface.get_alpha()     
+        return self.surface.get_alpha()
 
     @alpha.setter
     def alpha(self, value):
         self.surface.set_alpha(value)
-    
-    def start_blending(self, start_alpha, target_alpha, time_seconds, action_on_finished = None):
-        """ Moves the alpha value from start to target in the given time. 
-        Can use target values outside of 0..255 in order to stay at 100 % before fading out."""
+
+    def start_blending(
+        self, start_alpha, target_alpha, time_seconds, action_on_finished=None
+    ):
+        """Moves the alpha value from start to target in the given time.
+        Can use target values outside of 0..255 in order to stay at 100 % before fading out.
+        """
         self.blending = True
         self.start_alpha = start_alpha
         self.target_alpha = target_alpha
@@ -60,13 +72,22 @@ class SurfaceObject:
             self.visible = True
 
     def update(self):
-        """ Do logic here. """
+        """Do logic here."""
         if self.blending:
             current_blending_duration = time.time() - self.blending_start_time
-            blending_progress = min(1, current_blending_duration / self.blending_duration)
+            blending_progress = min(
+                1, current_blending_duration / self.blending_duration
+            )
 
-            # self.print("alpha:" + str(self.alpha))
-            new_alpha = clamp(int(self.start_alpha + (self.target_alpha - self.start_alpha) * blending_progress), 0, 255)
+            # self.info("alpha:" + str(self.alpha))
+            new_alpha = clamp(
+                int(
+                    self.start_alpha
+                    + (self.target_alpha - self.start_alpha) * blending_progress
+                ),
+                0,
+                255,
+            )
             if self.alpha != new_alpha:
                 self.alpha = new_alpha
                 self.was_redraw_requested = True
@@ -80,30 +101,32 @@ class SurfaceObject:
 
     def request_redraw(self):
         self.was_redraw_requested = True
-        
+
     def draw_if_requested(self):
-        """ Draws the surface objects if self.need_to_redraw is true.
-        Extend this to surfaces on self.surface? """
+        """Draws the surface objects if self.need_to_redraw is true.
+        Extend this to surfaces on self.surface?"""
         if self.was_redraw_requested:
             self.was_redraw_requested = False
             self.draw()
 
     def draw(self):
-        """ Forces a draw of the surface object.
-        Extend this to surfaces on self.surface? """
+        """Forces a draw of the surface object.
+        Extend this to surfaces on self.surface?"""
         pass
 
     def draw_on_parent(self, position=(0, 0)):
-        """ Call this to draw self.surface on the parent. """
+        """Call this to draw self.surface on the parent."""
         if self.visible and self.alpha > 0:
-            self.parent_surface.blit(self.surface, sum(position, sum(self.offset, self.another_offset)))
+            self.parent_surface.blit(
+                self.surface, sum(position, sum(self.offset, self.another_offset))
+            )
 
-    def blit(self, surface, position = (0, 0)):
-        """ Transfer a surface on this surface. """
+    def blit(self, surface, position=(0, 0)):
+        """Transfer a surface on this surface."""
         self.surface.blit(surface, position)
 
     def clear(self):
         self.surface.fill(Transparent)
 
-    def print(self, message):
-        print(self.name + " " + str(message))
+    def info(self, message):
+        info(self.name + " " + str(message))

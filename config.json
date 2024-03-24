@@ -19,6 +19,7 @@
     "lyrics_drawing_height_portion": 0.7,
     "lyrics_screen_width": 0.9,
     "max_unhighlighted_font_size": 110,
+    "max_verse_count": -1,
     "project_folder": "SekaiNoOwari CruelAngelsThesis",
     "replay_delay": 0.0,
     "show_buttons": true,
@@ -32,6 +33,6 @@
     "video_output_path": "Output.mp4",
     "volume": 1,
     "waveform_enabled": false,
-    "window_height": 1080,
-    "window_width": 1920
+    "window_height": 720,
+    "window_width": 1280
 }

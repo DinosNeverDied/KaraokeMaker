@@ -6,6 +6,7 @@ from RomajiSplitter import *
 from color_by_word import color_by_word
 from enum import Enum
 from Helper import *
+from logging import *
 
 # For context-related coloring
 previous_translation = None
@@ -21,29 +22,29 @@ particles_connected_to_previous_term = [
 
 
 class ColorType(Enum):
-    Undefined = 0,
-    ColorByWord = 1,
-    OverrideColor = 2,
-    Particle = 4,
+    Undefined = (0,)
+    ColorByWord = (1,)
+    OverrideColor = (2,)
+    Particle = (4,)
     EmptyTranslation = 8
 
     def __str__(self):
         return self.name
-    
+
     def __repr__(self) -> str:
         return self.__str__()
-    
-    
+
+
 class TermTranslation:
-    """ A translation of a word or term from Japanese to English. """
+    """A translation of a word or term from Japanese to English."""
 
     def __init__(
         self,
         japanese_punctuated: str,
         english_punctuated: str = "",
-        english_word_indices: list=[],
-        japanese_word_indices: list=[],
-        japanese_syllable_indices: list=[],
+        english_word_indices: list = [],
+        japanese_word_indices: list = [],
+        japanese_syllable_indices: list = [],
         color=None,
     ):
         """Indexes can be given as int or list[int] in case automatic extraction can be ambigious or not lead to expected results."""
@@ -58,12 +59,13 @@ class TermTranslation:
 
         self.japanese_plain = remove_nonletters(japanese_punctuated, True, ["[", "]"])
         """ Japanese translation without symbols, without choonpu. """
-        
+
         self.japanese_words_plain = self.japanese_plain.split(" ")
         """ Without symbols and choonpu. """
 
         self.syllable_lists = [
-            split_romaji_into_syllables_with_chōonpu(word) for word in self.japanese_words_plain
+            split_romaji_into_syllables_with_chōonpu(word)
+            for word in self.japanese_words_plain
         ]
         """ Given in choonpu. """
 
@@ -77,13 +79,13 @@ class TermTranslation:
 
         self.japanese_syllables: list[str] = []
         """ Given in choonpu. """
-        
+
         # For manually assigning multiple english words to the japanese term. This will be assigned
         self.english_word_indices: list[int] = english_word_indices
         # TESTE ES IN JAPANISCH (weiß nicht obs funzt)
         self.japanese_word_indices: list[int] = japanese_word_indices
         self.japanese_syllable_indices: list[int] = japanese_syllable_indices
-        
+
         for syllable_list in self.syllable_lists:
             self.japanese_syllables.extend(syllable_list)
         self.japanese_syllable_count: int = len(self.japanese_syllables)
@@ -114,12 +116,12 @@ class TermTranslation:
             self.color = color
             self.color_type = ColorType.ColorByWord
         else:
-            print("No color found for: " + self.japanese.lower())
+            info("No color found for: " + self.japanese.lower())
             self.color = White
             self.color_type = ColorType.Undefined
 
         # if self.color == (152, 237, 152):
-        #     print("JO")
+        #     info("JO")
 
         self.term = None
 
@@ -131,15 +133,16 @@ class TermTranslation:
         japanese_words: list[str],
         japanese_syllables: list[str],
     ) -> None:
-        """Creates the indices of english words, japanese words and japanese syllables in the sentences."""
+        """Determines the indices at which position the given english/japanese words and japanese syllables occure in the sentence."""
         if self.english != "" and self.english_word_indices == []:
             if self.english_words_count >= 1:
                 self.english_word_indices = find_substring_indices(
                     [it.lower() for it in english_words],
                     [it.lower() for it in self.english_words],
                 )
-                # print(str(self) + ": " +
-                #         ' '.join(str(index) for index in [self.english_word_indices]))
+                info(
+                    f"{self}: {' '.join(str(index) for index in self.english_word_indices)}"
+                )
 
         if self.japanese != "" and self.japanese_word_indices == []:
             if self.japanese_words_count >= 1:
@@ -147,36 +150,35 @@ class TermTranslation:
                     [it.lower() for it in japanese_words],
                     [it.lower() for it in self.japanese_words],
                 )
-                # print(str(self) + ": " +
-                #         ' '.join(str(index) for index in [self.japanese_word_indices]))
-
+                info(
+                    f"{self}: {' '.join(str(index) for index in self.japanese_word_indices)}"
+                )
         if self.japanese != "" and self.japanese_syllable_indices == []:
             if self.japanese_syllable_count >= 1:
                 self.japanese_syllable_indices = find_substring_indices(
                     [it.lower() for it in japanese_syllables],
                     [it.lower() for it in self.japanese_syllables],
                 )
-                # print(str(self) + ": " +
-                #         ' '.join(str(index) for index in [self.japanese_syllable_indices]))
-
+                info(
+                    f"{self}: {' '.join(str(index) for index in self.japanese_syllable_indices)}"
+                )
 
     def __str__(self) -> str:
         return self.japanese_punctuated + " → " + self.english
 
-
     def __repr__(self) -> str:
         return str(self)
 
-
     def copy(self):
         return TermTranslation(
-            self.japanese_punctuated, 
-            self.english_punctuated, 
-            self.english_word_indices, 
-            self.japanese_word_indices, 
-            self.japanese_syllable_indices)
-        
-        
+            self.japanese_punctuated,
+            self.english_punctuated,
+            self.english_word_indices,
+            self.japanese_word_indices,
+            self.japanese_syllable_indices,
+        )
+
+
 def find_substring_indices(items, sub_items):
     """Returns all indices of the sub items in the list of items."""
     indices = []

@@ -1,8 +1,9 @@
-from WordTranslation import TermTranslation
+from TermTranslation import TermTranslation
 
 
 class SyllableRequest:
-    """ Contains the syllable to render and the translation. """
+    """Contains the syllable to render and the translation."""
+
     def __init__(self, syllable: str, translation: TermTranslation):
         self.syllable = syllable
         self.translation = translation

@@ -1,8 +1,25 @@
 import kysplitter
 from Helper import *
+from logging import *
 
-Consonants = ["b", "d", "f", "g", "h", "k", "m",
-              "n", "p", "r", "sh", "s", "t", "w", "y", "z"]
+Consonants = [
+    "b",
+    "d",
+    "f",
+    "g",
+    "h",
+    "k",
+    "m",
+    "n",
+    "p",
+    "r",
+    "sh",
+    "s",
+    "t",
+    "w",
+    "y",
+    "z",
+]
 
 Vowels = ["a", "e", "i", "o", "u"]
 
@@ -13,18 +30,18 @@ Chōonpu_By_Vowels = {
     ("o", "o"): "ō",
     ("u", "u"): "ū",
     # ("e", "i"): "ē", # Does not work for unmei
-    ("o", "u"): "ō"
+    ("o", "u"): "ō",
 }
 
 
 def get_chōonpu(syllable, next_syllable):
-    """ Merges two syllables into a single chōonpu if possible. """
+    """Merges two syllables into a single chōonpu if possible."""
     if next_syllable not in Vowels:
         return None
 
     for consonant in Consonants:
         if syllable.startswith(consonant):
-            vowel = syllable[len(consonant):]
+            vowel = syllable[len(consonant) :]
             if vowel in Vowels:
                 value = Chōonpu_By_Vowels.get((vowel, next_syllable), None)
                 if value is not None:
@@ -35,38 +52,34 @@ def get_chōonpu(syllable, next_syllable):
 
 
 class StringMatch:
-    """ A match inside a string defined by start and end index. """
-    
+    """A match inside a string defined by start and end index."""
+
     def __init__(self, start_index: int):
         self.text: str = ""
         """ The text inside the delimiters. """
-        
+
         self.start_index: int = start_index
         """ The index of the start delimiter."""
-        
+
         self.end_index: int = -1
         """ The index of the end delimiter."""
-        
+
         self.text_length: int = 0
         """ The total length of start to end index."""
-
 
     def set_end_index(self, end_index):
         self.end_index = end_index
         self.text_length = len(self.text)
 
-
     def __str__(self) -> str:
         return f"{self.text}: {self.start_index} to {self.end_index}"
-    
-    
+
     def __repr__(self) -> str:
         return self.__str__()
-    
-    
+
     @staticmethod
     def find_matches(text, start_delimiter, end_delimiter):
-        """ Goes through the text and finds matches defined by start and end delimiter. Returns the text without delimiters and the matches. """
+        """Goes through the text and finds matches defined by start and end delimiter. Returns the text without delimiters and the matches."""
         text_without_delimiters = ""
         match = None
         offset = 0
@@ -84,41 +97,43 @@ class StringMatch:
                 text_without_delimiters += char
                 if match != None:
                     match.text += char
-                
+
         return (text_without_delimiters, matches)
 
 
 def truncate_inbetween(text, start_index, end_index):
-    """ Truncates the string by removing the inner text using start and end index. """
-    return text[:start_index] + text[end_index + 1:]
+    """Truncates the string by removing the inner text using start and end index."""
+    return text[:start_index] + text[end_index + 1 :]
 
 
 def split_romaji_into_syllables_with_chōonpu(word) -> list[str]:
-    """ Splits the japanese romaji word into its syllables and applies chōonpu. """
+    """Splits the japanese romaji word into its syllables and applies chōonpu."""
     syllables = split_romaji_into_syllables(word)
     if syllables:
         syllables = merge_syllables(syllables)
     return syllables
-    
-    
-def split_romaji_into_syllables(word) -> list[str]:
-    """ Splits the japanese romaji word into its syllables. """
 
-    if word == "[sama]yo[ttei]tara":
-        print("")
-        
-    if '[' in word:
-        # [foo] marks syllables that are not splitted
+
+def split_romaji_into_syllables(word) -> list[str]:
+    """Splits the japanese romaji word into its syllables."""
+
+    if word == "[sama]you":
+        info("")
+
+    if "[" in word:
+        # The braces in [foobar] marks syllables that are not splitted
         # Find matches of text inside braces braces
-        (word_without_delimiters, matches) = StringMatch.find_matches(word, '[', ']')
-    
+        (word_without_delimiters, matches) = StringMatch.find_matches(word, "[", "]")
+
         # Remove text inside matches as this text must not be not split.
         # Do this in reverse order so index is correct.
         word_without_matches = word_without_delimiters
         matches_reverse = get_reversed_list(matches)
         for match in matches_reverse:
-            word_without_matches = truncate_inbetween(word_without_matches, match.start_index, match.end_index)
-            
+            word_without_matches = truncate_inbetween(
+                word_without_matches, match.start_index, match.end_index
+            )
+
         # Split word using kysplitter
         syllables = kysplitter.k_array_syl(word_without_matches)
 
@@ -132,24 +147,25 @@ def split_romaji_into_syllables(word) -> list[str]:
                 syllables.insert(syllable_index + index_offset, match.text)
                 current_length += match.text_length
                 index_offset += 1
-                
+
                 # Remove the processed match
                 matches.pop(0)
-            
+
             # Update current length
             current_length += len(syllable)
-            
+
         # Syllables joined must make the whole word
-        assert("".join(syllables) == word_without_delimiters)
-        
+        assert "".join(syllables) == word_without_delimiters
+
         syllablesNormal = kysplitter.k_array_syl(word)
-        print("Splitted word with matches: ", word, " => ", syllables)
+        info("Splitted word with matches: ", word, " => ", syllables)
     else:
         syllables = kysplitter.k_array_syl(word)
-          
+
     # Remove syllables without letters
-    syllables = [syllable for syllable in syllables if any(
-        char.isalpha() for char in syllable)]
+    syllables = [
+        syllable for syllable in syllables if any(char.isalpha() for char in syllable)
+    ]
 
     # Remove empty syllables
     syllables = [syllable for syllable in syllables if syllable.strip()]
@@ -158,7 +174,7 @@ def split_romaji_into_syllables(word) -> list[str]:
 
 
 def merge_syllables(syllables) -> list[str]:
-    """ For instance, converts "so k ka" to "so kka" """
+    """For instance, converts "so k ka" to "so kka" """
     merged_syllables = []
     index = 0
     while index < len(syllables):
@@ -168,7 +184,9 @@ def merge_syllables(syllables) -> list[str]:
             next_syllables = syllables[index + 1]
 
             # Check if split is a single consonant and next split starts with it
-            if (syllable in Consonants and next_syllables.startswith(syllable)) or next_syllables == "n":
+            if (
+                syllable in Consonants and next_syllables.startswith(syllable)
+            ) or next_syllables == "n":
                 syllable += next_syllables
                 index += 1
             else:
