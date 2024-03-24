@@ -146,7 +146,7 @@
         ]
     },
     {
-        "japanese": "Mitsukete agerarenain da",
+        "japanese": "Mitsukete agerare[nain] da",
         "english": "I can't help you find it",
         "translations": [
             [
@@ -154,14 +154,14 @@
                 "find"
             ],
             [
-                "agerarenain",
+                "agerare[nain]",
                 "can't help you"
             ]
         ]
     },
     {
         "japanese": "Yasashisa dake janaku sono tsuyosa mo",
-        "english": "Isn't it just that kindness but also strength",
+        "english": "Isnt it just that kindness but also strength",
         "translations": [
             [
                 "Yasashisa",
@@ -173,7 +173,11 @@
             ],
             [
                 "janaku",
-                "Isn't it"
+                "Isnt it"
+            ],
+            [
+                "sono",
+                "that"
             ],
             [
                 "tsuyosa",
@@ -182,10 +186,6 @@
             [
                 "mo",
                 "also"
-            ],
-            [
-                "sono",
-                "that"
             ]
         ]
     },
@@ -232,7 +232,7 @@
         ]
     },
     {
-        "japanese": "Ikki ni kakenukete yuku kara yeah",
+        "japanese": "Ikki ni kakenukete yuku kara [yeah]",
         "english": "Because I proceed dashing through in one go, yeah",
         "translations": [
             [
@@ -250,6 +250,10 @@
             [
                 "kara",
                 "Because"
+            ],
+              [
+                "[yeah]",
+                "yeah"
             ]
         ]
     },

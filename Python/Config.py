@@ -1,5 +1,6 @@
 import json
 from logging import *
+from Helper import *
 
 
 class Config:
@@ -42,6 +43,8 @@ class Config:
         self.fade_in_time: int = 2
         self.fade_out_time: int = 2
         self.max_verse_count: int = 1
+        self.default_handled_color: tuple = Gray
+        self.default_unhandled_color: tuple = White
 
         if json_path:
             self.load(json_path)

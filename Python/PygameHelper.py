@@ -7,7 +7,7 @@ from Helper import *
 
 
 def measure_text(text: str, font: Font) -> Rect:
-    surface = font.render(text, True, White)
+    surface = font.render(text, True, Transparent)
     return surface.get_rect()
 
 

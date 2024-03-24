@@ -2,8 +2,6 @@ from colorsys import *
 from Helper import *
 import math
 
-# import Helper
-
 
 def rgb255_to_hsv(r, g, b):
     return rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
@@ -104,9 +102,6 @@ def get_euclidean_color_distance_unnormalized(color1, color2):
 
     return math.sqrt((r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2)
 
-
-Black = (0, 0, 0)
-White = (255, 255, 255)
 
 maximum_perceived_distance = get_perceived_color_distance_unnormalized(White, Black)
 maximum_euclidean_distance = get_euclidean_color_distance_unnormalized(White, Black)

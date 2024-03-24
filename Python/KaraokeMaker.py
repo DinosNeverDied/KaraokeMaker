@@ -507,6 +507,10 @@ class KaraokerMaker:
         if not self.verse_display:
             return
 
+        if self.verse_display.is_syllable_highlighted:
+            info("Syllable is highlighted already. Unhighlighting.")
+            self.unhighlight_syllable()
+
         self.last_highlight_time = self.audio_time
 
         self.verse_display.advance_syllable()

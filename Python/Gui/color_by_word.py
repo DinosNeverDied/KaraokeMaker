@@ -3,7 +3,7 @@ Green = (50, 220, 50)
 Orange = (220, 140, 20)
 Red = (240, 40, 40)
 Pink = (240, 170, 170)
-Blue = (40, 160, 240)
+Blue = (30, 140, 220)
 Yellow = (220, 220, 30)
 Purple = (230, 30, 230)
 Cyan = (30, 220, 220)
@@ -14,19 +14,36 @@ DarkRed = (190, 60, 60)
 DarkOrange = (180, 30, 10)
 DarkGreen = (20, 160, 120)
 # Other colors
-LightBlue = (110, 180, 240)
+LightBlue = (130, 180, 250)
 Brown = (150, 110, 70)
 Gray = (130, 130, 130)
 
 
-TranslationColors = [Green, Orange, Red, Pink, Blue, Yellow, Purple, Cyan, DarkPurple, DarkBlue, DarkRed, DarkOrange, DarkGreen, LightBlue, Brown, Gray]
+TranslationColors = [
+    Green,
+    Orange,
+    Red,
+    Pink,
+    Blue,
+    Yellow,
+    Purple,
+    Cyan,
+    DarkPurple,
+    DarkBlue,
+    DarkRed,
+    DarkOrange,
+    DarkGreen,
+    LightBlue,
+    Brown,
+    Gray,
+]
 
 
 color_by_word = {
-    "no": Gray, # of
-    "mo": Blue, # also, else
-    "wo": Gray, # 
-    "wa": Gray, # be
+    "no": Gray,  # of
+    "mo": Blue,  # also, else
+    "wo": Gray,  #
+    "wa": Gray,  # be
     "ni": Orange,  # To, with
     # "de": (255, 165, 0),  # Means, method
     # "wa": (0, 255, 0),
@@ -58,10 +75,10 @@ color_by_word = {
     "koto": Gray,  # It (Red)
     "muchuu": Pink,  # Obsessed with (Pink)
     "unmei": DarkOrange,  # Fate (Orange)
-    "sae": Gray,  # Even (White)
+    "sae": Gray,  # Even
     "mada": Gray,  # Yet (Gray)
-    "shiranai": DarkPurple,  # Don't Know (Black)
-    "itaikena": Orange,  # Innocent Eyes (Orange)
+    "shiranai": DarkPurple,  # Don't Know
+    "itaikena": Orange,  # Innocent Eyes
     "hitomi": Blue,  # Eyes (Blue)
     "dakedo": DarkRed,  # But (Maroon)
     "itsuka": Orange,  # Someday (Orange)
@@ -80,7 +97,7 @@ color_by_word = {
     "hane": Yellow,  # Feathers/Wings (Yellow)
     "hotobashiru": Blue,  # Surging (Red)
     "atsui": Red,  # Hot (Orange)
-    "patosu": Purple, # Pathos (Purple)
+    "patosu": Purple,  # Pathos (Purple)
     "omoide": Orange,  # Memories (Orange)
     "uragiru": Red,  # Betraying (Red)
     "nara": Green,  # if
@@ -97,60 +114,60 @@ color_by_word = {
     "vasu": Pink,
     "Saisho": Yellow,
     "Nibanme": Gray,
-    "boku": Green, # I
-    "agerarenain": Orange, # cant help you
-    "tōtatsuten": Blue, # point of reach
-    "kakenukete": Yellow, # dashing through
-    "sukoshi": Pink, # a bit
-    "toki": Cyan, # time
-    "tsuyosa": Red, # strength
-    "dakara": Orange, # Because
-    "fukkatsu": Purple, # revival
-    "mezame": Yellow, # awakening
-    "no": Blue, # of
-    "kokoro": Red, # heart
-    "kita": Cyan, # has come
-    "toki": Green, # At times
-    "kako": LightBlue, # past
-    "takaku": DarkPurple, # higher
-    "mo": DarkBlue, # also
-    "janaku": DarkGreen, # Isnt it
-    "mezame": Brown, # awakening
-    "kagayakanaku": Pink, # not shine
-    "tokoro": Cyan, # place
-    "hibi": Blue, # days
-    "mikata": Green, # an ally
-    "darō": Orange, # I guess
-    "shi": DarkGreen, # making
-    "kita": Red, # has come
-    "mo": Yellow, # also
-    "dakara": Purple, # so
-    "nagara": LightBlue, # While
-    "dokoka": DarkPurple, # somewhere
+    "boku": Green,  # I
+    "agerarenain": Orange,  # cant help you
+    "tōtatsuten": DarkBlue,  # point of reach
+    "kakenukete": Yellow,  # dashing through
+    "sukoshi": Pink,  # a bit
+    "toki": Cyan,  # time
+    "tsuyosa": Red,  # strength
+    "dakara": Orange,  # Because
+    "fukkatsu": Purple,  # revival
+    "mezame": Yellow,  # awakening
+    "no": Blue,  # of
+    "kokoro": Red,  # heart
+    "kita": Cyan,  # has come
+    "toki": Green,  # At times
+    "kako": LightBlue,  # past
+    "takaku": DarkPurple,  # higher
+    "mo": DarkBlue,  # also
+    "janaku": DarkGreen,  # Isnt it
+    "mezame": Brown,  # awakening
+    "kagayakanaku": Pink,  # not shine
+    "tokoro": Cyan,  # place
+    "hibi": Blue,  # days
+    "mikata": Green,  # an ally
+    "darō": Orange,  # I guess
+    "shi": DarkGreen,  # making
+    "kita": Red,  # has come
+    "mo": Yellow,  # also
+    "dakara": Purple,  # so
+    "nagara": LightBlue,  # While
+    "dokoka": DarkPurple,  # somewhere
     "samayō": DarkBlue,
-    "toberu": Brown, # soar
-    "naru": Green, # will
-    "fumitodomaru": DarkBlue, # Stay on
-    "yuku": Yellow, # proceed
-    "itami": Red, # pain
-    "no": Pink, # of
-    "made": Green, # until
-    "teki": DarkGreen, # enemy
-    "yori": Orange, # than
-    "toki": Cyan, # time
-    "kure": Purple, # please
-    "mo": Blue, # also
-    "ugoite": LightBlue, # move
-    "tsuketa": Brown, # made
-    "ashi": DarkBlue, # legs
-    "shite": DarkGreen, # are
-    "tabun": Yellow, # likely
-    "mayotta": Purple, # got lost
-    "waratterun": Pink, # laughing
-    "fukkatsu": Red, # revival
-    "toki": Cyan, # time
-    "tomattetara": Orange, # If staying
-    "yowasa": Red, # Weakness
+    "toberu": Brown,  # soar
+    "naru": Green,  # will
+    "fumitodomaru": DarkBlue,  # Stay on
+    "yuku": Yellow,  # proceed
+    "itami": Red,  # pain
+    "no": Pink,  # of
+    "made": Green,  # until
+    "teki": DarkGreen,  # enemy
+    "yori": Orange,  # than
+    "toki": Cyan,  # time
+    "kure": Purple,  # please
+    "mo": Blue,  # also
+    "ugoite": LightBlue,  # move
+    "tsuketa": Brown,  # made
+    "ashi": DarkBlue,  # legs
+    "shite": DarkGreen,  # are
+    "tabun": Yellow,  # likely
+    "mayotta": Purple,  # got lost
+    "waratterun": Pink,  # laughing
+    "fukkatsu": Red,  # revival
+    "toki": Cyan,  # time
+    "tomattetara": Orange,  # If staying
+    "yowasa": Red,  # Weakness
     "dare": Orange,
     "konna": Brown,
     "nakushita": DarkBlue,
@@ -163,13 +180,14 @@ color_by_word = {
     "ikki": Red,
     "mahi": DarkPurple,
     "ano": DarkBlue,
-    "sekai": Blue, # world
+    "sekai": Blue,  # world
     "kuzuresō": Orange,
-    "ato": Green, # more
+    "ato": Green,  # more
     "saa": Brown,
-    "teitara": Yellow, # If is
-    "wa": Gray, #
-    "yeah": Gray, #
+    "teitara": Yellow,  # If is
+    "wa": Gray,  #
+    "yeah": Gray,  #
+    "saikou": LightBlue,  # highest
 }
 
 # Partikel-Bedeutungen:

@@ -110,8 +110,10 @@ class BilingualVerse:
             },
         }
 
-    def add_missing_translations(self, romaji, translations):
-        """Add missing translations into empty, especially for particles."""
+    def add_missing_translations(
+        self, romaji, translations: list[EnglishJapaneseTranslation]
+    ):
+        """Add missing translations (with no actual english translation), especially for particles."""
         # The translations that will be popped ony by more
         translations_to_pop = list(translations)
         # word_to_pop = list(translation.japanese_words_plain)
@@ -145,8 +147,11 @@ class BilingualVerse:
                     else len(translations)
                 )
                 new_translation = EnglishJapaneseTranslation(word, "")
-                translations.insert(index, new_translation)
-                info(f"Added missing translation: {translation}")
+                if any(it.japanese == new_translation.japanese for it in translations):
+                    error(f"Translation already exists: {new_translation.japanese}")
+                else:
+                    translations.insert(index, new_translation)
+                    info(f"Added missing translation: {new_translation}")
                 offset = 0
                 # offset += 1
 
@@ -181,6 +186,9 @@ def load_verses_from_json(filepath: str, config: Config):
         japanese: str = verse_entry["japanese"]
         english: str = verse_entry["english"]
 
+        if japanese.startswith("[Saikou"):
+            pass
+
         translation_entries = verse_entry["translations"]
         translations: list[EnglishJapaneseTranslation] = []
 
@@ -206,9 +214,9 @@ def load_verses_from_json(filepath: str, config: Config):
         )
         verses.append(verse)
 
-    if len(translations_missing_a_color) > 0:
-        info("\n⚠ Please extend the color_by_word dictionary.\nCopy this text:")
-        for translation in translations_missing_a_color:
-            print('    "' + translation.japanese + '": Gray, # ' + translation.english)
+    # if len(translations_missing_a_color) > 0:
+    #     info("\n⚠ Please extend the color_by_word dictionary.\nCopy this text:")
+    #     for translation in translations_missing_a_color:
+    #         print('    "' + translation.japanese + '": Gray, # ' + translation.english)
 
     return verses

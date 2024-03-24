@@ -80,7 +80,7 @@ class EnglishJapaneseTranslation:
         self.english_words = self.english.split(" ")
         self.english_words_count = len(self.english_words)
 
-        # Get color by word or use white
+        # Get color by word or use gray
         global previous_translation
         if (
             self.japanese in particles_connected_to_previous_term
@@ -90,7 +90,7 @@ class EnglishJapaneseTranslation:
             # self.color = change_saturation(change_brightness(previous_translation.color, 0.25), -0.25)
             self.color_type = ColorType.Particle
         elif self.english == "":
-            self.color = White
+            self.color = Gray
             self.color_type = ColorType.EmptyTranslation
         elif color != None:
             self.color = color
@@ -102,8 +102,11 @@ class EnglishJapaneseTranslation:
             self.color = color
             self.color_type = ColorType.ColorByWord
         else:
-            info("No color found for: " + self.japanese.lower())
-            self.color = White
+            warn(
+                f"No color found for: {self.japanese.lower()} - Check color_by_word.by"
+            )
+            # self.color = self.config.default_color
+            self.color = Gray
             self.color_type = ColorType.Undefined
 
         # if self.color == (152, 237, 152):

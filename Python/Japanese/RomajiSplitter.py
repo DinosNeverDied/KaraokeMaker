@@ -167,7 +167,7 @@ def split_romaji_into_syllables(word) -> list[str]:
         assert "".join(syllables) == word_without_delimiters
 
         syllablesNormal = kysplitter.k_array_syl(word)
-        info("Splitted word with matches: ", word, " => ", syllables)
+        info(f"Splitted word with matches: {word} => {syllables}")
     else:
         syllables = kysplitter.k_array_syl(word)
 

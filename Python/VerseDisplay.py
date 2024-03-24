@@ -29,6 +29,9 @@ class VerseDisplay(SurfaceObject):
     ):
         super().__init__(screen, config.window_width, 0.4 * config.window_height, name)
 
+        if verse.romaji.startswith("[Saikou"):
+            pass
+
         self.is_syllable_highlighted = False
 
         self.config = config
@@ -221,7 +224,7 @@ class VerseDisplay(SurfaceObject):
                     self.surface,
                     self.config,
                     self.config.verse_starting_sign,
-                    White,
+                    Transparent,
                     self.font_japanese,
                     self.highlight_font_japanese,
                 )
@@ -262,7 +265,7 @@ class VerseDisplay(SurfaceObject):
                 self.surface,
                 self.config,
                 word,
-                translation.color if translation else White,
+                translation.color if translation else self.config.default_handled_color,
                 self.font_english,
                 self.highlight_font_english,
             )
@@ -279,7 +282,8 @@ class VerseDisplay(SurfaceObject):
         """Goes to the next syllable or word. Returns true when end is reached."""
 
         if self.is_syllable_highlighted:
-            info("Syllable was highlighted already")
+            info("Syllable is highlighted already. Quitting.")
+            # self.finish_syllable()
             return
 
         # Increment syllable
@@ -421,7 +425,7 @@ class VerseDisplay(SurfaceObject):
         # Iterate all words
         for index, word in enumerate(self.verse.english_words):
 
-            color = White
+            color = self.config.default_unhandled_color
             highlight = False
 
             # Look for fitting translation
@@ -444,11 +448,6 @@ class VerseDisplay(SurfaceObject):
                 and self.highlighted_translation is not None
                 and self.highlighted_translation == translation
             )
-
-            # Dont colorize nor highlight determiners
-            if word in ["the", "a"]:
-                color = White
-                is_highlighted = False
 
             # Draw english word
             display: TextDisplay = self.english_text_displays[index]

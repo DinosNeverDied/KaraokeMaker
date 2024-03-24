@@ -1,6 +1,7 @@
 import logging
 from pathlib import Path
 
+
 previous_file_name = ""
 
 
@@ -25,12 +26,13 @@ def setup(print_filename_only_first_time=True):
 
     logging.setLogRecordFactory(record_factory)
 
-    logging.basicConfig(
-        format=(
-            "[%(asctime)s] %(message)s"
-            if print_filename_only_first_time
-            else "%(asctime)s] %(filename)s: %(message)s"
-        ),  # %(levelname) may be interesting, %(filename)s
-        level=logging.INFO,
-        datefmt="%M:%S",  # %H for hour
-    )
+    for level in [logging.INFO, logging.WARNING, logging.ERROR]:
+        logging.basicConfig(
+            format=(
+                "[%(asctime)s] %(levelname)s: %(message)s"
+                if print_filename_only_first_time
+                else "%(asctime)s] %(filename)s: %(message)s"
+            ),  # %(levelname) may be interesting, %(filename)s
+            level=level,
+            datefmt="%M:%S",  # %H for hour
+        )
