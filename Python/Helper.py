@@ -78,6 +78,10 @@ def str2(float):
     return str(round(float, 2))
 
 
+def str3(float):
+    return str(round(float, 3))
+
+
 def get_value_on_linear_function(
     x, point1: tuple[float, float], point2: tuple[float, float]
 ):

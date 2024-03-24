@@ -117,9 +117,12 @@ def split_romaji_into_syllables_with_chōonpu(word) -> list[str]:
 def split_romaji_into_syllables(word) -> list[str]:
     """Splits the japanese romaji word into its syllables."""
 
+    if word == "fumitodo[maru]":
+        pass
+
+    # The braces in [foobar] marks syllables that are not splitted, so foobar would stay ONE syllable
     if "[" in word:
-        # The braces in [foobar] marks syllables that are not splitted
-        # Find matches of text inside braces braces
+        # Get the word without [ and ] abd get matches inside the braces
         (word_without_delimiters, matches) = StringMatch.find_matches(word, "[", "]")
 
         # Remove text inside matches as this text must not be not split.
@@ -155,6 +158,10 @@ def split_romaji_into_syllables(word) -> list[str]:
 
                 # Update current length
                 current_length += len(syllable)
+
+            # Add matches at the end
+            for match in matches:
+                syllables.append(match.text)
 
         # Syllables joined must make the whole word
         assert "".join(syllables) == word_without_delimiters

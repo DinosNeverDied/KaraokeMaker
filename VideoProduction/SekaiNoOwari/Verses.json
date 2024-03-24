@@ -93,7 +93,7 @@
         ]
     },
     {
-        "japanese": "Kimi ga dokoka mayotta toki ni",
+        "japanese": "Kimi ga dokoka mayotta [toki] ni",
         "english": "At times you got lost somewhere",
         "translations": [
             [
@@ -109,7 +109,7 @@
                 "got lost"
             ],
             [
-                "toki",
+                "[toki]",
                 "At times"
             ]
         ]
@@ -200,7 +200,7 @@
         ]
     },
     {
-        "japanese": "Yoake no toki sa",
+        "japanese": "Yoake no [toki] sa",
         "english": "It's the time of a dawn",
         "translations": [
             [
@@ -208,17 +208,17 @@
                 "dawn"
             ],
             [
-                "toki",
+                "[toki]",
                 "time"
             ]
         ]
     },
     {
-        "japanese": "Saikou toutatsuten ni made",
+        "japanese": "[Saikou] toutatsuten ni made",
         "english": "Until the highest point of reach",
         "translations": [
             [
-                "Saikou",
+                "[Saikou]",
                 "highest"
             ],
             [
@@ -336,7 +336,7 @@
         ]
     },
     {
-        "japanese": "Kuzuresou na ashi de fumitodomaru yeah",
+        "japanese": "Kuzuresou na ashi de fumitodo[maru] yeah",
         "english": "Staying on legs that are about to collapse",
         "translations": [
             [
@@ -348,7 +348,7 @@
                 "legs"
             ],
             [
-                "fumitodomaru",
+                "fumitodo[maru]",
                 "Staying on"
             ]
         ]

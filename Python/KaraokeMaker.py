@@ -15,6 +15,8 @@ from KaraokeTimestamps import *
 from logging import *
 from pathlib import Path
 
+music = pygame.mixer.music
+
 
 class KaraokerMaker:
 
@@ -43,10 +45,13 @@ class KaraokerMaker:
         )
 
         self.last_tone = None
-        self.holding_f = False
-        self.audio_time = 0
+        self.is_f_key_down = False
+        """ Keeping f pressed will advance through syllable in high tempo. """
+        """ The current time in the audio file in seconds. """
         self.highlighted_translation = None
         self.buttons: list[Button] = []
+
+        self.audio_start_time = 0
 
         # Setup filewatcher
         self.config_change_timestamp = os.stat(self.config_path).st_mtime
@@ -125,11 +130,13 @@ class KaraokerMaker:
         self.set_size_and_background()
 
         # Initialize audio
-        self.audio_time = 0
+        self.audio_start_time = 0
+
         # Load audio
-        pygame.mixer.music.load(audio_path)
+        music.load(audio_path)
+        self.audio_length = pygame.mixer.Sound(audio_path).get_length()
         if self.config.sound_enabled:
-            pygame.mixer.music.play()
+            music.play()
         self.update_volume()
 
         # Setup waveform
@@ -228,10 +235,10 @@ class KaraokerMaker:
 
     def play_or_pause(self):
         if self.button_play.text == "Play":
-            pygame.mixer.music.unpause()
+            music.unpause()
             self.button_play.text = "Pause"
         else:
-            pygame.mixer.music.pause()
+            music.pause()
             self.button_play.text = "Play"
 
     def change_play_record_mode(self):
@@ -252,8 +259,8 @@ class KaraokerMaker:
     def mute_or_unmute(self):
         if self.button_mute.text == "Unmute":
             # Start playing if not started yet
-            if pygame.mixer.music.get_pos() == -1:
-                pygame.mixer.music.play()
+            if music.get_pos() == -1:
+                music.play()
             self.config.sound_enabled = True
             self.button_mute.text = "Mute"
         else:
@@ -293,9 +300,7 @@ class KaraokerMaker:
 
     def update_volume(self):
         """Updates the pygame sound volume with the config sound settings."""
-        pygame.mixer.music.set_volume(
-            self.config.volume if self.config.sound_enabled else 0
-        )
+        music.set_volume(self.config.volume if self.config.sound_enabled else 0)
 
     def check_for_config_change(self):
         """Checks if the change timestamp of the config.json changed, e.g. when self.config.save() was called."""
@@ -312,20 +317,25 @@ class KaraokerMaker:
         self.set_size_and_background()
         for display in self.displays:
             display.update_config(self.config)
-        pygame.mixer.music.set_volume(
-            self.config.volume if self.config.sound_enabled else 0
-        )
+        music.set_volume(self.config.volume if self.config.sound_enabled else 0)
+
+    @property
+    def audio_time(self):
+        return self.audio_start_time + self.seconds_since_music_playing
 
     def update(self):
+
+        info(self.audio_time)
+
         """All logic before drawing here"""
-        self.audio_time = pygame.mixer.music.get_pos() / 1000  # in seconds
+        pygame.display.set_caption(f"Karaoke Maker {str3(self.audio_time)}")
 
         if self.in_replay_mode:
             time = (
                 self.audio_time + self.config.replay_delay
             ) * self.config.audio_speed
             if self.timestamps.time_exceeds_start_timestamp(time):
-                self.highlight_syllable()
+                self.advance_syllable()
             if self.timestamps.time_exceeds_end_timestamp(time):
                 self.unhighlight_syllable()
 
@@ -340,8 +350,8 @@ class KaraokerMaker:
         if self.next_display:
             self.next_display.update(self.audio_time)
 
-        if self.holding_f and self.in_record_mode:
-            self.highlight_syllable()
+        if self.is_f_key_down and self.in_record_mode:
+            self.advance_syllable()
             self.unhighlight_syllable()
 
     def draw(self):
@@ -402,7 +412,7 @@ class KaraokerMaker:
 
                 if self.in_record_mode:
                     # Clicking highlights syllable..
-                    self.highlight_syllable()
+                    self.advance_syllable()
                 else:
                     # .. or it toggles pause
                     self.play_or_pause()
@@ -419,7 +429,7 @@ class KaraokerMaker:
             elif button == 5:
                 # Mouse scroll down
                 if self.in_record_mode:
-                    self.highlight_syllable()
+                    self.advance_syllable()
         # Mouse up
         elif type == MOUSEBUTTONUP:
             if button == 1:  # Leftclick up
@@ -429,6 +439,22 @@ class KaraokerMaker:
                         return
                 if self.in_record_mode:
                     self.unhighlight_syllable()
+
+    @property
+    def seconds_since_music_playing(self):
+        return 0.001 * music.get_pos()
+
+    def jump_in_audio(self, delta_seconds):
+        """Jumps the given time in the music."""
+        # All times are given in seconds
+        old_position = self.audio_time
+        new_position = max(0, old_position + delta_seconds)
+        music.rewind()
+        music.play(0, new_position)
+        self.audio_start_time = new_position
+        info(f"Jumped in music from {old_position} to {new_position}")
+
+        # music.rewind()
 
     def process_key_input(self, key, type):
         # Key down
@@ -444,11 +470,19 @@ class KaraokerMaker:
             if key == K_ESCAPE:
                 # Escape = Close application
                 self.running = False
-            if key in [K_SPACE, K_x]:
+            if key == K_SPACE:
+                self.play_or_pause()
+            if key in [K_y, K_x]:
+                # X or y will advance the syllable
                 if self.in_record_mode:
-                    self.highlight_syllable()
+                    self.advance_syllable()
+            if key == K_LEFT:
+                self.jump_in_audio(-2)
+            if key == K_RIGHT:
+                self.jump_in_audio(2)
+
             if key == K_f:
-                self.holding_f = True
+                self.is_f_key_down = True
             #     if self.in_record_mode:
             #         current_display = self.current_display
             #         while current_display == self.current_display and self.current_display.remaining_verse_syllable_count > 1:
@@ -461,9 +495,9 @@ class KaraokerMaker:
                 if self.in_record_mode:
                     self.unhighlight_syllable()
             if key == K_f:
-                self.holding_f = False
+                self.is_f_key_down = False
 
-    def highlight_syllable(self):
+    def advance_syllable(self):
         """Highlights the next syllable."""
 
         if not self.current_display:
