@@ -1,24 +1,26 @@
 from JapaneseTerm import JapaneseTerm
-from WordTranslation import *
+from TermTranslation import *
 from Helper import *
 from ColorHelper import *
 import json
 from color_by_word import *
+from logging import *
+from Config import *
 
 
 class BilingualVerse:
-    """ A verse of a Japanese song includding the English translation. """
-    
+    """A verse of a Japanese song including the English translation."""
+
     def __init__(
         self,
         romaji: str,
         english: str,
         translations: list[TermTranslation],
         longer_fade_out_seconds=0,
-        translations_without_color: list[TermTranslation] = None,
+        translations_missing_a_color: list[TermTranslation] = None,
     ):
         self.add_missing_translations(romaji, translations)
-        
+
         self.romaji = romaji
         self.english = english
         self.translations = translations
@@ -53,14 +55,16 @@ class BilingualVerse:
 
         # Get colors used in verse
 
-        def change_second_color_when_too_close(
-            translation1: TermTranslation, translation2: TermTranslation
+        def change_second_translations_color_when_too_close(
+            translation1: TermTranslation,
+            translation2: TermTranslation,
         ):
             """Get color distance between translations and may change color of translation2"""
-            
+
             if translation2.color_type == ColorType.Particle:
                 return
-            
+
+            # Check how close the colors are using euclidean distance
             distance = get_euclidean_color_distance(
                 translation1.color, translation2.color
             )
@@ -68,9 +72,11 @@ class BilingualVerse:
                 # Particles are allowed to have same colors on multiple elements
                 if translation2.color not in TranslationColors:
                     # Add translations without color to the list
-                    japanese_words = [it.japanese for it in translations_without_color]
+                    japanese_words = [
+                        it.japanese for it in translations_missing_a_color
+                    ]
                     if translation2.japanese not in japanese_words:
-                        translations_without_color.append(translation2)
+                        translations_missing_a_color.append(translation2)
                     return
                 else:
                     # Use another color than these
@@ -84,9 +90,13 @@ class BilingualVerse:
                         index = (index + 1) % len(TranslationColors)
                         translation2.color = TranslationColors[index]
 
-                    # print(self.romaji,": Color distance was too low. Another color has been set.")
+                    info(
+                        f"{self.romaji}: Color distance was too low. Another color has been set."
+                    )
 
-        for_each_combination(translations, change_second_color_when_too_close)
+        for_each_combination(
+            translations, change_second_translations_color_when_too_close
+        )
 
     def to_json_dict(self):
         """Convert verse to a dictionary for serializing."""
@@ -98,13 +108,12 @@ class BilingualVerse:
             },
         }
 
-
     def add_missing_translations(self, romaji, translations):
-        """ Add missing translations, particles for instance. """
+        """Add missing translations, particles for instance."""
         translations_copy = list(translations)
         translation = translations_copy.pop(0)
         offset = 0
-        romaji_lettersonly = remove_nonletters(romaji)
+        romaji_lettersonly = remove_nonletters(romaji, allowed_nonletters=["[", "]"])
         splits = romaji_lettersonly.split()
         # Go from word to word.
         for word in splits:
@@ -121,13 +130,19 @@ class BilingualVerse:
                         translation = None
             else:
                 # If the word is not in the translation, add a new translation for the word
-                translations.insert(translations.index(translation) if translation else len(translations), TermTranslation(word, ""))
+                translations.insert(
+                    (
+                        translations.index(translation)
+                        if translation
+                        else len(translations)
+                    ),
+                    TermTranslation(word, ""),
+                )
                 offset = 0
-              
+
         romaji_from_translations = " ".join([it.japanese_plain for it in translations])
         # assert(romaji_from_translations == romaji_lettersonly)
-              
-              
+
     def __repr__(self) -> str:
         return self.romaji
 
@@ -138,40 +153,52 @@ def save_verses_to_json(verses: list[BilingualVerse], filepath: str):
         json.dump([verse.to_json_dict() for verse in verses], file, indent=4)
 
 
-def load_verses_from_json(filepath: str):
+@staticmethod
+def load_verses_from_json(filepath: str, config: Config):
     """Load verses from a json file."""
     with open(filepath, "r") as file:
         verse_entries = json.load(file)
 
+    if config.max_verse_count >= 1:
+        verse_entries = verse_entries[: config.max_verse_count]
+
     verses = []
-    translations_without_color: list[TermTranslation] = []
+
+    # This will be filled
+    translations_missing_a_color: list[TermTranslation] = []
 
     for verse_entry in verse_entries:
         japanese: str = verse_entry["japanese"]
         english: str = verse_entry["english"]
-            
+
         translation_entries = verse_entry["translations"]
         translations: list[TermTranslation] = []
-        
+
         for entry in translation_entries:
 
             japanese_word, english_word = entry[0], entry[1]
             english_word_indices = entry[2] if len(entry) > 2 else []
             japanese_word_indices = entry[3] if len(entry) > 3 else []
-            translations.append(TermTranslation(japanese_word, english_word, english_word_indices, japanese_word_indices))
-            
+            translation = TermTranslation(
+                japanese_word,
+                english_word,
+                english_word_indices,
+                japanese_word_indices,
+            )
+            translations.append(translation)
+
         verse = BilingualVerse(
             japanese,
             english,
             translations,
             0,
-            translations_without_color,
+            translations_missing_a_color,
         )
         verses.append(verse)
 
-    if len(translations_without_color) > 0:
-        print("\n⚠ Please extend the color_by_word dictionary.\n" + "Copy this text:")
-        for translation in translations_without_color:
+    if len(translations_missing_a_color) > 0:
+        info("\n⚠ Please extend the color_by_word dictionary.\nCopy this text:")
+        for translation in translations_missing_a_color:
             print('    "' + translation.japanese + '": Gray, # ' + translation.english)
 
     return verses
