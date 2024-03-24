@@ -1,46 +1,46 @@
-from BilingualVerse import BilingualVerse
-from TermTranslation import *
+from Japanese.BilingualVerse import BilingualVerse
+from Japanese.EnglishJapaneseTranslation import *
 
 Verses = [
     BilingualVerse(
         "Yowasa wo mikata ni tsuketa boku wa",
         "I made weakness an ally",
         [
-            TermTranslation("Yowasa", "weakness"),
-            TermTranslation("mikata", "an ally"),
-            TermTranslation("tsuketa", "made"),
-            TermTranslation("boku", "I"),
+            EnglishJapaneseTranslation("Yowasa", "weakness"),
+            EnglishJapaneseTranslation("mikata", "an ally"),
+            EnglishJapaneseTranslation("tsuketa", "made"),
+            EnglishJapaneseTranslation("boku", "I"),
         ],
     ),
     BilingualVerse(
         "Dare yori mo takaku toberu no dakara",
         "Therefore I soar higher than anybody else",
         [
-            TermTranslation("Dare", "Anybody"),  # Who
-            TermTranslation("yori", "than"),
-            TermTranslation("mo", "else"),
-            TermTranslation("takaku", "higher"),
-            TermTranslation("toberu", "soar"),  # sich erheben
-            TermTranslation("dakara", "Because"),  # So/therefore
+            EnglishJapaneseTranslation("Dare", "Anybody"),  # Who
+            EnglishJapaneseTranslation("yori", "than"),
+            EnglishJapaneseTranslation("mo", "else"),
+            EnglishJapaneseTranslation("takaku", "higher"),
+            EnglishJapaneseTranslation("toberu", "soar"),  # sich erheben
+            EnglishJapaneseTranslation("dakara", "Because"),  # So/therefore
         ],
     ),
     BilingualVerse(
         "Konna tokoro de tomattetara",
         "If staying in a place like this",
         [
-            TermTranslation("Konna", "like this"),
-            TermTranslation("tokoro", "place"),
-            TermTranslation("tomattetara", "If staying"),
+            EnglishJapaneseTranslation("Konna", "like this"),
+            EnglishJapaneseTranslation("tokoro", "place"),
+            EnglishJapaneseTranslation("tomattetara", "If staying"),
         ],
     ),
     BilingualVerse(
         "Nakushita mono ga kagayakanaku naru",
         "The lost things will not shine",
         [
-            TermTranslation("Nakushita", "lost"),
-            TermTranslation("mono", "things"),
-            TermTranslation("kagayakanaku", "not shine"),
-            TermTranslation("naru", "will"),
+            EnglishJapaneseTranslation("Nakushita", "lost"),
+            EnglishJapaneseTranslation("mono", "things"),
+            EnglishJapaneseTranslation("kagayakanaku", "not shine"),
+            EnglishJapaneseTranslation("naru", "will"),
         ],
     ),
     # Verse 2
@@ -48,40 +48,40 @@ Verses = [
         "Kimi ga dokoka mayotta toki ni",
         "At times you got lost somewhere",
         [
-            TermTranslation("Kimi", "you"),
-            TermTranslation("dokoka", "somewhere"),
-            TermTranslation("mayotta", "got lost"),
-            TermTranslation("toki", "At times"),
+            EnglishJapaneseTranslation("Kimi", "you"),
+            EnglishJapaneseTranslation("dokoka", "somewhere"),
+            EnglishJapaneseTranslation("mayotta", "got lost"),
+            EnglishJapaneseTranslation("toki", "At times"),
         ],
     ),
     BilingualVerse(
         "Boku no kokoro mo samayotteitara",
         "If my heart was also wandering",
         [
-            TermTranslation("Boku", "my"),
-            TermTranslation("kokoro", "heart"),
-            TermTranslation("mo", "also"),
-            TermTranslation("samayotteitara", "If was wandering"),
+            EnglishJapaneseTranslation("Boku", "my"),
+            EnglishJapaneseTranslation("kokoro", "heart"),
+            EnglishJapaneseTranslation("mo", "also"),
+            EnglishJapaneseTranslation("samayotteitara", "If was wandering"),
         ],
     ),
     BilingualVerse(
         "Mitsukete agerarenain da",
         "I can't help you find it",
         [
-            TermTranslation("Mitsukete", "find"),
-            TermTranslation("agerarenain", "can't help you"),
+            EnglishJapaneseTranslation("Mitsukete", "find"),
+            EnglishJapaneseTranslation("agerarenain", "can't help you"),
         ],
     ),
     BilingualVerse(
         "Yasashisa dake janaku sono tsuyosa mo",
         "Isn't it just kindness but also strength",
         [
-            TermTranslation("Yasashisa", "kindness"),
-            TermTranslation("dake", "just"),
-            TermTranslation("janaku", "Isn't it"),  # is not
+            EnglishJapaneseTranslation("Yasashisa", "kindness"),
+            EnglishJapaneseTranslation("dake", "just"),
+            EnglishJapaneseTranslation("janaku", "Isn't it"),  # is not
             #   Translation("sono", "that"),
-            TermTranslation("tsuyosa", "strength"),
-            TermTranslation("mo", "also"),
+            EnglishJapaneseTranslation("tsuyosa", "strength"),
+            EnglishJapaneseTranslation("mo", "also"),
         ],
     ),
     # Pre-Chorus
@@ -89,16 +89,16 @@ Verses = [
         "Wakatterun da",
         "I know",
         [
-            TermTranslation("Wakatterun", "know"),
+            EnglishJapaneseTranslation("Wakatterun", "know"),
         ],
     ),
     BilingualVerse(
         "Yoake no toki sa",
         "It's the time of a dawn",
         [
-            TermTranslation("Yoake", "dawn"),
-            TermTranslation("toki", "time"),
-            TermTranslation("no", "of"),
+            EnglishJapaneseTranslation("Yoake", "dawn"),
+            EnglishJapaneseTranslation("toki", "time"),
+            EnglishJapaneseTranslation("no", "of"),
         ],
     ),
     # [Chorus]
@@ -106,97 +106,97 @@ Verses = [
         "Saikou toutatsuten ni made",
         "Until the highest point of reach",
         [
-            TermTranslation("Saikou", "highest"),
-            TermTranslation("toutatsuten", "point of reach"),
-            TermTranslation("made", "until"),
+            EnglishJapaneseTranslation("Saikou", "highest"),
+            EnglishJapaneseTranslation("toutatsuten", "point of reach"),
+            EnglishJapaneseTranslation("made", "until"),
         ],
     ),
     BilingualVerse(
         "Ikki ni kakenukete yuku kara yeah",
         "Because I proceed dashing through in one go, yeah",
         [
-            TermTranslation("Ikki", "in one go"),
-            TermTranslation("kakenukete", "dashing through"),
-            TermTranslation("yuku", "proceed"),
-            TermTranslation("kara", "Because"),
+            EnglishJapaneseTranslation("Ikki", "in one go"),
+            EnglishJapaneseTranslation("kakenukete", "dashing through"),
+            EnglishJapaneseTranslation("yuku", "proceed"),
+            EnglishJapaneseTranslation("kara", "Because"),
         ],
     ),
     BilingualVerse(
         "Mahi shite waratterun darou",
         "I guess you are numbed laughing",
         [
-            TermTranslation("Mahi", "numbed"),
-            TermTranslation("shite", "are"),
-            TermTranslation("waratterun", "laughing"),
-            TermTranslation("darou", "I guess"),
+            EnglishJapaneseTranslation("Mahi", "numbed"),
+            EnglishJapaneseTranslation("shite", "are"),
+            EnglishJapaneseTranslation("waratterun", "laughing"),
+            EnglishJapaneseTranslation("darou", "I guess"),
         ],
     ),
     BilingualVerse(
         "Ano hibi no itami mo kako dakara tabun",
         "So those days of pain are also likely in the past",
         [
-            TermTranslation("Ano", "Those"),
-            TermTranslation("hibi", "days"),
-            TermTranslation("no", "of"),
-            TermTranslation("itami", "pain"),
-            TermTranslation("mo", "also"),
-            TermTranslation("kako", "past"),
-            TermTranslation("dakara", "so"),
-            TermTranslation("tabun", "likely"),
+            EnglishJapaneseTranslation("Ano", "Those"),
+            EnglishJapaneseTranslation("hibi", "days"),
+            EnglishJapaneseTranslation("no", "of"),
+            EnglishJapaneseTranslation("itami", "pain"),
+            EnglishJapaneseTranslation("mo", "also"),
+            EnglishJapaneseTranslation("kako", "past"),
+            EnglishJapaneseTranslation("dakara", "so"),
+            EnglishJapaneseTranslation("tabun", "likely"),
         ],
     ),
     BilingualVerse(
         "Sekai wo teki ni shi nagara",
         "While making the world an enemy",
         [
-            TermTranslation("Sekai", "world"),
-            TermTranslation("teki", "enemy"),
-            TermTranslation("shi", "making"),
-            TermTranslation("nagara", "While"),
+            EnglishJapaneseTranslation("Sekai", "world"),
+            EnglishJapaneseTranslation("teki", "enemy"),
+            EnglishJapaneseTranslation("shi", "making"),
+            EnglishJapaneseTranslation("nagara", "While"),
         ],
     ),
     BilingualVerse(
         "Kuzuresou na ashi de fumitodomaru yeah",
         "Stay on my legs that are about to collapse",
         [
-            TermTranslation("Kuzuresou", "about to collapse"),
-            TermTranslation("ashi", "legs"),
-            TermTranslation("fumitodomaru", "Stay on"),
+            EnglishJapaneseTranslation("Kuzuresou", "about to collapse"),
+            EnglishJapaneseTranslation("ashi", "legs"),
+            EnglishJapaneseTranslation("fumitodomaru", "Stay on"),
         ],
     ),
     BilingualVerse(
         "Ato sukoshi dake ugoite kure",
         "Please only move a bit more",
         [
-            TermTranslation("Ato", "more"),
-            TermTranslation("sukoshi", "a bit"),
-            TermTranslation("dake", "only"),
-            TermTranslation("ugoite", "move"),
-            TermTranslation("kure", "please"),
+            EnglishJapaneseTranslation("Ato", "more"),
+            EnglishJapaneseTranslation("sukoshi", "a bit"),
+            EnglishJapaneseTranslation("dake", "only"),
+            EnglishJapaneseTranslation("ugoite", "move"),
+            EnglishJapaneseTranslation("kure", "please"),
         ],
     ),
     BilingualVerse(
         "Saa, fukkatsu da mezame no toki ga kita ima",
         "Well now, the time of revival and awakening has come",
         [
-            TermTranslation("Saa", "Well now"),
-            TermTranslation("fukkatsu", "revival"),
-            TermTranslation("mezame", "awakening"),
-            TermTranslation("no", "of"),
-            TermTranslation("toki", "time"),
-            TermTranslation("kita", "has come"),
+            EnglishJapaneseTranslation("Saa", "Well now"),
+            EnglishJapaneseTranslation("fukkatsu", "revival"),
+            EnglishJapaneseTranslation("mezame", "awakening"),
+            EnglishJapaneseTranslation("no", "of"),
+            EnglishJapaneseTranslation("toki", "time"),
+            EnglishJapaneseTranslation("kita", "has come"),
         ],
     ),
     BilingualVerse(
         "Saa, fukkatsu da mezame no toki ga kita ima",
         "Well now, the time of revival and awakening has come",
         [
-            TermTranslation("Saa", "Well now"),
-            TermTranslation("fukkatsu", "revival"),
-            TermTranslation("mezame", "awakening"),
-            TermTranslation("no", "of"),
-            TermTranslation("toki", "time"),
-            TermTranslation("kita", "has come"),
+            EnglishJapaneseTranslation("Saa", "Well now"),
+            EnglishJapaneseTranslation("fukkatsu", "revival"),
+            EnglishJapaneseTranslation("mezame", "awakening"),
+            EnglishJapaneseTranslation("no", "of"),
+            EnglishJapaneseTranslation("toki", "time"),
+            EnglishJapaneseTranslation("kita", "has come"),
         ],
     ),
 ]

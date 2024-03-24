@@ -1,10 +1,10 @@
-from WordType import WordType
+from ColorType import ColorType
+from Japanese.WordType import WordType
 from Helper import *
-import math
+from Helper import *
 from ColorHelper import *
-from RomajiSplitter import *
-from color_by_word import color_by_word
-from enum import Enum
+from Japanese.RomajiSplitter import *
+from Gui.color_by_word import color_by_word
 from Helper import *
 from logging import *
 
@@ -21,21 +21,7 @@ particles_connected_to_previous_term = [
 ]  # "wa", "ni", "ga", "no", "e", "de", "to", "kara", "made", "yori", "toshite", "nara", "ni taishite", "ni kanshite", "ni tsuite", "ni yotte", "ni shitagatte", "ni hanshite", "ni kurabete", "ni oujite", "ni oujite"]
 
 
-class ColorType(Enum):
-    Undefined = (0,)
-    ColorByWord = (1,)
-    OverrideColor = (2,)
-    Particle = (4,)
-    EmptyTranslation = 8
-
-    def __str__(self):
-        return self.name
-
-    def __repr__(self) -> str:
-        return self.__str__()
-
-
-class TermTranslation:
+class EnglishJapaneseTranslation:
     """A translation of a word or term from Japanese to English."""
 
     def __init__(
@@ -170,7 +156,7 @@ class TermTranslation:
         return str(self)
 
     def copy(self):
-        return TermTranslation(
+        return EnglishJapaneseTranslation(
             self.japanese_punctuated,
             self.english_punctuated,
             self.english_word_indices,

@@ -1,9 +1,10 @@
-from JapaneseTerm import JapaneseTerm
-from TermTranslation import *
+from ColorType import ColorType
+from Japanese.JapaneseTerm import JapaneseTerm
+from Japanese.EnglishJapaneseTranslation import *
 from Helper import *
 from ColorHelper import *
 import json
-from color_by_word import *
+from Gui.color_by_word import *
 from logging import *
 from Config import *
 import itertools
@@ -16,9 +17,9 @@ class BilingualVerse:
         self,
         romaji: str,
         english: str,
-        translations: list[TermTranslation],
+        translations: list[EnglishJapaneseTranslation],
         longer_fade_out_seconds=0,
-        translations_missing_a_color: list[TermTranslation] = None,
+        translations_missing_a_color: list[EnglishJapaneseTranslation] = None,
     ):
         self.add_missing_translations(romaji, translations)
 
@@ -57,8 +58,8 @@ class BilingualVerse:
         # Get colors used in verse
 
         def change_second_translations_color_when_too_close(
-            translation1: TermTranslation,
-            translation2: TermTranslation,
+            translation1: EnglishJapaneseTranslation,
+            translation2: EnglishJapaneseTranslation,
         ):
             """Get color distance between translations and may change color of translation2"""
 
@@ -143,7 +144,7 @@ class BilingualVerse:
                     if translation
                     else len(translations)
                 )
-                new_translation = TermTranslation(word, "")
+                new_translation = EnglishJapaneseTranslation(word, "")
                 translations.insert(index, new_translation)
                 info(f"Added missing translation: {translation}")
                 offset = 0
@@ -174,21 +175,21 @@ def load_verses_from_json(filepath: str, config: Config):
     verses = []
 
     # This will be filled
-    translations_missing_a_color: list[TermTranslation] = []
+    translations_missing_a_color: list[EnglishJapaneseTranslation] = []
 
     for verse_entry in verse_entries:
         japanese: str = verse_entry["japanese"]
         english: str = verse_entry["english"]
 
         translation_entries = verse_entry["translations"]
-        translations: list[TermTranslation] = []
+        translations: list[EnglishJapaneseTranslation] = []
 
         for entry in translation_entries:
 
             japanese_word, english_word = entry[0], entry[1]
             english_word_indices = entry[2] if len(entry) > 2 else []
             japanese_word_indices = entry[3] if len(entry) > 3 else []
-            translation = TermTranslation(
+            translation = EnglishJapaneseTranslation(
                 japanese_word,
                 english_word,
                 english_word_indices,

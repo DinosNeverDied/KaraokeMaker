@@ -1,6 +1,7 @@
 [
+
     {
-        "japanese": "Yowasa wo mikata ni tsuketa boku wa",
+        "japanese": "Yowasa wo mikata ni [tsuketa] [boku] wa",
         "english": "I made weakness an ally",
         "translations": [
             [
@@ -12,11 +13,11 @@
                 "an ally"
             ],
             [
-                "tsuketa",
+                "[tsuketa]",
                 "made"
             ],
             [
-                "boku",
+                "[boku]",
                 "I"
             ]
         ]

@@ -3,12 +3,30 @@ from pygame import Rect
 from Helper import *
 from pygame.font import Font
 
+
 def reduce_rect(rect: Rect, reduction_per_side: int) -> Rect:
     doubled = 2 * reduction_per_side
-    return Rect(rect.left + reduction_per_side, rect.top + reduction_per_side, rect.width - doubled, rect.height - doubled)
+    return Rect(
+        rect.left + reduction_per_side,
+        rect.top + reduction_per_side,
+        rect.width - doubled,
+        rect.height - doubled,
+    )
+
 
 class Button:
-    def __init__(self, text: str, font: Font, on_click, text_color = Dark, position = (0, 0), size = (100, 100), color = Light, border_width = 2, border_color = Dark):
+    def __init__(
+        self,
+        text: str,
+        font: Font,
+        on_click,
+        text_color=Dark,
+        position=(0, 0),
+        size=(100, 100),
+        color=Light,
+        border_width=2,
+        border_color=Dark,
+    ):
         self.text = text
         x, y = position
         width, height = size
@@ -22,13 +40,10 @@ class Button:
 
         self.visible = True
 
-    def clear(self, screen):
-        pass
-            
     def draw(self, screen):
         if not self.visible:
             return
-        
+
         pygame.draw.rect(screen, self.border_color, self.rect)
         pygame.draw.rect(screen, self.color, self.inner_rect)
         text_surface = self.font.render(self.text, True, self.text_color)
@@ -36,15 +51,15 @@ class Button:
         screen.blit(text_surface, text_rect)
 
     def check_click(self, position):
-        """ Invokes on_click if the position collides with this button and returns true. """
+        """Invokes on_click if the position collides with this button and returns true."""
         collides = self.check_collission(position)
         if collides:
             self.on_click()
         return collides
-    
+
     def check_collission(self, position):
-        """ Invokes on_click if the position collides with this button and returns true. """
+        """Invokes on_click if the position collides with this button and returns true."""
         return self.rect.collidepoint(position)
-    
+
     def __repr__(self) -> str:
         return "Button:" + str(self.text)

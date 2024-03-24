@@ -1,4 +1,4 @@
-import kysplitter
+import Japanese.kysplitter as kysplitter
 from Helper import *
 from logging import *
 
@@ -117,9 +117,6 @@ def split_romaji_into_syllables_with_chōonpu(word) -> list[str]:
 def split_romaji_into_syllables(word) -> list[str]:
     """Splits the japanese romaji word into its syllables."""
 
-    if word == "[sama]you":
-        info("")
-
     if "[" in word:
         # The braces in [foobar] marks syllables that are not splitted
         # Find matches of text inside braces braces
@@ -127,32 +124,37 @@ def split_romaji_into_syllables(word) -> list[str]:
 
         # Remove text inside matches as this text must not be not split.
         # Do this in reverse order so index is correct.
-        word_without_matches = word_without_delimiters
+        word_with_matches_removed = word_without_delimiters
         matches_reverse = get_reversed_list(matches)
         for match in matches_reverse:
-            word_without_matches = truncate_inbetween(
-                word_without_matches, match.start_index, match.end_index
+            word_with_matches_removed = truncate_inbetween(
+                word_with_matches_removed, match.start_index, match.end_index
             )
 
         # Split word using kysplitter
-        syllables = kysplitter.k_array_syl(word_without_matches)
+        syllables = kysplitter.k_array_syl(
+            word_with_matches_removed
+        )  # Maches will be added later (why??)
 
         # Reinsert the text from the matches
         current_length = 0
         index_offset = 0
-        for syllable_index, syllable in enumerate(syllables):
-            # Check if there are matches and if the current syllable matches the start index
-            while matches and (match := matches[0]).start_index == current_length:
-                # Insert match text into syllables
-                syllables.insert(syllable_index + index_offset, match.text)
-                current_length += match.text_length
-                index_offset += 1
+        if len(syllables) == 0 and len(matches) == 1:
+            syllables.append(matches[0].text)
+        else:
+            for syllable_index, syllable in enumerate(syllables):
+                # Check if there are matches and if the current syllable matches the start index
+                while matches and (match := matches[0]).start_index == current_length:
+                    # Insert match text into syllables
+                    syllables.insert(syllable_index + index_offset, match.text)
+                    current_length += match.text_length
+                    index_offset += 1
 
-                # Remove the processed match
-                matches.pop(0)
+                    # Remove the processed match
+                    matches.pop(0)
 
-            # Update current length
-            current_length += len(syllable)
+                # Update current length
+                current_length += len(syllable)
 
         # Syllables joined must make the whole word
         assert "".join(syllables) == word_without_delimiters

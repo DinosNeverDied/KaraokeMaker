@@ -1,6 +1,6 @@
 import json
 from Helper import *
-from BilingualVerse import *
+from Japanese.BilingualVerse import *
 from os.path import exists
 from logging import *
 

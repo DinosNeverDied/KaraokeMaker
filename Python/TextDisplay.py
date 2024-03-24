@@ -1,12 +1,13 @@
 from Config import Config
-from DrawingIntent import DrawingIntent
+from Gui.DrawingIntent import DrawingIntent
 from Helper import *
-from SurfaceObject import SurfaceObject
+from Gui.SurfaceObject import SurfaceObject
 from pygame import *
 from pygame.font import Font
 from pygame.rect import Rect
 from pygame.mask import *
 from logging import *
+from ColorHelper import *
 
 
 class TextDisplay(SurfaceObject):

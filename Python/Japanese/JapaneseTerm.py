@@ -1,7 +1,7 @@
-from TermTranslation import TermTranslation
-from WordType import WordType
-import kysplitter
-from romajiToHiragana import romajiToHiragana, romajiToKatakana
+from Japanese.EnglishJapaneseTranslation import EnglishJapaneseTranslation
+from Japanese.WordType import WordType
+import Japanese.kysplitter as kysplitter
+from Japanese.romajiToHiragana import romajiToHiragana, romajiToKatakana
 from Helper import *
 
 # from jamdict import Jamdict
@@ -12,7 +12,7 @@ from Helper import *
 class JapaneseTerm:
     """This is a single Japanese word with extra information like color."""
 
-    def __init__(self, translation: TermTranslation):
+    def __init__(self, translation: EnglishJapaneseTranslation):
         self.translation = translation
         self.romaji = translation.japanese
         self.words = [remove_nonletters(split) for split in self.romaji.split(" ")]

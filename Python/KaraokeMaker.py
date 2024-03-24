@@ -2,17 +2,18 @@ import pygame
 from pygame.locals import *
 import os
 from os import path
-from Button import Button
+from Gui.Button import Button
 from Config import Config
 from PygameHelper import bring_pygame_window_to_foreground
-from VerseState import VerseState
-from Waveform import Waveform
+from Japanese.VerseState import VerseState
+from Gui.Waveform import Waveform
 from VerseDisplay import *
 from Helper import *
 from pygame.font import Font
-from audio_helper import *
+from AudioHelper import *
 from KaraokeTimestamps import *
 from logging import *
+from pathlib import Path
 
 
 class KaraokerMaker:
@@ -27,7 +28,9 @@ class KaraokerMaker:
         self.clock = pygame.time.Clock()
 
         # Get the root directory and config
-        self.root_directory = os.path.dirname(os.path.abspath(__file__))
+        script_directory = os.path.dirname(os.path.abspath(__file__))
+        self.root_directory = Path(script_directory).parent.absolute()
+
         self.config_path = path.join(self.root_directory, "config.json")
         self.config = Config(self.config_path)
         self.project_directory = path.join(
