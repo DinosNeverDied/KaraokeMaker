@@ -171,7 +171,7 @@ def save_verses_to_json(verses: list[BilingualVerse], filepath: str):
 @staticmethod
 def load_verses_from_json(filepath: str, config: Config):
     """Load verses from a json file."""
-    with open(filepath, "r") as file:
+    with open(filepath, "r", encoding="utf-8") as file:
         verse_entries = json.load(file)
 
     if config.max_verse_count >= 1:
