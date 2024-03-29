@@ -32,7 +32,7 @@ class SurfaceObject:
             (surface_width, surface_height), pygame.SRCALPHA, 32
         ).convert_alpha()
 
-        self.was_redraw_requested = False
+        self.was_draw_requested = False
         """ Is set to true by self.request_redraw. This will trigger self.draw in self.redraw_if_needed. """
 
         self.blending = False
@@ -45,7 +45,7 @@ class SurfaceObject:
         """Returns true when visible states changed."""
         if self.visible != visible:
             self.visible = visible
-            self.request_redraw()
+            self.request_draw()
 
     @property
     def alpha(self):
@@ -90,7 +90,7 @@ class SurfaceObject:
             )
             if self.alpha != new_alpha:
                 self.alpha = new_alpha
-                self.was_redraw_requested = True
+                self.was_draw_requested = True
 
             if blending_progress == 1:
                 self.blending = False
@@ -99,14 +99,14 @@ class SurfaceObject:
                 if self.action_on_finished_blending:
                     self.action_on_finished_blending()
 
-    def request_redraw(self):
-        self.was_redraw_requested = True
+    def request_draw(self):
+        self.was_draw_requested = True
 
     def draw_if_requested(self):
         """Draws the surface objects if self.need_to_redraw is true.
         Extend this to surfaces on self.surface?"""
-        if self.was_redraw_requested:
-            self.was_redraw_requested = False
+        if self.was_draw_requested:
+            self.was_draw_requested = False
             self.draw()
 
     def draw(self):

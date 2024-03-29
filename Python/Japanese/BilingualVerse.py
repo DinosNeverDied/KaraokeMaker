@@ -28,10 +28,10 @@ class BilingualVerse:
         self.translations = translations
         self.longer_fade_out_seconds = longer_fade_out_seconds
 
-        self.syllables: list[str] = sum(
+        self.japanese_syllables: list[str] = sum(
             (translation.japanese_syllables for translation in translations), []
         )
-        self.syllable_count = len(self.syllables)
+        self.japanese_syllable_count = len(self.japanese_syllables)
 
         # self.remove_nonletters(word) for word in romaji.split(' ')]
         self.terms: list[JapaneseTerm] = [
@@ -114,6 +114,10 @@ class BilingualVerse:
         self, romaji, translations: list[EnglishJapaneseTranslation]
     ):
         """Add missing translations (with no actual english translation), especially for particles."""
+
+        if len(translations) == 0:
+            return
+
         # The translations that will be popped ony by more
         translations_to_pop = list(translations)
         # word_to_pop = list(translation.japanese_words_plain)
@@ -183,13 +187,15 @@ def load_verses_from_json(filepath: str, config: Config):
     translations_missing_a_color: list[EnglishJapaneseTranslation] = []
 
     for verse_entry in verse_entries:
-        japanese: str = verse_entry["japanese"]
-        english: str = verse_entry["english"]
+        japanese: str = verse_entry["japanese"] if "japanese" in verse_entry else ""
+        english: str = verse_entry["english"] if "english" in verse_entry else ""
 
         if japanese.startswith("[Saikou"):
             pass
 
-        translation_entries = verse_entry["translations"]
+        translation_entries = (
+            verse_entry["translations"] if "translations" in verse_entry else []
+        )
         translations: list[EnglishJapaneseTranslation] = []
 
         for entry in translation_entries:

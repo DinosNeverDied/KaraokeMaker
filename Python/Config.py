@@ -1,6 +1,7 @@
 import json
 from logging import *
 from Helper import *
+from varname import nameof
 
 
 class Config:
@@ -55,6 +56,7 @@ class Config:
             with open(json_path, "r", encoding="utf-8") as file:
                 value_by_name: dict[str, object] = json.load(file)
                 for name, value in value_by_name.items():
+                    # if name == ""
                     setattr(self, name, value)
                 pass
         except FileNotFoundError:
@@ -65,7 +67,9 @@ class Config:
         value_by_name = {
             attr_name: getattr(self, attr_name)
             for attr_name in dir(self)
-            if not callable(getattr(self, attr_name)) and not attr_name.startswith("__")
+            if not callable(getattr(self, attr_name))
+            and not attr_name.startswith("__")
+            and not attr_name == nameof(self.json_path)
         }
 
         with open(self.json_path, "w", encoding="utf-8") as file:

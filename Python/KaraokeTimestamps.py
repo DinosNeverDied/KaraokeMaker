@@ -147,15 +147,15 @@ class KaraokeTimestamps:
         self.old_tones = list(self.tones)
         syllable_count = 0
         for verse in verses:
-            syllable_count += verse.syllable_count
+            syllable_count += verse.japanese_syllable_count
         if syllable_count != len(self.tones):
             info("There need to be exactly as much timestamps as syllables.")
             return
         total_index = 0
         for verse in verses:
             info("Verse:", verse.romaji)
-            for index, syllable in enumerate(verse.syllables):
-                if index < verse.syllable_count - 1:
+            for index, syllable in enumerate(verse.japanese_syllables):
+                if index < verse.japanese_syllable_count - 1:
                     tone = self.tones[total_index]
                     next_tone = self.tones[total_index + 1]
                     tone.end = (

@@ -477,7 +477,7 @@ class KaraokerMaker:
                 # X or y will advance the syllable
                 if self.in_record_mode:
                     if self.verse_display.is_syllable_highlighted:
-                        self.unhighlight_syllable
+                        self.unhighlight_syllable()
                     self.advance_syllable()
             if key == K_LEFT:
                 self.jump_in_audio(-2)

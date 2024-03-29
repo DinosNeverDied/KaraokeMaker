@@ -55,7 +55,7 @@ class EnglishJapaneseTranslation:
         ]
         """ Given in choonpu. """
 
-        self.japanese_words = ["".join(it) for it in self.syllable_lists]
+        self.japanese_words = ["".join(it) for it in self.syllable_lists if it]
         """ Given in choonpu. """
 
         self.japanese_words_count: int = len(self.japanese_words)
