@@ -140,6 +140,7 @@ class KaraokerMaker:
         if self.config.sound_enabled:
             music.play()
         self.update_volume()
+        self.forward_or_rewind_music(self.config.audio_starting_time)
 
         # Setup waveform
         if self.config.waveform_enabled:
@@ -443,8 +444,8 @@ class KaraokerMaker:
     def seconds_since_music_playing(self):
         return 0.001 * music.get_pos()
 
-    def jump_in_audio(self, delta_seconds):
-        """Jumps the given time in the music."""
+    def forward_or_rewind_music(self, delta_seconds):
+        """Jumps the given time delta in the music."""
         # All times are given in seconds
         old_position = self.audio_time
         new_position = max(0, old_position + delta_seconds)
@@ -480,9 +481,9 @@ class KaraokerMaker:
                         self.unhighlight_syllable()
                     self.advance_syllable()
             if key == K_LEFT:
-                self.jump_in_audio(-2)
+                self.forward_or_rewind_music(-2)
             if key == K_RIGHT:
-                self.jump_in_audio(2)
+                self.forward_or_rewind_music(2)
 
             if key == K_f:
                 self.is_f_key_down = True

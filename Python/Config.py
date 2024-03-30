@@ -41,6 +41,7 @@ class Config:
         self.in_replay_mode: bool = False
         self.replay_delay: float = 0.500
         self.audio_speed: float = 1
+        self.audio_starting_time: float = 0
         self.fade_in_time: int = 2
         self.fade_out_time: int = 2
         self.max_verse_count: int = 1
