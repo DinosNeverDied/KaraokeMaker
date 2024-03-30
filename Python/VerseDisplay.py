@@ -478,7 +478,7 @@ class VerseDisplay(SurfaceObject):
                     and self.highlighted_translation == translation
                 )
                 if highlighted1 != highlighted2:
-                    pass
+                    info("Highlighting missmatch!")
                 is_index_highlighted = highlighted1 or highlighted2
 
             # Draw english word

@@ -198,9 +198,15 @@ def load_verses_from_json(filepath: str, config: Config):
         )
         translations: list[EnglishJapaneseTranslation] = []
 
+        # Go through translations in the json and create the translation objects
         for entry in translation_entries:
 
             japanese_word, english_word = entry[0], entry[1]
+
+            if not japanese_word or not english_word:
+                info("Translation with empty Japanese or English!")
+                continue
+
             english_word_indices = entry[2] if len(entry) > 2 else []
             japanese_word_indices = entry[3] if len(entry) > 3 else []
             translation = EnglishJapaneseTranslation(

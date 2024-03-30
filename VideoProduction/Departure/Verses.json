@@ -1,5 +1,4 @@
 [
-
     {
         "english": "You can smile again"
     }, 
@@ -110,39 +109,14 @@
     },
     {
         "japanese": "",
-        "english": "You can smile again",
-        "translations": [
-            [
-                "Kodoku",
-                "alone"
-            ],
-            [
-                "",
-                ""
-            ],
-            [
-                "",
-                ""
-            ],
-            [
-                "",
-                ""
-            ],
-            [
-                "",
-                ""
-            ]
-        ]
+        "english": "You can smile again"
     },
     {
         "kanji": "太陽浴びて",
         "japanese": "Taiyou abite",
         "english": "Bask in the sunlight",
         "translations": [
-            [
-                "Kodoku",
-                "alone"
-            ],
+
             [
                 "",
                 ""
@@ -162,40 +136,14 @@
         ]
     },
     {
-        "japanese": "",
-        "english": "You can fly away",
-        "translations": [
-            [
-                "Kodoku",
-                "alone"
-            ],
-            [
-                "",
-                ""
-            ],
-            [
-                "",
-                ""
-            ],
-            [
-                "",
-                ""
-            ],
-            [
-                "",
-                ""
-            ]
-        ]
+        "english": "You can fly away"
     },
     {
         "kanji": "世界は君の 輝きを待ってる",
         "japanese": "Sekai wa kimi no kagayaki wo matteru",
         "english": "The world awaits your brilliance",
         "translations": [
-            [
-                "Kodoku",
-                "alone"
-            ],
+
             [
                 "",
                 ""
@@ -219,10 +167,7 @@
         "japanese": "Daichi wo fumishimete kimi wa mezameteiku",
         "english": "Awaken as you plant your foot forward,",
         "translations": [
-            [
-                "Kodoku",
-                "alone"
-            ],
+
             [
                 "",
                 ""
@@ -246,10 +191,7 @@
         "japanese": "Tenshi no hohoemi de tsuredashite! (YOU CAN SMILE!)",
         "english": "Head out with the smile of an Angel! (you can smile!)",
         "translations": [
-            [
-                "Kodoku",
-                "alone"
-            ],
+
             [
                 "",
                 ""
@@ -273,10 +215,7 @@
         "japanese": "“Hajimari” wa itsudemo osokunai sa",
         "english": "It is never too late to “begin”",
         "translations": [
-            [
-                "Kodoku",
-                "alone"
-            ],
+
             [
                 "",
                 ""
@@ -300,10 +239,7 @@
         "japanese": "Nandodemo tachiagare!",
         "english": "Try again and again!",
         "translations": [
-            [
-                "Kodoku",
-                "alone"
-            ],
+
             [
                 "",
                 ""
@@ -337,10 +273,7 @@
         "japanese": "Yasashisa ni michiafureteru",
         "english": "So kind and full of adventure",
         "translations": [
-            [
-                "Kodoku",
-                "alone"
-            ],
+
             [
                 "",
                 ""
@@ -364,10 +297,7 @@
         "japanese": "Aoi hoshi ni arigatou",
         "english": "Thank you, Blue Earth!",
         "translations": [
-            [
-                "Kodoku",
-                "alone"
-            ],
+
             [
                 "",
                 ""
