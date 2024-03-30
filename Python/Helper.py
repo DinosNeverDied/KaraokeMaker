@@ -183,3 +183,7 @@ def create_list_if_not(object):
 def element_at(items: list, index: int, default=None):
     """Gets the elemtent at the given index or the default value."""
     return items[index] if index < len(items) else default
+
+
+def join_list(lst, splitter="", converter=lambda x: str(x)):
+    return splitter.join(converter(item) for item in lst)

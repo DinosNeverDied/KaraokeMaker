@@ -8,6 +8,31 @@ from Gui.color_by_word import *
 from logging import *
 from Config import *
 import itertools
+from jamdict import *
+from nltk.corpus import wordnet
+from cihai.core import Cihai
+import nltk
+
+jam = Jamdict("jamdict.db")
+
+# nltk.download("wordnet")
+
+
+def get_semantic_distance(word1, word2):
+    synsets1 = wordnet.synsets(word1)
+    synsets2 = wordnet.synsets(word2)
+
+    if synsets1 and synsets2:
+        # Get the first synset of each word (most common meaning)
+        synset1 = synsets1[0]
+        synset2 = synsets2[0]
+
+        # Calculate the semantic similarity between the two synsets
+        distance = synset1.path_similarity(synset2)
+
+        return distance
+    else:
+        return None
 
 
 class BilingualVerse:
@@ -26,6 +51,63 @@ class BilingualVerse:
         self.romaji = romaji
         self.english = english
         self.translations = translations
+
+        if romaji and english and not translations:
+            japanese_words = self.romaji.split()
+            english_words = self.english.split()
+
+            # "Found nothing"
+            for japanese_word in english_words:
+                result = jam.lookup(japanese_word)
+                pass
+
+            particles = ["no", "wa"]
+
+            for japanese_word in japanese_words:
+
+                # Skip particles
+                if japanese_word in particles:
+                    continue
+
+                result = jam.lookup(japanese_word)
+
+                glosses = [
+                    gloss
+                    for name in result.entries
+                    for sense in name.senses
+                    for gloss in sense.gloss
+                ]
+
+                if glosses:
+                    info(
+                        f"{japanese_word}: "
+                        + join_list(glosses, "\n", lambda sense: str(sense))
+                    )
+
+                    distance_by_english_word = {}
+
+                    # Calculate the semantic distance to the current english word
+                    for gloss in glosses:
+                        for english_word in english_words:
+                            distance = get_semantic_distance(gloss.text, english_word)
+                            if distance:
+                                distance_by_english_word[english_word] = distance
+
+                    if distance_by_english_word:
+                        # Get the closest distance
+                        closest_english_word = min(
+                            distance_by_english_word,
+                            key=distance_by_english_word.get,
+                        )
+                        closest_distance = distance_by_english_word[
+                            closest_english_word
+                        ]
+                        info(f"{japanese_word} - {english_word} ({closest_distance})")
+                        if closest_distance > 0.1:
+                            pass
+
+            info("Need to add translations by hand")
+
         self.longer_fade_out_seconds = longer_fade_out_seconds
 
         self.japanese_syllables: list[str] = sum(
@@ -196,6 +278,11 @@ def load_verses_from_json(filepath: str, config: Config):
         translation_entries = (
             verse_entry["translations"] if "translations" in verse_entry else []
         )
+        # Remove empty tranlation entries
+        translation_entries = list(
+            filter(lambda entry: entry[0] and entry[1], translation_entries)
+        )
+
         translations: list[EnglishJapaneseTranslation] = []
 
         # Go through translations in the json and create the translation objects

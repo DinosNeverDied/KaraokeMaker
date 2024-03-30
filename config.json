@@ -34,7 +34,7 @@
     "replay_delay": 0.0,
     "show_buttons": true,
     "show_ui": true,
-    "sound_enabled": true,
+    "sound_enabled": false,
     "space_distance_english_multiplier": 0.3,
     "space_distance_japanese_multiplier": 0.17,
     "starting_verse_index": 0,
