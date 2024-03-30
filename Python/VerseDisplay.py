@@ -33,10 +33,11 @@ class VerseDisplay(SurfaceObject):
             pass
 
         self.is_syllable_highlighted = False
+        """ This bool is true after advance_syllable was called but finish_syllable was not called yet. """
 
-        self.config = config
-        self.verse = verse
-        self.timestamps = timestamps
+        self.config: Config = config
+        self.verse: BilingualVerse = verse
+        self.timestamps: [] = timestamps
 
         self.default_font = pygame.font.Font(
             self.config.font_path, 50
@@ -46,8 +47,6 @@ class VerseDisplay(SurfaceObject):
         self.verse_index = verse_index  # -1 means no verse visible
         self.syllable_index = -1  # -1 means no syllable is highlighted
         """ The index of the current syllable. Means japanese syllable by default. If japanese syllables are missing, english must be used. """
-
-        self.highlighting_enabled = True
 
         self.japanese_width = 0
         self.english_width = 0
@@ -66,9 +65,11 @@ class VerseDisplay(SurfaceObject):
         self.request_draw()
 
     def blend_in(self, time_offset=0, callback=None):
+        info(f"Blending in: {self.verse}")
         self.start_blending(0, 350, self.config.fade_in_time + time_offset, callback)
 
     def blend_out(self, time_offset=0):
+        info(f"Blending out: {self.verse}")
         self.start_blending(350, 0, self.config.fade_out_time + time_offset)
 
     @property
@@ -99,9 +100,9 @@ class VerseDisplay(SurfaceObject):
         """Gets the current state in the verse (in dependancy of syllable index and available words)."""
         if self.syllable_index == -1:
             return VerseState.Start_Of_Verse
-        elif (
+        elif self.is_verse_finished or (
             self.syllable_index == self.syllable_count - 1
-            and not self.highlighting_enabled
+            and not self.is_syllable_highlighted
         ):
             return VerseState.End_Of_Verse
         elif self.syllable_index < self.verse.japanese_syllable_count:
@@ -282,12 +283,17 @@ class VerseDisplay(SurfaceObject):
         return self.font_size * (1 + self.config.distance_between_lines_multiplier)
 
     @property
+    def japanese_is_missing(self):
+        return self.verse.japanese_word_count <= 0
+
+    @property
     def is_verse_finished(self):
         """Checks if the syllable index is at least as big as the word count. Japanese or (if missing) english word count can be used."""
-        if self.verse.japanese_word_count <= 0:
-            return self.syllable_index >= self.verse.english_word_count
-        else:
-            return self.syllable_index >= self.verse.japanese_syllable_count
+        return self.syllable_index >= (
+            self.verse.english_word_count
+            if self.japanese_is_missing
+            else self.verse.japanese_syllable_count
+        )
 
     def advance_syllable(self) -> bool:
         """Goes to the next syllable or word. Returns true when end is reached."""
@@ -307,22 +313,18 @@ class VerseDisplay(SurfaceObject):
         self.syllable_index += 1
 
         self.fill_portion = 0
-        self.highlighting_enabled = True
-        self.request_draw()
-
         self.is_syllable_highlighted = True
+        self.request_draw()
 
         info(f"Highlighting syllable: {self.current_japanese_syllable}")
 
     def finish_syllable(self):
         """Unhighlights the current syllable if unhighlighting is enabled."""
 
-        self.highlighting_enabled = False
+        self.is_syllable_highlighted = False
         self.highlighted_translation = None
 
         self.request_draw()
-
-        self.is_syllable_highlighted = False
 
         info(f"Finishing syllable: {self.current_japanese_syllable}")
 
@@ -371,7 +373,7 @@ class VerseDisplay(SurfaceObject):
 
                 # Get highlighted flag and fill portion
                 is_highlighted = (
-                    self.highlighting_enabled and request == highlighted_request
+                    self.is_syllable_highlighted and request == highlighted_request
                 )
                 if is_highlighted and self.config.in_replay_mode:
                     # Fill portion is between 0 and 1
@@ -435,35 +437,37 @@ class VerseDisplay(SurfaceObject):
     def draw_english_words(self):
         """Draw all english words."""
 
-        # if self.verse.japanese_word_count == 0:
-        # self.syllable_index
-
         center_x = self.half_width - self.english_width / 2
 
         # Iterate all english words indices
         for index in range(self.verse.english_word_count):
 
-            highlighted = False
-
-            # Look for fitting translation
-            for translation in self.verse.translations:
-                if (
-                    index in translation.english_word_indices
-                    and translation.japanese_syllable_indices[0] <= self.syllable_index
-                ):
-                    highlighted = (
-                        self.syllable_index in translation.japanese_syllable_indices
-                        and self.state != VerseState.End_Of_Verse
-                    )
-                    break
-            else:
+            if self.japanese_is_missing:
+                is_highlighted = index == self.syllable_index
                 translation = None
+            else:
+                highlighted = False
 
-            is_highlighted = highlighted or (
-                self.highlighting_enabled
-                and self.highlighted_translation is not None
-                and self.highlighted_translation == translation
-            )
+                # Look for fitting translation
+                for translation in self.verse.translations:
+                    if (
+                        index in translation.english_word_indices
+                        and translation.japanese_syllable_indices[0]
+                        <= self.syllable_index
+                    ):
+                        highlighted = (
+                            self.syllable_index in translation.japanese_syllable_indices
+                            and self.state != VerseState.End_Of_Verse
+                        )
+                        break
+                else:
+                    translation = None
+
+                is_highlighted = highlighted or (
+                    self.is_syllable_highlighted
+                    and self.highlighted_translation is not None
+                    and self.highlighted_translation == translation
+                )
 
             # Draw english word
             display: TextDisplay = self.english_text_displays[index]

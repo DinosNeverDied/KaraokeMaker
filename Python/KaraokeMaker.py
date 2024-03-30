@@ -511,6 +511,9 @@ class KaraokerMaker:
             info("Syllable is highlighted already. Unhighlighting.")
             self.unhighlight_syllable()
 
+        if self.verse_display.state == VerseState.End_Of_Verse:
+            self.advance_verse()
+
         self.last_highlight_time = self.audio_time
 
         self.verse_display.advance_syllable()
@@ -538,17 +541,16 @@ class KaraokerMaker:
 
         # When reached end of verse, blend out current verse and set visible next verse
         if self.verse_display.state == VerseState.End_Of_Verse:
-            print_blending("Blending out: " + str(self.verse_display.verse))
-            self.verse_display.blend_out(
-                self.verse_display.verse.longer_fade_out_seconds
-            )
+            self.advance_verse()
 
-            self.verse_index += 1
+    def advance_verse(self):
+        """Blends out the current verse and increments the verse index."""
+        self.verse_display.blend_out(self.verse_display.verse.longer_fade_out_seconds)
 
-            if self.verse_display:
-                info(
-                    f"\nCurrent display = {self.verse_display.verse} ({self.verse_index})"
-                )
+        self.verse_index += 1
+
+        if self.verse_display:
+            info(f"\nCurrent display = {self.verse_display.verse} ({self.verse_index})")
 
     def may_blend_verse_in(self):
         """May blends in the next verse display."""

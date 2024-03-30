@@ -100,6 +100,7 @@ class SurfaceObject:
                     self.action_on_finished_blending()
 
     def request_draw(self):
+        """Sets self.was_draw_requested to true and causes draw() to be called in the next frame."""
         self.was_draw_requested = True
 
     def draw_if_requested(self):
