@@ -539,6 +539,7 @@ class KaraokerMaker:
 
         self.verse_display.finish_syllable()
 
+        info(f"State: {self.verse_display.state}")
         # When reached end of verse, blend out current verse and set visible next verse
         if self.verse_display.state == VerseState.End_Of_Verse:
             self.advance_verse()

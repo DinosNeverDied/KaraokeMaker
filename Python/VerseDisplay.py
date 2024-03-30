@@ -53,6 +53,7 @@ class VerseDisplay(SurfaceObject):
 
         self.highlighted_japanese_displays: set[TextDisplay] = set()
         self.highlighted_translation = None
+        """ The currently highlighted translation. This variable is set in draw_japanese_words(). """
 
         self.fill_portion = 0
         """ Fill portion of current japanese syllable. """
@@ -63,6 +64,17 @@ class VerseDisplay(SurfaceObject):
 
         self.setup_verse()
         self.request_draw()
+
+    def get_fitting_translation(self, english_word_index) -> EnglishJapaneseTranslation:
+        """Gets the translation in the verse where the english word index matches."""
+        for translation in self.verse.translations:
+            if (
+                english_word_index in translation.english_word_indices
+                and translation.japanese_syllable_indices[0] <= self.syllable_index
+            ):
+                return translation
+        else:
+            return None
 
     def blend_in(self, time_offset=0, callback=None):
         info(f"Blending in: {self.verse}")
@@ -100,12 +112,16 @@ class VerseDisplay(SurfaceObject):
         """Gets the current state in the verse (in dependancy of syllable index and available words)."""
         if self.syllable_index == -1:
             return VerseState.Start_Of_Verse
-        elif self.is_verse_finished or (
-            self.syllable_index == self.syllable_count - 1
+        elif (
+            self.syllable_index == self.dependant_syllable_count - 1
             and not self.is_syllable_highlighted
         ):
             return VerseState.End_Of_Verse
-        elif self.syllable_index < self.verse.japanese_syllable_count:
+        elif self.syllable_index < self.dependant_syllable_count:
+
+            if self.japanese_is_missing:
+                return VerseState.Between_Words
+
             # Go through syllables and shorten the current word by each syllable
             word_index = 0
             remaining_word = self.verse.japanese_words[word_index]
@@ -126,6 +142,7 @@ class VerseDisplay(SurfaceObject):
 
             return VerseState.Within_Word
         else:
+            info("Verse state is invalid!")
             return VerseState.Invalid
 
     @property
@@ -134,7 +151,7 @@ class VerseDisplay(SurfaceObject):
         return self.verse.japanese_syllable_count - self.syllable_index
 
     @property
-    def syllable_count(self):
+    def japanese_syllable_count(self):
         """Gets the count of syllables in the current verse."""
         return self.verse.japanese_syllable_count
 
@@ -287,9 +304,14 @@ class VerseDisplay(SurfaceObject):
         return self.verse.japanese_word_count <= 0
 
     @property
-    def is_verse_finished(self):
+    def syllable_index_exceeded_count(self):
         """Checks if the syllable index is at least as big as the word count. Japanese or (if missing) english word count can be used."""
-        return self.syllable_index >= (
+        return self.syllable_index >= self.dependant_syllable_count
+
+    @property
+    def dependant_syllable_count(self):
+        """Gets the count of syllables in the current verse."""
+        return (
             self.verse.english_word_count
             if self.japanese_is_missing
             else self.verse.japanese_syllable_count
@@ -298,7 +320,7 @@ class VerseDisplay(SurfaceObject):
     def advance_syllable(self) -> bool:
         """Goes to the next syllable or word. Returns true when end is reached."""
 
-        if self.is_verse_finished:
+        if self.syllable_index_exceeded_count:
             info("Verse is already finished")
             return
 
@@ -443,36 +465,26 @@ class VerseDisplay(SurfaceObject):
         for index in range(self.verse.english_word_count):
 
             if self.japanese_is_missing:
-                is_highlighted = index == self.syllable_index
                 translation = None
+                is_index_highlighted = index == self.syllable_index
             else:
-                highlighted = False
-
-                # Look for fitting translation
-                for translation in self.verse.translations:
-                    if (
-                        index in translation.english_word_indices
-                        and translation.japanese_syllable_indices[0]
-                        <= self.syllable_index
-                    ):
-                        highlighted = (
-                            self.syllable_index in translation.japanese_syllable_indices
-                            and self.state != VerseState.End_Of_Verse
-                        )
-                        break
-                else:
-                    translation = None
-
-                is_highlighted = highlighted or (
-                    self.is_syllable_highlighted
-                    and self.highlighted_translation is not None
+                translation = self.get_fitting_translation(index)
+                highlighted1 = (
+                    translation is not None
+                    and self.syllable_index in translation.japanese_syllable_indices
+                )
+                highlighted2 = (
+                    self.highlighted_translation is not None
                     and self.highlighted_translation == translation
                 )
+                if highlighted1 != highlighted2:
+                    pass
+                is_index_highlighted = highlighted1 or highlighted2
 
             # Draw english word
             display: TextDisplay = self.english_text_displays[index]
             display.draw_text(
-                is_highlighted,
+                self.is_syllable_highlighted and is_index_highlighted,
                 (
                     translation.color
                     if translation
