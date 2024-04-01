@@ -102,10 +102,10 @@ class EnglishJapaneseTranslation:
             self.color = color
             self.color_type = ColorType.ColorByWord
         else:
-            warn(
-                f"No color found for: {self.japanese.lower()} - Check color_by_word.by"
-            )
-            # self.color = self.config.default_color
+            # warn(
+            #     f"No color found for: {self.japanese.lower()} - Check color_by_word.by"
+            # )
+            # self.color = self.config.default_color # No config available here!
             self.color = Gray
             self.color_type = ColorType.Undefined
 
@@ -123,34 +123,38 @@ class EnglishJapaneseTranslation:
         japanese_syllables: list[str],
     ) -> None:
         """Determines the indices at which position the given english/japanese words and japanese syllables occure in the sentence."""
+        # Set english_word_indices
         if self.english != "" and self.english_word_indices == []:
             if self.english_words_count >= 1:
                 self.english_word_indices = find_substring_indices(
                     [it.lower() for it in english_words],
                     [it.lower() for it in self.english_words],
                 )
-                info(
-                    f"{self}: {' '.join(str(index) for index in self.english_word_indices)}"
-                )
+                # info(
+                #     f"{self}: {' '.join(str(index) for index in self.english_word_indices)}"
+                # )
 
+        # Set japanese_word_indices
         if self.japanese != "" and self.japanese_word_indices == []:
             if self.japanese_words_count >= 1:
                 self.japanese_word_indices = find_substring_indices(
                     [it.lower() for it in japanese_words],
                     [it.lower() for it in self.japanese_words],
                 )
-                info(
-                    f"{self}: {' '.join(str(index) for index in self.japanese_word_indices)}"
-                )
+                # info(
+                #     f"{self}: {' '.join(str(index) for index in self.japanese_word_indices)}"
+                # )
+
+        # Set japanese_syllable_indices
         if self.japanese != "" and self.japanese_syllable_indices == []:
             if self.japanese_syllable_count >= 1:
                 self.japanese_syllable_indices = find_substring_indices(
                     [it.lower() for it in japanese_syllables],
                     [it.lower() for it in self.japanese_syllables],
                 )
-                info(
-                    f"{self}: {' '.join(str(index) for index in self.japanese_syllable_indices)}"
-                )
+                # info(
+                #     f"{self}: {' '.join(str(index) for index in self.japanese_syllable_indices)}"
+                # )
 
     def __str__(self) -> str:
         return self.japanese_punctuated + " → " + self.english

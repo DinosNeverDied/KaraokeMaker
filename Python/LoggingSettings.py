@@ -1,13 +1,22 @@
 import logging
 from pathlib import Path
 
+# Settings
+print_level = False
+"""If true, prints the debug level like INFO or WARN. """
+print_filename_only_first_time = True
+"""If true, the filename will get an own single line everything it changes."""
 
+# This variable is needed if print_filename_only_first_time is set true
 previous_file_name = ""
 
 
-def setup(print_filename_only_first_time=True):
+def setup():
     """Sets up the logger."""
+    global print_level
+    global print_filename_only_first_time
 
+    level_string = " %(levelname)s:" if print_level else ""
     # Replace the record factory by one where the filename extension is removed
     origin_factory_class = logging.getLogRecordFactory()
 
@@ -29,9 +38,9 @@ def setup(print_filename_only_first_time=True):
     for level in [logging.INFO, logging.WARNING, logging.ERROR]:
         logging.basicConfig(
             format=(
-                "[%(asctime)s] %(levelname)s: %(message)s"
+                f"[%(asctime)s]{level_string} %(message)s"
                 if print_filename_only_first_time
-                else "%(asctime)s] %(filename)s: %(message)s"
+                else "[%(asctime)s] %(filename)s: %(message)s"
             ),  # %(levelname) may be interesting, %(filename)s
             level=level,
             datefmt="%M:%S",  # %H for hour

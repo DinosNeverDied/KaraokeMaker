@@ -43,7 +43,7 @@ class KaraokerMaker:
 
         # Load verses
         self.verses = load_verses_from_json(
-            path.join(self.project_directory, "Verses.json"), self.config
+            path.join(self.project_directory, "Verses.json"), False, self.config
         )
 
         self.last_tone = None

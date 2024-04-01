@@ -1,23 +1,12 @@
-import KaraokeMaker as KaraokeMaker
+from KaraokeMaker import *
 import LoggingSettings as LoggingSettings
 
 LoggingSettings.setup()
 
 # Run the application
-karaoker_maker = KaraokeMaker.KaraokerMaker()
+karaoker_maker = KaraokerMaker()
 
-
-#     {
-#     "japanese": "[sama]you teitara",
-#     "english": "If wandering",
-#     "translations": [
-#         [
-#             "[sama]you",
-#             "wandering"
-#         ],
-#         [
-#             "teitara",
-#             "If"
-#         ]
-#     ]
-# },
+# # Add translation
+# load_verses_from_json(
+#     r"D:\Coding\KaraokeMaker\VideoProduction\Test\Verses.json", True, None
+# )

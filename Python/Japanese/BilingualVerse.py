@@ -7,32 +7,50 @@ import json
 from Gui.color_by_word import *
 from logging import *
 from Config import *
-import itertools
-from jamdict import *
-from nltk.corpus import wordnet
-from cihai.core import Cihai
+from jamdict import Jamdict
 import nltk
+from nltk.corpus import stopwords
+from Japanese.WordDistance import WordDistance
+from RomajiToHiragana import romajiToJapanese
+from Stopwatch import Stopwatch
+import re
+
+# This may be neccessary if wordnet is not downloaded on this device
+if False:
+    nltk.download("stopwords")
+    nltk.download("wordnet")
 
 jam = Jamdict("jamdict.db")
+stopwords = stopwords.words("english")
+particles = ["no", "wa"]
 
-# nltk.download("wordnet")
+lemmatizer = nltk.WordNetLemmatizer()
 
 
-def get_semantic_distance(word1, word2):
-    synsets1 = wordnet.synsets(word1)
-    synsets2 = wordnet.synsets(word2)
+def remove_explanations(meanings):
+    return [
+        (meaning.split(" (")[0] if " (" in meaning else meaning) for meaning in meanings
+    ]
 
-    if synsets1 and synsets2:
-        # Get the first synset of each word (most common meaning)
-        synset1 = synsets1[0]
-        synset2 = synsets2[0]
 
-        # Calculate the semantic similarity between the two synsets
-        distance = synset1.path_similarity(synset2)
+def get_english_meanings(romaji_word, remove_explanation=True):
+    """Get english meanings of the romaji word."""
+    kana = romajiToJapanese(romaji_word)
 
-        return distance
+    result = jam.lookup(kana)
+
+    meanings = [
+        gloss.text
+        for name in result.entries
+        for sense in name.senses
+        for gloss in sense.gloss
+    ]
+
+    if remove_explanation:
+        shortened_meanings = remove_explanations(meanings)
+        return shortened_meanings
     else:
-        return None
+        return meanings
 
 
 class BilingualVerse:
@@ -52,61 +70,10 @@ class BilingualVerse:
         self.english = english
         self.translations = translations
 
-        if romaji and english and not translations:
-            japanese_words = self.romaji.split()
-            english_words = self.english.split()
-
-            # "Found nothing"
-            for japanese_word in english_words:
-                result = jam.lookup(japanese_word)
-                pass
-
-            particles = ["no", "wa"]
-
-            for japanese_word in japanese_words:
-
-                # Skip particles
-                if japanese_word in particles:
-                    continue
-
-                result = jam.lookup(japanese_word)
-
-                glosses = [
-                    gloss
-                    for name in result.entries
-                    for sense in name.senses
-                    for gloss in sense.gloss
-                ]
-
-                if glosses:
-                    info(
-                        f"{japanese_word}: "
-                        + join_list(glosses, "\n", lambda sense: str(sense))
-                    )
-
-                    distance_by_english_word = {}
-
-                    # Calculate the semantic distance to the current english word
-                    for gloss in glosses:
-                        for english_word in english_words:
-                            distance = get_semantic_distance(gloss.text, english_word)
-                            if distance:
-                                distance_by_english_word[english_word] = distance
-
-                    if distance_by_english_word:
-                        # Get the closest distance
-                        closest_english_word = min(
-                            distance_by_english_word,
-                            key=distance_by_english_word.get,
-                        )
-                        closest_distance = distance_by_english_word[
-                            closest_english_word
-                        ]
-                        info(f"{japanese_word} - {english_word} ({closest_distance})")
-                        if closest_distance > 0.1:
-                            pass
-
-            info("Need to add translations by hand")
+        # # Automatically add translations
+        # if romaji and english and not translations:
+        #     info(f"Adding translations automatically: {romaji} - {english}")
+        #     translations = BilingualVerse.generate_translations(romaji, english)
 
         self.longer_fade_out_seconds = longer_fade_out_seconds
 
@@ -192,6 +159,46 @@ class BilingualVerse:
             },
         }
 
+    @staticmethod
+    def generate_translations(
+        romaji: str, english: str
+    ) -> list[EnglishJapaneseTranslation]:
+        """Uses an algorithm to smartly generate translations."""
+        translations = []
+
+        romaji_words = remove_nonletters(romaji).split()
+        # romaji_words = [it for it in romaji_words if it not in particles]
+        # english_words = remove_nonletters(self.english).split()
+        # english_words = [lemmatizer.lemmatize(word) for word in english_words]
+
+        # english_words = [it for it in english_words if it not in stopwords]
+
+        for romaji_word in romaji_words:
+
+            # Skip particles
+            if romaji_word in particles:
+                continue
+
+            # Get english meanings of romaji word
+            meanings = get_english_meanings(romaji_word)
+            # meanings = [lemmatizer.lemmatize(meaning) for meaning in meanings]
+            # if meanings:
+            #     info(
+            #         f"{romaji_word} has these meanings:\n- "
+            #         + join_list(meanings, "\n- ", lambda sense: str(sense))
+            #     )
+            watch = Stopwatch()
+            distance = WordDistance.get_closest_word_distance(meanings, english)
+            watch.info(f"ELAPSED needed: {romaji}")
+            if distance:
+                if distance.similarity > 0.3:
+                    translation = EnglishJapaneseTranslation(
+                        romaji_word, distance.other_term
+                    )
+                    translations.append(translation)
+
+        return translations
+
     def add_missing_translations(
         self, romaji, translations: list[EnglishJapaneseTranslation]
     ):
@@ -254,13 +261,51 @@ def save_verses_to_json(verses: list[BilingualVerse], filepath: str):
         json.dump([verse.to_json_dict() for verse in verses], file, indent=4)
 
 
+# def get_translations():
+
+
+def get_json(json_object, identifier: str, default=None):
+    """Gets a value from a json object."""
+    return json_object[identifier] if identifier in json_object else default
+
+
+def set_json(json_object, identifier: str, value):
+    """Sets a value from a json object."""
+    json_object[identifier] = value
+
+
+def create_translations_from_entries(translation_entries):
+    translations: list[EnglishJapaneseTranslation] = []
+
+    # Go through translations in the json and create the translation objects
+    for entry in translation_entries:
+
+        japanese_word, english_word = entry[0], entry[1]
+
+        if not japanese_word or not english_word:
+            info("Translation with empty Japanese or English!")
+            continue
+
+        english_word_indices = entry[2] if len(entry) > 2 else []
+        japanese_word_indices = entry[3] if len(entry) > 3 else []
+        translation = EnglishJapaneseTranslation(
+            japanese_word,
+            english_word,
+            english_word_indices,
+            japanese_word_indices,
+        )
+        translations.append(translation)
+
+    return translations
+
+
 @staticmethod
-def load_verses_from_json(filepath: str, config: Config):
+def load_verses_from_json(filepath: str, add_translations, config: Config):
     """Load verses from a json file."""
     with open(filepath, "r", encoding="utf-8") as file:
         verse_entries = json.load(file)
 
-    if config.max_verse_count >= 1:
+    if config and config.max_verse_count >= 1:
         verse_entries = verse_entries[: config.max_verse_count]
 
     verses = []
@@ -268,41 +313,37 @@ def load_verses_from_json(filepath: str, config: Config):
     # This will be filled
     translations_missing_a_color: list[EnglishJapaneseTranslation] = []
 
+    watch = Stopwatch()
+    watch.info("Loading verses...")
+
     for verse_entry in verse_entries:
-        japanese: str = verse_entry["japanese"] if "japanese" in verse_entry else ""
-        english: str = verse_entry["english"] if "english" in verse_entry else ""
+        japanese: str = get_json(verse_entry, "japanese", "")
+        english: str = get_json(verse_entry, "english", "")
+        translation_entries = get_json(verse_entry, "translations", [])
 
-        if japanese.startswith("[Saikou"):
-            pass
-
-        translation_entries = (
-            verse_entry["translations"] if "translations" in verse_entry else []
-        )
         # Remove empty tranlation entries
-        translation_entries = list(
-            filter(lambda entry: entry[0] and entry[1], translation_entries)
+        translation_entries = (
+            list(filter(lambda entry: entry[0] and entry[1], translation_entries))
+            if translation_entries
+            else []
         )
 
-        translations: list[EnglishJapaneseTranslation] = []
+        translations = create_translations_from_entries(translation_entries)
 
-        # Go through translations in the json and create the translation objects
-        for entry in translation_entries:
+        # Automatically add translations where they are missing
+        if add_translations and not translations:
+            info(f"Adding translations: {japanese} - {english}")
+            new_translations = BilingualVerse.generate_translations(japanese, english)
 
-            japanese_word, english_word = entry[0], entry[1]
+            new_entry = [
+                {
+                    "japanese": translations.japanese,
+                    "english": translations.english,
+                }
+                for translations in new_translations
+            ]
 
-            if not japanese_word or not english_word:
-                info("Translation with empty Japanese or English!")
-                continue
-
-            english_word_indices = entry[2] if len(entry) > 2 else []
-            japanese_word_indices = entry[3] if len(entry) > 3 else []
-            translation = EnglishJapaneseTranslation(
-                japanese_word,
-                english_word,
-                english_word_indices,
-                japanese_word_indices,
-            )
-            translations.append(translation)
+            set_json(verse_entry, "translations", new_entry)
 
         verse = BilingualVerse(
             japanese,
@@ -312,6 +353,17 @@ def load_verses_from_json(filepath: str, config: Config):
             translations_missing_a_color,
         )
         verses.append(verse)
+
+        # watch.info(f"Verse: {verse.romaji}")
+
+    # Save json with new translations added
+    if add_translations:
+        path = r"C:\Users\Dustin\Desktop\Test.json"
+        with open(path, "w", encoding="utf-8") as file:
+            json.dump(verse_entries, file, indent=4)
+            info(f"Saved new verses to: {path}")
+
+    watch.info("Finished loading verses.")
 
     # if len(translations_missing_a_color) > 0:
     #     info("\n⚠ Please extend the color_by_word dictionary.\nCopy this text:")

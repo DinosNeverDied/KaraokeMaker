@@ -54,22 +54,6 @@ def get_absolute_path(relative_path: str):
     return path.join(file_directory, relative_path)
 
 
-class Watch:
-    """Create a watch to start a measure. Get elapsed seconds with "elapsed" or print them with "print()"."""
-
-    def __init__(self, printing_enabled=True) -> None:
-        self.start = time.time()
-        self.printing_enabled = printing_enabled
-
-    def print(self, name="Watch"):
-        if self.printing_enabled:
-            print(f"{name}: {self.elapsed:.3f}")
-
-    @property
-    def elapsed(self) -> float:
-        return time.time() - self.start
-
-
 def str0(float):
     return str(int(float))
 
