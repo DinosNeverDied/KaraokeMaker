@@ -12,6 +12,7 @@ LoggingSettings.setup()
 path = rename_path(verses_path, r"<name>_with_translations<extension>")
 
 Add_Translations = True
+Add_Translations = False
 
 if Add_Translations:
     load_verses_from_json(verses_path, True, None)

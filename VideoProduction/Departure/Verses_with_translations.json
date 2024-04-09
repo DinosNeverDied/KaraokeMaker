@@ -57,7 +57,7 @@
     {
         "kanji": "\u5b64\u72ec\u3067\u3082 \u4e00\u4eba\u3058\u3083\u306a\u3044\u3055",
         "japanese": "Kodoku demo hitori janai sa",
-        "english": "Even when alone, you are not one person right?",
+        "english": "Even alone, you are not one person right?",
         "translations": [
             [
                 "Kodoku",
@@ -114,12 +114,12 @@
         "english": "Bask in the sunlight",
         "translations": [
             {
-                "japanese": "Taiy\u014d",
-                "english": "bask"
+                "japanese": "Taiyou",
+                "english": "sunlight"
             },
             {
                 "japanese": "abite",
-                "english": "NO_MATCH"
+                "english": "bask"
             }
         ]
     },
@@ -134,7 +134,7 @@
         "translations": [
             {
                 "japanese": "Sekai",
-                "english": "world"
+                "english": "The world"
             },
             {
                 "japanese": "kimi",
@@ -145,31 +145,23 @@
                 "english": "brilliance"
             },
             {
-                "japanese": "wo",
-                "english": "brilliance"
-            },
-            {
                 "japanese": "matteru",
-                "english": "NO MATCH"
+                "english": "awaits"
             }
         ]
     },
     {
         "kanji": "\u5927\u5730\u3092\u8e0f\u307f\u3057\u3081\u3066 \u541b\u306f\u76ee\u899a\u3081\u3066\u3044\u304f",
         "japanese": "Daichi wo fumishimete kimi wa mezameteiku",
-        "english": "Awaken as you plant your foot forward,",
+        "english": "Awaken as you step firmly on ground",
         "translations": [
             {
                 "japanese": "Daichi",
-                "english": "plant"
-            },
-            {
-                "japanese": "wo",
-                "english": "your"
+                "english": "on ground"
             },
             {
                 "japanese": "fumishimete",
-                "english": "NO MATCH"
+                "english": "step firmly"
             },
             {
                 "japanese": "kimi",
@@ -177,7 +169,7 @@
             },
             {
                 "japanese": "mezameteiku",
-                "english": "NO MATCH"
+                "english": "Awaken"
             }
         ]
     },
@@ -188,11 +180,15 @@
         "translations": [
             {
                 "japanese": "Tenshi",
-                "english": "angel"
+                "english": "an angel"
+            },
+            {
+                "japanese": "no",
+                "english": "of"
             },
             {
                 "japanese": "hohoemi",
-                "english": "smile"
+                "english": "the smile"
             },
             {
                 "japanese": "de",
@@ -200,7 +196,7 @@
             },
             {
                 "japanese": "tsuredashite",
-                "english": "NO MATCH"
+                "english": "Head out"
             }
         ]
     },
@@ -211,11 +207,11 @@
     {
         "kanji": "\u201d\u59cb\u307e\u308a\u201d\u306f\u3044\u3064\u3067\u3082\u9045\u304f\u306a\u3044\u3055",
         "japanese": "Hajimari wa itsudemo osokunai sa",
-        "english": "It is never too late to begin",
+        "english": "For starting, it is never too late",
         "translations": [
             {
                 "japanese": "Hajimari",
-                "english": "begin"
+                "english": "starting"
             },
             {
                 "japanese": "itsudemo",
@@ -223,7 +219,7 @@
             },
             {
                 "japanese": "osokunai",
-                "english": "NO MATCH"
+                "english": "late"
             },
             {
                 "japanese": "sa",
@@ -234,15 +230,15 @@
     {
         "kanji": "\u4f55\u5ea6\u3067\u3082\u7acb\u3061\u4e0a\u304c\u308c!",
         "japanese": "Nandodemo tachiagare!",
-        "english": "Try again and again!",
+        "english": "Stand up again and again!",
         "translations": [
             {
                 "japanese": "Nandodemo",
-                "english": "and"
+                "english": "again and again"
             },
             {
                 "japanese": "tachiagare",
-                "english": "NO MATCH"
+                "english": "Stand up"
             }
         ]
     }
