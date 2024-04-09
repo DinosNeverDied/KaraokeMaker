@@ -39,14 +39,22 @@ class WordDistance:
         meanings: list[str], sentence: str, lemmatize=True
     ) -> "WordDistance":
         """Creates a list of WordDistance objects with the semantic similarity between each pair of English words."""
+        if not meanings:
+            return None
+
         distances = []
 
-        other_words = remove_nonletters(sentence).split()
-        other_words = [word for word in other_words if word not in stopwords]
+        sentence = sentence.lower()
+
+        words = remove_nonletters(sentence).split()
+        if lemmatize:
+            words = [lemmatizer.lemmatize(word) for word in words]
+        words = set([word for word in words if word not in stopwords])
 
         # Add grouped verbs additionally, e.g. "head out"
         verb_phrases = group_verb_phrases(sentence)
-        other_words.extend(verb_phrases)
+        for phrase in verb_phrases:
+            words.add(phrase)
 
         # if lemmatize:
         #     other_words = [lemmatizer.lemmatize(word) for word in other_words]
@@ -58,19 +66,24 @@ class WordDistance:
 
             meaning_parts = meaning.split()
 
+            if meaning in words:
+                distances.append(WordDistance(meaning, meaning, 1))
+
             # for phrase in verb_phrases:
             #     distance = WordDistance(meaning, phrase, 1)
             #     distances.append(distance)
 
-            for other_word in other_words:
+            for word in words:
+                if meaning == "you" and word == "your":
+                    pass
                 # if lemmatize:
                 #     other_word = lemmatizer.lemmatize(other_word)
                 # Are words same?
-                if other_word == meaning:
-                    distances.append(WordDistance(meaning, other_word, 1))
+                if word == meaning:
+                    distances.append(WordDistance(meaning, word, 1))
                 # Is other word part of meaning
-                elif other_word in meaning_parts:
-                    if all(part in other_words for part in meaning_parts):
+                elif word in meaning_parts:
+                    if all(part in words for part in meaning_parts):
                         # Other words cover all meaning parts
                         distances.append(WordDistance(meaning, meaning, 1))
                         info(f"Full coverage of {meaning}")
@@ -79,22 +92,20 @@ class WordDistance:
                         pass
                     pass
                 # Add to list if distance is not None
-                elif similarity := WordDistance.get_semantic_similarity(
-                    meaning, other_word
-                ):
-                    distances.append(WordDistance(meaning, other_word, similarity))
+                elif similarity := WordDistance.get_semantic_similarity(meaning, word):
+                    distances.append(WordDistance(meaning, word, similarity))
 
-            if distances:
-                distances = sorted(distances, key=lambda x: x.similarity, reverse=True)
+        if distances:
+            distances = sorted(distances, key=lambda x: x.similarity, reverse=True)
 
-                closest_distance: WordDistance = max(
-                    distances, key=lambda mapping: mapping.similarity
-                )
-                info(f"Winner: {closest_distance}")
+            closest_distance: WordDistance = max(
+                distances, key=lambda mapping: mapping.similarity
+            )
+            # info(f"Winner: {closest_distance}")
 
-                return closest_distance
-            else:
-                return None
+            return closest_distance
+        else:
+            return None
 
     @staticmethod
     def get_semantic_similarity(term1, term2):
@@ -145,7 +156,7 @@ def group_verb_phrases(sentence):
                     verb_phrase_tokens.append(child)
 
             # Combine tokens into a single string
-            verb_phrase = " ".join([t.text for t in verb_phrase_tokens])
+            verb_phrase = " ".join([token.text for token in verb_phrase_tokens])
 
             # Add grouped verb phrase to the list
             grouped_phrases.append(verb_phrase)

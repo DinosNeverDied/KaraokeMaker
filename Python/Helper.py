@@ -171,3 +171,22 @@ def element_at(items: list, index: int, default=None):
 
 def join_list(lst, splitter="", converter=lambda x: str(x)):
     return splitter.join(converter(item) for item in lst)
+
+
+def rename_path(filepath, new_filename: str):
+    """Renames the file/path."""
+    # Split the old path into directory path and filename
+    # Split the path into directory, filename, and extension
+    directory, filename = path.split(filepath)
+    filename_without_extension, extension = path.splitext(filename)
+
+    new_filename = (
+        new_filename.replace("<fullname>", filename)
+        .replace("<name>", filename_without_extension)
+        .replace("<extension>", extension)
+    )
+
+    # Join the directory path with the new filename
+    new_path = path.join(directory, new_filename)
+
+    return new_path
