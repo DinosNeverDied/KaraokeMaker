@@ -36,6 +36,7 @@ class VerseDisplay(SurfaceObject):
         """ This bool is true after advance_syllable was called but finish_syllable was not called yet. """
 
         self.config: Config = config
+
         self.verse: BilingualVerse = verse
         self.timestamps: [] = timestamps
 
