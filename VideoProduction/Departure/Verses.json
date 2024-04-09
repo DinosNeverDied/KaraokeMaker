@@ -1,17 +1,146 @@
 [
     {
-        "japanese": "Tenshi no hohoemi de tsuredashite",
-        "english": "Head out with the smile of an Angel"
-    },
-    {
+        "source": "https://kantopia.wordpress.com/2014/12/14/hunter-x-hunter-2011-departure-lyrics-translation/",
         "kanji": "大地を踏みしめて 君は目覚めていく",
         "japanese": "Daichi wo fumishimete kimi wa mezameteiku",
         "english": "Awaken as you plant your foot on the ground",
         "translations": [
             [
+                "Daichi",
+                "the ground"
             ],
             [
+                "wo",
+                "on"
+            ],
+            [
+                "fumishimete",
+                "plant your foot"
+            ],
+            [
+                "kimi",
+                "you"
+            ],
+            [
+                "mezameteiku",
+                "Awaken"
             ]
         ]
+    },
+    {
+        "kanji": "天使の微笑みで 連れ出して!",
+        "japanese": "Tenshi no hohoemi de tsuredashite!",
+        "english": "Head out with the smile of an Angel!",
+        "translations": [
+            [
+                "Tenshi",
+                "an angel"
+            ],
+            [
+                "no",
+                "of"
+            ],
+            [
+                "hohoemi",
+                "the smile"
+            ],
+            [
+                "de",
+                "with"
+            ],
+            [
+                "tsuredashite",
+                "Head out"
+            ]
+        ]
+    },
+    {
+        "kanji": "孤独でも 一人じゃないさ",
+        "japanese": "Kodoku demo hitori janai sa",
+        "english": "Even when alone, you are not one person right?",
+        "translations": [
+            [
+                "Kodoku",
+                "alone"
+            ],
+            [
+                "demo",
+                "Even"
+            ],
+            [
+                "hitori",
+                "one person"
+            ],
+            [
+                "janai",
+                "not"
+            ],
+            [
+                "sa",
+                "right"
+            ]
+        ]
+    },
+    {
+        "kanji": "生まれてきたことに 必ず意味がある",
+        "japanese": "Umaretekita koto ni kanarazu imi ga aru",
+        "english": "The matter of having been born has surely meaning",
+        "translations": [
+            [
+                "Umaretekita",
+                "having been born"
+            ],
+            [
+                "koto",
+                "The matter of"
+            ],
+            [
+                "kanarazu",
+                "surely"
+            ],
+            [
+                "imi",
+                "meaning"
+            ]
+        ]
+    },
+    {
+        "english": "You can smile again"
+    },
+    {
+        "kanji": "太陽浴びて",
+        "japanese": "Taiyou abite",
+        "english": "Bask in the sunlight"
+    },
+    {
+        "english": "You can fly away"
+    },
+    {
+        "kanji": "世界は君の 輝きを待ってる",
+        "japanese": "Sekai wa kimi no kagayaki wo matteru",
+        "english": "The world awaits your brilliance"
+    },
+    {
+        "kanji": "大地を踏みしめて 君は目覚めていく",
+        "japanese": "Daichi wo fumishimete kimi wa mezameteiku",
+        "english": "Awaken as you plant your foot forward,"
+    },
+    {
+        "kanji": "天使の微笑みで 連れ出して!",
+        "japanese": "Tenshi no hohoemi de tsuredashite!",
+        "english": "Head out with the smile of an Angel!"
+    },
+    {
+        "english": "You can smile!"
+    },
+    {
+        "kanji": "”始まり”はいつでも遅くないさ",
+        "japanese": "Hajimari wa itsudemo osokunai sa",
+        "english": "It is never too late to begin"
+    },
+    {
+        "kanji": "何度でも立ち上がれ!",
+        "japanese": "Nandodemo tachiagare!",
+        "english": "Try again and again!"
     }
 ]

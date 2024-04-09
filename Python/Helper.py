@@ -169,8 +169,9 @@ def element_at(items: list, index: int, default=None):
     return items[index] if index < len(items) else default
 
 
-def join_list(lst, splitter="", converter=lambda x: str(x)):
-    return splitter.join(converter(item) for item in lst)
+def join_string(items: list, splitter=", ", converter=lambda x: str(x)):
+    """Joins list to string using the given convert function."""
+    return splitter.join(converter(item) for item in items)
 
 
 def rename_path(filepath, new_filename: str):
@@ -190,3 +191,13 @@ def rename_path(filepath, new_filename: str):
     new_path = path.join(directory, new_filename)
 
     return new_path
+
+
+def json_get(json_object, identifier: str, default=None):
+    """Gets a value from a json object."""
+    return json_object[identifier] if identifier in json_object else default
+
+
+def json_set(json_object, identifier: str, value):
+    """Sets a value from a json object."""
+    json_object[identifier] = value

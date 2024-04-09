@@ -106,6 +106,7 @@
     },
     {
         "english": "You can smile again",
+        "translations": []
     },
     {
         "kanji": "\u592a\u967d\u6d74\u3073\u3066",
@@ -115,11 +116,16 @@
             {
                 "japanese": "Taiy\u014d",
                 "english": "bask"
+            },
+            {
+                "japanese": "abite",
+                "english": "NO_MATCH"
             }
         ]
     },
     {
-        "english": "You can fly away"
+        "english": "You can fly away",
+        "translations": []
     },
     {
         "kanji": "\u4e16\u754c\u306f\u541b\u306e \u8f1d\u304d\u3092\u5f85\u3063\u3066\u308b",
@@ -141,6 +147,10 @@
             {
                 "japanese": "wo",
                 "english": "brilliance"
+            },
+            {
+                "japanese": "matteru",
+                "english": "NO MATCH"
             }
         ]
     },
@@ -158,8 +168,16 @@
                 "english": "your"
             },
             {
+                "japanese": "fumishimete",
+                "english": "NO MATCH"
+            },
+            {
                 "japanese": "kimi",
                 "english": "you"
+            },
+            {
+                "japanese": "mezameteiku",
+                "english": "NO MATCH"
             }
         ]
     },
@@ -179,16 +197,21 @@
             {
                 "japanese": "de",
                 "english": "with"
+            },
+            {
+                "japanese": "tsuredashite",
+                "english": "NO MATCH"
             }
         ]
     },
     {
-        "english": "You can smile!"
+        "english": "You can smile!",
+        "translations": []
     },
     {
         "kanji": "\u201d\u59cb\u307e\u308a\u201d\u306f\u3044\u3064\u3067\u3082\u9045\u304f\u306a\u3044\u3055",
-        "japanese": "\u201cHajimari\u201d wa itsudemo osokunai sa",
-        "english": "It is never too late to \u201cbegin\u201d",
+        "japanese": "Hajimari wa itsudemo osokunai sa",
+        "english": "It is never too late to begin",
         "translations": [
             {
                 "japanese": "Hajimari",
@@ -197,6 +220,10 @@
             {
                 "japanese": "itsudemo",
                 "english": "never"
+            },
+            {
+                "japanese": "osokunai",
+                "english": "NO MATCH"
             },
             {
                 "japanese": "sa",
@@ -212,6 +239,10 @@
             {
                 "japanese": "Nandodemo",
                 "english": "and"
+            },
+            {
+                "japanese": "tachiagare",
+                "english": "NO MATCH"
             }
         ]
     }

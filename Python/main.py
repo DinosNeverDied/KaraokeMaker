@@ -5,7 +5,7 @@ from os import path
 
 script_directory = os.path.dirname(os.path.abspath(__file__))
 root_directory = Path(script_directory).parent.absolute()
-verses_path = path.join(root_directory, r"VideoProduction\Test\Verses.json")
+verses_path = path.join(root_directory, r"VideoProduction\Departure\Verses.json")
 
 LoggingSettings.setup()
 
