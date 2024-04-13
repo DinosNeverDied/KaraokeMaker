@@ -342,15 +342,15 @@ def load_verses_from_json(filepath: str, add_translations, config: Config):
             info(f"Adding translations: {japanese} - {english}")
             new_translations = generate_ai_translations(japanese, english)
 
-            new_entry = [
-                {
-                    "japanese": translations.japanese,
-                    "english": translations.english,
-                }
+            new_translation_objects = [
+                [
+                    translations.japanese,
+                    translations.english,
+                ]
                 for translations in new_translations
             ]
 
-            json_set(verse_entry, "translations", new_entry)
+            json_set(verse_entry, "translations", new_translation_objects)
 
         verse = BilingualVerse(
             japanese,

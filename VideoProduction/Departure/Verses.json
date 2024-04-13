@@ -113,14 +113,14 @@
         "japanese": "Taiyou abite",
         "english": "Bask in the sunlight",
         "translations": [
-            {
-                "japanese": "Taiyou",
-                "english": "sunlight"
-            },
-            {
-                "japanese": "abite",
-                "english": "bask"
-            }
+            [
+                "Taiyou",
+                "sunlight"
+            ],
+            [
+                "abite",
+                "bask"
+            ]
         ]
     },
     {
@@ -132,22 +132,10 @@
         "japanese": "Sekai wa kimi no kagayaki wo matteru",
         "english": "The world awaits your brilliance",
         "translations": [
-            {
-                "japanese": "Sekai",
-                "english": "The world"
-            },
-            {
-                "japanese": "kimi",
-                "english": "your"
-            },
-            {
-                "japanese": "kagayaki",
-                "english": "brilliance"
-            },
-            {
-                "japanese": "matteru",
-                "english": "awaits"
-            }
+            [ "Sekai", "The world"],
+            [ "kimi", "your"],
+            [ "kagayaki", "brilliance"],
+            [ "matteru", "awaits"]
         ]
     },
     {
@@ -155,22 +143,10 @@
         "japanese": "Daichi wo fumishimete kimi wa mezameteiku",
         "english": "Awaken as you step firmly on ground",
         "translations": [
-            {
-                "japanese": "Daichi",
-                "english": "on ground"
-            },
-            {
-                "japanese": "fumishimete",
-                "english": "step firmly"
-            },
-            {
-                "japanese": "kimi",
-                "english": "you"
-            },
-            {
-                "japanese": "mezameteiku",
-                "english": "Awaken"
-            }
+            [ "Daichi", "on ground"],
+            [ "fumishimete", "step firmly"],
+            [ "kimi", "you"],
+            [ "mezameteiku", "Awaken"]
         ]
     },
     {
@@ -178,26 +154,11 @@
         "japanese": "Tenshi no hohoemi de tsuredashite!",
         "english": "Head out with the smile of an Angel!",
         "translations": [
-            {
-                "japanese": "Tenshi",
-                "english": "an angel"
-            },
-            {
-                "japanese": "no",
-                "english": "of"
-            },
-            {
-                "japanese": "hohoemi",
-                "english": "the smile"
-            },
-            {
-                "japanese": "de",
-                "english": "with"
-            },
-            {
-                "japanese": "tsuredashite",
-                "english": "Head out"
-            }
+            [ "Tenshi", "an angel"],
+            [ "no", "of"],
+            [ "hohoemi", "the smile"],
+            [ "de", "with"],
+            [ "tsuredashite", "Head out"]
         ]
     },
     {
@@ -209,22 +170,10 @@
         "japanese": "Hajimari wa itsudemo osokunai sa",
         "english": "For starting, it is never too late",
         "translations": [
-            {
-                "japanese": "Hajimari",
-                "english": "starting"
-            },
-            {
-                "japanese": "itsudemo",
-                "english": "never"
-            },
-            {
-                "japanese": "osokunai",
-                "english": "late"
-            },
-            {
-                "japanese": "sa",
-                "english": "too"
-            }
+            [ "Hajimari", "starting"],
+            [ "itsudemo", "never"],
+            [ "osokunai", "late"],
+            [ "sa", "too"]
         ]
     },
     {
@@ -232,14 +181,8 @@
         "japanese": "Nandodemo tachiagare!",
         "english": "Stand up again and again!",
         "translations": [
-            {
-                "japanese": "Nandodemo",
-                "english": "again and again"
-            },
-            {
-                "japanese": "tachiagare",
-                "english": "Stand up"
-            }
+            [ "Nandodemo", "again and again"],
+            [ "tachiagare", "Stand up"]
         ]
     }
 ]
