@@ -63,7 +63,7 @@ class VerseDisplay(SurfaceObject):
 
         self.highlighted_request_by_index = {}
 
-        self.setup_verse()
+        self.setup()
         self.request_draw()
 
     def get_fitting_translation(self, english_word_index) -> EnglishJapaneseTranslation:
@@ -170,11 +170,13 @@ class VerseDisplay(SurfaceObject):
 
     def update_config(self, config):
         self.config = config
-        self.setup_verse()
+        self.setup()
         self.request_draw()
 
-    def setup_verse(self):
+    def setup(self):
         """Sets up all configuration (scaling, spacing) for the current verse."""
+        info("Setting up verse display")
+
         # Calculate scaling factor (to fill the screen nicely) and font sizes
         scale = (
             self.config.lyrics_screen_width
@@ -493,3 +495,6 @@ class VerseDisplay(SurfaceObject):
                 ),
             )
             display.draw_on_parent((center_x, 0))
+
+    def __repr__(self):
+        return f"VerseDisplay {self.verse_index}: {self.verse}"

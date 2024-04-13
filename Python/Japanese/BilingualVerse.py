@@ -17,9 +17,9 @@ from Stopwatch import Stopwatch
 import re
 
 # This may be neccessary if wordnet is not downloaded on this device
-if True:
-    nltk.download("stopwords")
-    nltk.download("wordnet")
+# if True:
+#     nltk.download("stopwords")
+#     nltk.download("wordnet")
 
 jam = Jamdict("jamdict.db")  # pip install --upgrade jamdict jamdict-data
 stopwords = stopwords.words("english")
@@ -88,7 +88,7 @@ def generate_ai_translations(
         if romaji_word == "kimi":
             pass
         distance = WordDistance.get_closest_word_distance(meanings, english)
-        # watch.info(f"ELAPSED needed: {romaji}")
+        # watch.info(f"TIME needed: {romaji}")
         english_term = "UNDEFINED"
         if distance:
             if distance.similarity > similarity_treshold:
@@ -263,7 +263,7 @@ class BilingualVerse:
         # assert(romaji_from_translations == romaji_lettersonly)
 
     def __repr__(self) -> str:
-        return self.romaji
+        return f"{self.romaji} / {self.english}"
 
 
 def save_verses_to_json(verses: list[BilingualVerse], filepath: str):
@@ -303,8 +303,12 @@ def load_verses_from_json(filepath: str, add_translations, config: Config):
     with open(filepath, "r", encoding="utf-8") as file:
         verse_entries = json.load(file)
 
-    if config and config.max_verse_count >= 1:
-        verse_entries = verse_entries[: config.max_verse_count]
+    if config:
+        if config.starting_verse_index > 0:
+            verse_entries = verse_entries[config.starting_verse_index :]
+
+        if config.max_verse_count >= 1:
+            verse_entries = verse_entries[: config.max_verse_count]
 
     verses = []
 
@@ -320,11 +324,16 @@ def load_verses_from_json(filepath: str, add_translations, config: Config):
         translation_entries = json_get(verse_entry, "translations", [])
 
         # Remove empty tranlation entries
-        translation_entries = (
-            list(filter(lambda entry: entry[0] and entry[1], translation_entries))
-            if translation_entries
-            else []
-        )
+        for entry in list(translation_entries):
+            if not entry[0] or not entry[1]:
+                translation_entries.remove(entry)
+
+        # # Remove empty tranlation entries
+        # translation_entries = (
+        #     list(filter(lambda entry: entry[0] and entry[1], translation_entries))
+        #     if translation_entries
+        #     else []
+        # )
 
         translations = create_translations_from_entries(translation_entries)
 

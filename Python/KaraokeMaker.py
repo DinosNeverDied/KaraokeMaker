@@ -22,6 +22,8 @@ class KaraokerMaker:
 
     def __init__(self):
 
+        Stopwatch.Start()
+
         # Setup pygame
         pygame.init()
         pygame.mixer.init()
@@ -41,10 +43,14 @@ class KaraokerMaker:
 
         self.keys_down = []
 
+        Stopwatch.Info("INFOTIME: started")
+
         # Load verses
         self.verses = load_verses_from_json(
             path.join(self.project_directory, "Verses.json"), False, self.config
         )
+
+        Stopwatch.Info("INFOTIME: loaded verses")
 
         self.last_tone = None
         self.is_f_key_down = False
@@ -61,6 +67,8 @@ class KaraokerMaker:
 
         # Reset origin state
         self.reset()
+
+        Stopwatch.Info("INFOTIME: resetted")
 
         # Start pygame loop
         self.running = True
@@ -165,6 +173,9 @@ class KaraokerMaker:
         # Create verse displays
         self.displays: list[VerseDisplay] = []
         for index, verse in enumerate(self.verses):
+            if index < self.config.starting_verse_index:
+                continue
+
             display = VerseDisplay(
                 self.screen,
                 self.config,

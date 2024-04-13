@@ -1,7 +1,7 @@
 [
     {
         "source": "https://kantopia.wordpress.com/2014/12/14/hunter-x-hunter-2011-departure-lyrics-translation/",
-        "kanji": "大地を踏みしめて 君は目覚めていく",
+        "kanji": "\u5927\u5730\u3092\u8e0f\u307f\u3057\u3081\u3066 \u541b\u306f\u76ee\u899a\u3081\u3066\u3044\u304f",
         "japanese": "Daichi wo fumishimete kimi wa mezameteiku",
         "english": "Awaken as you plant your foot on the ground",
         "translations": [
@@ -28,7 +28,7 @@
         ]
     },
     {
-        "kanji": "天使の微笑みで 連れ出して!",
+        "kanji": "\u5929\u4f7f\u306e\u5fae\u7b11\u307f\u3067 \u9023\u308c\u51fa\u3057\u3066!",
         "japanese": "Tenshi no hohoemi de tsuredashite!",
         "english": "Head out with the smile of an Angel!",
         "translations": [
@@ -55,9 +55,9 @@
         ]
     },
     {
-        "kanji": "孤独でも 一人じゃないさ",
+        "kanji": "\u5b64\u72ec\u3067\u3082 \u4e00\u4eba\u3058\u3083\u306a\u3044\u3055",
         "japanese": "Kodoku demo hitori janai sa",
-        "english": "Even when alone, you are not one person right?",
+        "english": "Even alone, you are not one person right?",
         "translations": [
             [
                 "Kodoku",
@@ -82,7 +82,7 @@
         ]
     },
     {
-        "kanji": "生まれてきたことに 必ず意味がある",
+        "kanji": "\u751f\u307e\u308c\u3066\u304d\u305f\u3053\u3068\u306b \u5fc5\u305a\u610f\u5473\u304c\u3042\u308b",
         "japanese": "Umaretekita koto ni kanarazu imi ga aru",
         "english": "The matter of having been born has surely meaning",
         "translations": [
@@ -105,42 +105,141 @@
         ]
     },
     {
-        "english": "You can smile again"
+        "english": "You can smile again",
+        "translations": []
     },
     {
-        "kanji": "太陽浴びて",
+        "kanji": "\u592a\u967d\u6d74\u3073\u3066",
         "japanese": "Taiyou abite",
-        "english": "Bask in the sunlight"
+        "english": "Bask in the sunlight",
+        "translations": [
+            {
+                "japanese": "Taiyou",
+                "english": "sunlight"
+            },
+            {
+                "japanese": "abite",
+                "english": "bask"
+            }
+        ]
     },
     {
-        "english": "You can fly away"
+        "english": "You can fly away",
+        "translations": []
     },
     {
-        "kanji": "世界は君の 輝きを待ってる",
+        "kanji": "\u4e16\u754c\u306f\u541b\u306e \u8f1d\u304d\u3092\u5f85\u3063\u3066\u308b",
         "japanese": "Sekai wa kimi no kagayaki wo matteru",
-        "english": "The world awaits your brilliance"
+        "english": "The world awaits your brilliance",
+        "translations": [
+            {
+                "japanese": "Sekai",
+                "english": "The world"
+            },
+            {
+                "japanese": "kimi",
+                "english": "your"
+            },
+            {
+                "japanese": "kagayaki",
+                "english": "brilliance"
+            },
+            {
+                "japanese": "matteru",
+                "english": "awaits"
+            }
+        ]
     },
     {
-        "kanji": "大地を踏みしめて 君は目覚めていく",
+        "kanji": "\u5927\u5730\u3092\u8e0f\u307f\u3057\u3081\u3066 \u541b\u306f\u76ee\u899a\u3081\u3066\u3044\u304f",
         "japanese": "Daichi wo fumishimete kimi wa mezameteiku",
-        "english": "Awaken as you plant your foot forward,"
+        "english": "Awaken as you step firmly on ground",
+        "translations": [
+            {
+                "japanese": "Daichi",
+                "english": "on ground"
+            },
+            {
+                "japanese": "fumishimete",
+                "english": "step firmly"
+            },
+            {
+                "japanese": "kimi",
+                "english": "you"
+            },
+            {
+                "japanese": "mezameteiku",
+                "english": "Awaken"
+            }
+        ]
     },
     {
-        "kanji": "天使の微笑みで 連れ出して!",
+        "kanji": "\u5929\u4f7f\u306e\u5fae\u7b11\u307f\u3067 \u9023\u308c\u51fa\u3057\u3066!",
         "japanese": "Tenshi no hohoemi de tsuredashite!",
-        "english": "Head out with the smile of an Angel!"
+        "english": "Head out with the smile of an Angel!",
+        "translations": [
+            {
+                "japanese": "Tenshi",
+                "english": "an angel"
+            },
+            {
+                "japanese": "no",
+                "english": "of"
+            },
+            {
+                "japanese": "hohoemi",
+                "english": "the smile"
+            },
+            {
+                "japanese": "de",
+                "english": "with"
+            },
+            {
+                "japanese": "tsuredashite",
+                "english": "Head out"
+            }
+        ]
     },
     {
-        "english": "You can smile!"
+        "english": "You can smile!",
+        "translations": []
     },
     {
-        "kanji": "”始まり”はいつでも遅くないさ",
+        "kanji": "\u201d\u59cb\u307e\u308a\u201d\u306f\u3044\u3064\u3067\u3082\u9045\u304f\u306a\u3044\u3055",
         "japanese": "Hajimari wa itsudemo osokunai sa",
-        "english": "It is never too late to begin"
+        "english": "For starting, it is never too late",
+        "translations": [
+            {
+                "japanese": "Hajimari",
+                "english": "starting"
+            },
+            {
+                "japanese": "itsudemo",
+                "english": "never"
+            },
+            {
+                "japanese": "osokunai",
+                "english": "late"
+            },
+            {
+                "japanese": "sa",
+                "english": "too"
+            }
+        ]
     },
     {
-        "kanji": "何度でも立ち上がれ!",
+        "kanji": "\u4f55\u5ea6\u3067\u3082\u7acb\u3061\u4e0a\u304c\u308c!",
         "japanese": "Nandodemo tachiagare!",
-        "english": "Try again and again!"
+        "english": "Stand up again and again!",
+        "translations": [
+            {
+                "japanese": "Nandodemo",
+                "english": "again and again"
+            },
+            {
+                "japanese": "tachiagare",
+                "english": "Stand up"
+            }
+        ]
     }
 ]
