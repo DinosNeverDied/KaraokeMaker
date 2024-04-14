@@ -4,7 +4,6 @@ from Helper import *
 from Helper import *
 from ColorHelper import *
 from Japanese.RomajiSplitter import *
-from Gui.color_by_word import color_by_word
 from Helper import *
 from logging import *
 
@@ -95,12 +94,6 @@ class EnglishJapaneseTranslation:
         elif color != None:
             self.color = color
             self.color_type = ColorType.OverrideColor
-        elif color := color_by_word.get(self.japanese.lower()):
-            if isinstance(color, list):
-                color = color[0]
-            # self.color = normalize_color(color)
-            self.color = color
-            self.color_type = ColorType.ColorByWord
         else:
             # warn(
             #     f"No color found for: {self.japanese.lower()} - Check color_by_word.by"
