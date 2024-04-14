@@ -2,198 +2,186 @@
     {
         "japanese": "Zankoku na tenshi no you ni",
         "english": "Like a cruel angle",
-        "translations": {
-            "Zankoku": "cruel",
-            "na": "",
-            "tenshi": "angle",
-            "no": "",
-            "you ni": "Like"
-        }
+        "translations": [
+            ["Zankoku", "cruel"],
+            ["tenshi", "angle"],
+            ["you ni", "Like"]
+        ]
     },
     {
         "japanese": "Shonen yo, shinwa ni nare",
         "english": "Oh young boy, become a legend!",
-        "translations": {
-            "Shonen": "young boy",
-            "yo,": "Oh",
-            "shinwa": "legend",
-            "ni": "",
-            "nare": "become"
-        }
+        "translations": [
+            ["Shonen", "young boy"],
+            ["yo", "Oh"],
+            ["shinwa", "legend"],
+            ["ni", ""],
+            ["nare", "become"]
+        ]
     },
     {
         "japanese": "Aoi kaze ga ima",
         "english": "A blue wind is now",
-        "translations": {
-            "Aoi": "blue",
-            "kaze": "wind",
-            "ga": "",
-            "ima": "now"
-        }
+        "translations": [
+            ["Aoi", "blue"],
+            ["kaze", "wind"],
+            ["ima", "now"]
+        ]
     },
     {
-        "japanese": "mune no doa wo tataitemo",
+        "japanese": "Mune no doa wo tataitemo",
         "english": "knocking at the door of the heart",
-        "translations": {
-            "Mune": "the heart",
-            "no": "of",
-            "doa": "the door",
-            "wo": "",
-            "tataitemo": "knocking at"
-        }
+        "translations": [
+            ["Mune", "the heart"],
+            ["no", "of"],
+            ["doa", "the door"],
+            ["tataitemo", "knocking at"]
+        ]
     },
     {
         "japanese": "Watashi dake wo tada mitsumete",
         "english": "Only look at nothing but me",
-        "translations": {
-            "Watashi": "me",
-            "dake": "Only",
-            "wo": "",
-            "tada": "nothing but",
-            "mitsumete": "look at"
-        }
+        "translations": [
+            ["Watashi", "me"],
+            ["dake", "Only"],
+            ["tada", "nothing but"],
+            ["mitsumete", "look at"]
+        ]
     },
     {
-        "japanese": "Hohoendereu anata",
+        "japanese": "Hohoenderu anata",
         "english": "You smile",
-        "translations": {
-            "Hohoenderu": "smile",
-            "anata": "you"
-        }
+        "translations": [
+            ["Hohoenderu", "smile"],
+            ["anata", "you"]
+        ]
     },
     {
         "japanese": "Sotto fureru mono",
         "english": "Something gently touching",
-        "translations": {
-            "Sotto": "gently",
-            "fureru": "touching",
-            "mono": "Something"
-        }
+        "translations": [
+            ["Sotto", "gently"],
+            ["fureru", "touching"],
+            ["mono", "Something"]
+        ]
     },
     {
         "japanese": "Motomeru koto ni muchuu de",
         "english": "Obsessed with the act of seeking",
-        "translations": {
-            "Motomeru": "seeking",
-            "koto": "the act of",
-            "ni": "with",
-            "muchuu": "Obsessed",
-            "de": ""
-        }
+        "translations": [
+            ["Motomeru", "seeking"],
+            ["koto", "the act of"],
+            ["ni", "with"],
+            ["muchuu", "Obsessed"],
+            ["de", ""]
+        ]
     },
     {
         "japanese": "Unmei sae mada shiranai itaikena hitomi",
         "english": "Your helpless eyes even don't know your fate yet",
-        "translations": {
-            "Unmei": "fate",
-            "sae": "even",
-            "mada": "yet",
-            "shiranai": "don't know",
-            "itaikena": "helpless",
-            "hitomi": "eyes"
-        }
+        "translations": [
+            ["Unmei", "fate"],
+            ["sae", "even"],
+            ["mada", "yet"],
+            ["shiranai", "don't know"],
+            ["itaikena", "helpless"],
+            ["hitomi", "eyes"]
+        ]
     },
     {
         "japanese": "Dakedo itsuka kizuku desh\u014d",
         "english": "But someday you will propably notice",
-        "translations": {
-            "Dakedo": "But",
-            "itsuka": "someday",
-            "kizuku": "notice",
-            "desh\u014d": "propably"
-        }
+        "translations": [
+            ["Dakedo", "But"],
+            ["itsuka", "someday"],
+            ["kizuku", "notice"],
+            ["desh\u014d", "propably"]
+        ]
     },
     {
         "japanese": "Sono senaka ni wa",
         "english": "On that back,",
-        "translations": {
-            "Sono": "that",
-            "senaka": "back",
-            "ni": "On",
-            "wa": ""
-        }
+        "translations": [
+            ["Sono", "that"],
+            ["senaka", "back"],
+            ["ni", "On"]
+        ]
     },
     {
         "japanese": "Haruka mirai mezasu tame no",
         "english": "to aim for a far future,",
-        "translations": {
-            "Haruka": "far",
-            "mirai": "future",
-            "mezasu": "to aim",
-            "tame": "for",
-            "no": ""
-        }
+        "translations": [
+            ["Haruka", "far"],
+            ["mirai", "future"],
+            ["mezasu", "to aim"],
+            ["tame", "for"],
+            ["no", ""]
+        ]
     },
     {
         "japanese": "Hane ga aru koto...",
         "english": "there are feathers",
-        "translations": {
-            "Hane": "feathers",
-            "ga": "",
-            "aru koto": "there are"
-        }
+        "translations": [
+            ["Hane", "feathers"],
+            ["aru koto", "there are"]
+        ]
     },
     {
         "japanese": "Zankoku na tenshi no te-ze",
         "english": "The cruel angle's thesis",
-        "translations": {
-            "Zankoku": "cruel",
-            "na": "",
-            "tenshi": "angle's",
-            "no": "",
-            "te-ze": "thesis"
-        }
+        "translations": [
+            ["Zankoku", "cruel"],
+            ["tenshi", "angle's"],
+            ["teze", "thesis"]
+        ]
     },
     {
         "japanese": "Madobe kara yagate tobitatsu",
         "english": "soon takes flight through the window",
-        "translations": {
-            "Madobe": "the window",
-            "kara": "through",
-            "yagate": "soon",
-            "tobitatsu": "takes flight"
-        }
+        "translations": [
+            ["Madobe", "the window"],
+            ["kara", "through"],
+            ["yagate", "soon"],
+            ["tobitatsu", "takes flight"]
+        ]
     },
     {
         "japanese": "Hotobashiru atsui patosu de",
         "english": "With bursting hot pathos",
-        "translations": {
-            "Hotobashiru": "bursting",
-            "atsui": "hot",
-            "patosu": "pathos",
-            "de": ""
-        }
+        "translations": [
+            ["Hotobashiru", "bursting"],
+            ["atsui", "hot"],
+            ["patosu", "pathos"]
+        ]
     },
     {
         "japanese": "Omoide wo uragiru nara",
         "english": "If you betray your memories",
-        "translations": {
-            "Omoide": "memories",
-            "wo": "",
-            "uragiru": "betray",
-            "nara": "If"
-        }
+        "translations": [
+            ["Omoide", "memories"],
+            ["uragiru", "betray"],
+            ["nara", "If"]
+        ]
     },
     {
         "japanese": "Kono sora wo daite kagayaku",
         "english": "Embrace this sky and shine",
-        "translations": {
-            "Kono": "this",
-            "sora": "sky",
-            "wo": "",
-            "daite": "Embrace",
-            "kagayaku": "shine"
-        }
+        "translations": [
+            ["Kono", "this"],
+            ["sora", "sky"],
+            ["wo", ""],
+            ["daite", "Embrace"],
+            ["kagayaku", "shine"]
+        ]
     },
     {
         "japanese": "Shonen yo, shinwa ni nare",
         "english": "Oh young boy, become a legend!",
-        "translations": {
-            "Shonen": "young boy",
-            "yo,": "Oh",
-            "shinwa": "a legend",
-            "ni": "",
-            "nare": "become"
-        }
+        "translations": [
+            ["Shonen", "young boy"],
+            ["yo", "Oh"],
+            ["shinwa", "a legend"],
+            ["nare", "become"]
+        ]
     }
 ]
