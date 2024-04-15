@@ -183,27 +183,23 @@ class VerseDisplay(SurfaceObject):
             * self.config.window_width
             / self.max_width_using_default_font
         )
+
         # Japanese font size
         self.font_size = min(self.config.max_unhighlighted_font_size, int(scale * 50))
-        self.font_size_highlight = int(
-            self.font_size * self.config.font_size_highlight_multiplier
-        )
+
         # English font size
         self.font_size_english = int(
             self.font_size * self.config.font_size_english_multiplier
-        )
-        self.font_size_highlight_english = int(
-            self.font_size_english * self.config.font_size_highlight_multiplier
         )
 
         # Create fonts
         self.font_japanese = Font(self.config.font_path, self.font_size)
         self.font_english = Font(self.config.font_path, self.font_size_english)
         self.highlight_font_japanese = Font(
-            self.config.highlight_font_path, self.font_size_highlight
+            self.config.highlight_font_path, self.font_size
         )
         self.highlight_font_english = Font(
-            self.config.highlight_font_path, self.font_size_highlight_english
+            self.config.highlight_font_path, self.font_size_english
         )
 
         self.space_distance_romaji = (

@@ -62,12 +62,14 @@ class TextDisplay(SurfaceObject):
                 (width - big_rect.width) / 2.0,
                 (height - big_rect.height) / 1.6,
             )
+            self.scale = (1.2, 1.2)
         else:
-            # Render the fold normal
+            # Render the font normal
             surface = self.font.render(self.text, True, color)
 
             rect = surface.get_rect()
             (width, height) = (rect.width, rect.height)
+            self.scale = (1, 1)
 
         return DrawingIntent((width, height), (x, y), surface)
 

@@ -22,6 +22,7 @@ class SurfaceObject:
     ):
         self.parent_surface = parent_surface  # The surface to draw on
         self.size = (surface_width, surface_height)
+        self.scale = (1, 1)
         self.width = surface_width
         self.height = surface_height
         self.name = name if name else str(type(self))
@@ -122,9 +123,13 @@ class SurfaceObject:
                 self.surface, sum(position, sum(self.offset, self.another_offset))
             )
 
-    def blit(self, surface, position=(0, 0)):
+    def blit(self, surface: Surface, position=(0, 0)):
         """Transfer a surface on this surface."""
-        self.surface.blit(surface, position)
+        size = surface.get_size()
+        scaledSurface = pygame.transform.scale(
+            surface, (size[0] * self.scale[0], size[1] * self.scale[0])
+        )
+        self.surface.blit(scaledSurface, position)
 
     def clear(self):
         self.surface.fill(Transparent)
