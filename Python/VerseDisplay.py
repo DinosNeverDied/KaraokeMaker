@@ -383,9 +383,16 @@ class VerseDisplay(SurfaceObject):
 
             # Draw - at verse start
             if isinstance(request, VerseStartRequest):
-                color = self.japanese_text_displays[0].color
+                color = (
+                    self.japanese_text_displays[0]
+                    if len(self.japanese_text_displays) > 0
+                    else self.english_text_displays[0]
+                ).color
                 self.verse_start_display.draw_text(
-                    False, color, self.fill_portion_starting_dash
+                    False,
+                    color,
+                    self.config.default_unhandled_color,
+                    self.fill_portion_starting_dash,
                 )
                 self.verse_start_display.draw_on_parent((center_x, 0))
 
@@ -410,7 +417,10 @@ class VerseDisplay(SurfaceObject):
                 # Get display and draw
                 display: TextDisplay = self.japanese_text_displays[syllable_index]
                 display.draw_text(
-                    is_highlighted, request.translation.color, fill_portion
+                    is_highlighted,
+                    request.translation.color,
+                    self.config.default_unhandled_color,
+                    fill_portion,
                 )
                 display.draw_on_parent((center_x, 0))
 
@@ -444,9 +454,7 @@ class VerseDisplay(SurfaceObject):
                     time_delta_to_verse_start, (-dash_fill_time, 0), (0, 1), 0, 1
                 )
                 info(
-                    str2(time_delta_to_verse_start),
-                    ":",
-                    str2(self.fill_portion_starting_dash),
+                    f"{str2(time_delta_to_verse_start)}:{str2(self.fill_portion_starting_dash)}"
                 )
                 self.request_draw()
 
@@ -464,8 +472,10 @@ class VerseDisplay(SurfaceObject):
 
         center_x = self.half_width - self.english_width / 2
 
-        # Iterate all english words indices
+        # Iterate all english words indices and draw the word
         for index in range(self.verse.english_word_count):
+
+            alwaysHighlight = False
 
             if self.japanese_is_missing:
                 translation = None
@@ -484,15 +494,24 @@ class VerseDisplay(SurfaceObject):
                     info("Highlighting missmatch!")
                 is_index_highlighted = highlighted1 or highlighted2
 
+                if translation:
+                    firstSyllableIndex = translation.japanese_syllable_indices[0]
+                    lastSyllableIndex = translation.japanese_syllable_indices[-1]
+                    if firstSyllableIndex <= self.syllable_index < lastSyllableIndex:
+                        alwaysHighlight = True
+
             # Draw english word
             display: TextDisplay = self.english_text_displays[index]
+            color = (
+                translation.color
+                if translation
+                else self.config.default_unhandled_color
+            )
             display.draw_text(
-                self.is_syllable_highlighted and is_index_highlighted,
-                (
-                    translation.color
-                    if translation
-                    else self.config.default_unhandled_color
-                ),
+                alwaysHighlight
+                or (self.is_syllable_highlighted and is_index_highlighted),
+                color,
+                self.config.default_unhandled_color,
             )
             display.draw_on_parent((center_x, 0))
 

@@ -34,7 +34,7 @@ class EnglishJapaneseTranslation:
     ):
         """Indexes can be given as int or list[int] in case automatic extraction can be ambigious or not lead to expected results."""
 
-        self.color_type: ColorType = ColorType.Undefined
+        self.color_type: ColorType = None
         """ Based on what is this world colorized? """
 
         self.japanese_punctuated = japanese_punctuated
@@ -91,19 +91,11 @@ class EnglishJapaneseTranslation:
         elif self.english == "":
             self.color = Gray
             self.color_type = ColorType.EmptyTranslation
-        elif color != None:
+        elif color:
             self.color = color
             self.color_type = ColorType.OverrideColor
         else:
-            # warn(
-            #     f"No color found for: {self.japanese.lower()} - Check color_by_word.by"
-            # )
-            # self.color = self.config.default_color # No config available here!
-            self.color = Gray
-            self.color_type = ColorType.Undefined
-
-        # if self.color == (152, 237, 152):
-        #     info("JO")
+            assert False
 
         self.term = None
 

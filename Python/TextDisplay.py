@@ -47,9 +47,7 @@ class TextDisplay(SurfaceObject):
         self.print_debug_output = False
         self.print_debug_output = True
 
-    def get_the_drawing_intent(
-        self, is_highlighted: bool, color=White
-    ) -> DrawingIntent:
+    def get_the_drawing_intent(self, is_highlighted: bool, color=Gray) -> DrawingIntent:
         """Pretends to draw a text at the specified position. Returns the size of the non-highlighted font."""
 
         (x, y) = (0, 0)
@@ -74,12 +72,17 @@ class TextDisplay(SurfaceObject):
         return DrawingIntent((width, height), (x, y), surface)
 
     def draw_text(
-        self, highlighted: bool, color: Color, fill_portion: float = 1
+        self,
+        highlighted: bool,
+        color: Color,
+        unfill_color: Color,
+        fill_portion: float = 1,
     ) -> Rect:
         """Draws a text at the specified position with the text as much colorized as fill_portion specifies it.
         Returns the size (of the non-highlighted font)."""
 
         self.color = color
+        assert type(color) != Color
 
         highlighting_changes = self.highlighted != highlighted
         fill_portion_changes = self.fill_portion != fill_portion
@@ -117,6 +120,8 @@ class TextDisplay(SurfaceObject):
         self.fill_portion = fill_portion
         self.color = color
 
+        assert type(color) != Color
+
         # Redraw only if parameter changes
         if highlighting_changes or fill_portion_changes or color_changes:
             self.clear()
@@ -134,8 +139,8 @@ class TextDisplay(SurfaceObject):
             self.blit(intent.surface, (x + outline, y - outline))
             self.blit(intent.surface, (x - outline, y + outline))
 
-            # If text is filled completely (>= 1), then use color, else use white
-            fill_color = self.color if fill_portion >= 1 else White
+            # Use fill color if text is filled completely (>= 1)
+            fill_color = self.color if fill_portion >= 1 else unfill_color
             intent = self.get_the_drawing_intent(highlighted, fill_color)
             self.blit(intent.surface, intent.offset)
 
