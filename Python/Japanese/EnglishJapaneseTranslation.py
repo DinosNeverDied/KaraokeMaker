@@ -171,6 +171,7 @@ def find_substring_indices(items, sub_items):
         if items[index : index + len(sub_items)] == sub_items:
             end = index + len(sub_items) - 1
             indices.extend(range(index, end + 1))
+            indices.extend(range(index, end + 1))
 
         index += 1
 

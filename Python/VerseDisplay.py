@@ -382,12 +382,12 @@ class VerseDisplay(SurfaceObject):
         for request in self.requests:
 
             # Draw - at verse start
-            if isinstance(request, VerseStartRequest):
-                color = (
-                    self.japanese_text_displays[0]
-                    if len(self.japanese_text_displays) > 0
-                    else self.english_text_displays[0]
-                ).color
+            if (
+                isinstance(request, VerseStartRequest)
+                and len(self.japanese_text_displays) > 0
+            ):
+                color = self.japanese_text_displays[0].color
+
                 self.verse_start_display.draw_text(
                     False,
                     color,

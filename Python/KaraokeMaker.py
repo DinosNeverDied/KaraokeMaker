@@ -240,12 +240,15 @@ class KaraokerMaker:
             )
             self.button_save_timestamps = add_button(
                 "Save timestamps",
-                lambda: self.timestamps.save(self.timestamp_path),
+                lambda: self.save_timestamps(),
             )
             self.button_speed = add_button("Speed (1x)", self.change_speed)
             self.button_speed = add_button("Show ui", self.change_ui_visibility)
 
         bring_pygame_window_to_foreground()
+
+    def save_timestamps(self):
+        self.timestamps.save(self.timestamp_path)
 
     def play_or_pause(self):
         if self.button_play.text == "Play":
@@ -495,6 +498,12 @@ class KaraokerMaker:
                 self.forward_or_rewind_music(-2)
             if key == K_RIGHT:
                 self.forward_or_rewind_music(2)
+
+            if key == K_r:
+                self.reset()
+
+            if key == K_s:
+                self.save_timestamps()
 
             if key == K_f:
                 self.is_f_key_down = True
