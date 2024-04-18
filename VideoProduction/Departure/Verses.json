@@ -1,9 +1,9 @@
 [
     {
         "source": "https://kantopia.wordpress.com/2014/12/14/hunter-x-hunter-2011-departure-lyrics-translation/",
-        "kanji": "\u5927\u5730\u3092\u8e0f\u307f\u3057\u3081\u3066 \u541b\u306f\u76ee\u899a\u3081\u3066\u3044\u304f",
-        "japanese": "Daichi wo fumi shimete kimi wa mezamete iku",
-        "english": "Awaken as you step firmly on the ground",
+        "kanji": "\u5927\u5730\u3092\u8e0f\u307f\u3057\u3081\u3066",
+        "japanese": "Daichi wo fumi shimete",
+        "english": "Step firmly on the ground",
         "translations": [
             [
                 "Daichi",
@@ -19,40 +19,49 @@
             ],
             [
                 "shimete",
-                "firmly",
-                "shimeru = close, shimete = Adjektiv von closed"
-            ],
+                "firmly"
+            ]
+        ],
+        "notes": "shimeru = close, shimete = te-form, also das Adjektiv von shimeru"
+
+    },
+    {
+        "kanji": "\u541b\u306f\u76ee\u899a\u3081\u3066\u3044\u304f",
+        "japanese": "Kimi wa mezamete iku",
+        "english": "You awaken and proceed",
+        "translations": [
             [
-                "kimi",
+                "Kimi",
                 "you"
             ],
             [
-                "mezameteiku",
-                "Awaken",
-                "mezameru = to wake up"
+                "mezamete",
+                "awaken"
             ],
             [
                 "iku",
                 "proceed"
             ]
-        ]
+        ],
+        "notes": "mezameru = to wake up"
     },
     {
         "kanji": "\u5929\u4f7f\u306e\u5fae\u7b11\u307f\u3067 \u9023\u308c\u51fa\u3057\u3066!",
-        "japanese": "Tenshi no hohoemi de tsuredashite!",
-        "english": "Head out with the smile of an Angel!",
+        "japanese": "Tenshi no hohoemi de tsuredashite !",
+        "english": "With an angle 's smile , lead me !",
         "translations": [
             [
                 "Tenshi",
-                "an angel"
+                "an angel",
+                [1, 2]
             ],
             [
                 "no",
-                "of"
+                "'s"
             ],
             [
                 "hohoemi",
-                "the smile"
+                "smile"
             ],
             [
                 "de",
@@ -60,14 +69,15 @@
             ],
             [
                 "tsuredashite",
-                "Head out"
+                "lead me"
             ]
-        ]
+        ],
+        "notes": "'Tsuredashite' combines 'tsure', meaning 'to lead' or 'to take along,' and 'dashite' (出して), which is the te-form of the verb 'dasu' (出す), meaning 'to take out' or 'to bring out.' So, 'tsuredashite' can be translated as 'take out' or 'bring out,' but it carries the connotation of leading someone out or taking someone along with you."
     },
     {
         "kanji": "\u5b64\u72ec\u3067\u3082 \u4e00\u4eba\u3058\u3083\u306a\u3044\u3055",
         "japanese": "Kodoku demo hitori janai sa",
-        "english": "Even alone, you are not one person right?",
+        "english": "Even alone , you are not one person , right ?",
         "translations": [
             [
                 "Kodoku",
@@ -92,26 +102,39 @@
         ]
     },
     {
-        "kanji": "\u751f\u307e\u308c\u3066\u304d\u305f\u3053\u3068\u306b \u5fc5\u305a\u610f\u5473\u304c\u3042\u308b",
-        "japanese": "Umaretekita koto ni kanarazu imi ga aru",
-        "english": "The matter of having been born has surely meaning",
+        "kanji": "\u5fc5\u305a\u610f\u5473\u304c\u3042\u308b",
+        "japanese": "Umarete kita koto ni",
+        "english": "The matter of being born and arrived",
         "translations": [
             [
-                "Umaretekita",
-                "having been born"
+                "Umarete",
+                "being born"
+            ],
+            [
+                "kita",
+                "arrived"
             ],
             [
                 "koto",
                 "The matter of"
-            ],
+            ]
+        ],
+        "notes": "umareru = to be born; kimasu = come/arrive"
+    },
+    {
+        "kanji": "\u5fc5\u305a\u610f\u5473\u304c\u3042\u308b",
+        "japanese": "kanarazu imi ga aru",
+        "english": "certainly has meaning",
+        "translations": [
             [
                 "kanarazu",
-                "surely"
+                "certainly"
             ],
             [
                 "imi",
                 "meaning"
-            ]
+            ],
+            [ "aru", "has"]
         ]
     },
     {
@@ -149,42 +172,86 @@
         ]
     },
     {
-        "kanji": "\u5927\u5730\u3092\u8e0f\u307f\u3057\u3081\u3066 \u541b\u306f\u76ee\u899a\u3081\u3066\u3044\u304f",
-        "japanese": "Daichi wo fumishimete kimi wa mezameteiku",
-        "english": "Awaken as you step firmly on ground",
+        "kanji": "\u5927\u5730\u3092\u8e0f\u307f\u3057\u3081\u3066",
+        "japanese": "Daichi wo fumi shimete",
+        "english": "Step firmly on the ground",
         "translations": [
-            [ "Daichi", "on ground"],
-            [ "fumishimete", "step firmly"],
-            [ "kimi", "you"],
-            [ "mezameteiku", "Awaken"]
+            [
+                "Daichi",
+                "the ground"
+            ],
+            [
+                "wo",
+                "on"
+            ],
+            [
+                "fumi",
+                "step"
+            ],
+            [
+                "shimete",
+                "firmly"
+            ]
+        ]
+    },
+    {
+        "kanji": "\u541b\u306f\u76ee\u899a\u3081\u3066\u3044\u304f",
+        "japanese": "Kimi wa mezamete iku",
+        "english": "You awaken and proceed",
+        "translations": [
+            [
+                "Kimi",
+                "you"
+            ],
+            [
+                "mezamete",
+                "awaken"
+            ],
+            [
+                "iku",
+                "proceed"
+            ]
         ]
     },
     {
         "kanji": "\u5929\u4f7f\u306e\u5fae\u7b11\u307f\u3067 \u9023\u308c\u51fa\u3057\u3066!",
-        "japanese": "Tenshi no hohoemi de tsuredashite!",
-        "english": "Head out with the smile of an Angel!",
+        "japanese": "Tenshi no hohoemi de tsuredashite !",
+        "english": "With an angle 's smile , lead me !",
         "translations": [
-            [ "Tenshi", "an angel"],
-            [ "no", "of"],
-            [ "hohoemi", "the smile"],
-            [ "de", "with"],
-            [ "tsuredashite", "Head out"]
+            [
+                "Tenshi",
+                "an angel",
+                [1, 2]
+            ],
+            [
+                "no",
+                "'s"
+            ],
+            [
+                "hohoemi",
+                "smile"
+            ],
+            [
+                "de",
+                "with"
+            ],
+            [
+                "tsuredashite",
+                "lead me"
+            ]
         ]
-    },
-    {
-        "english": "You can smile!",
-        "translations": []
     },
     {
         "kanji": "\u201d\u59cb\u307e\u308a\u201d\u306f\u3044\u3064\u3067\u3082\u9045\u304f\u306a\u3044\u3055",
         "japanese": "Hajimari wa itsudemo osokunai sa",
-        "english": "For starting, it is never too late",
+        "english": "Not too late for starting anytime",
         "translations": [
             [ "Hajimari", "starting"],
-            [ "itsudemo", "never"],
-            [ "osokunai", "late"],
+            [ "itsudemo", "anytime"],
+            [ "osokunai", "Not late", [0, 2]],
             [ "sa", "too"]
-        ]
+        ],
+        "": "itsu = when, demo = any/every"
     },
     {
         "kanji": "\u4f55\u5ea6\u3067\u3082\u7acb\u3061\u4e0a\u304c\u308c!",
@@ -193,6 +260,7 @@
         "translations": [
             [ "Nandodemo", "again and again"],
             [ "tachiagare", "Stand up"]
-        ]
+        ],
+        "notes": "tatsu = to stand, agare = to rise"
     }
 ]

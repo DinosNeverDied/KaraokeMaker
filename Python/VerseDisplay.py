@@ -515,8 +515,8 @@ class VerseDisplay(SurfaceObject):
             # When japanese is missing, the fill portion specifies the length of the english words.
             # So we can use fill portion here.
             if self.japanese_is_missing:
-                englishWasHighlighted = self.syllable_index >= index
-                isHighlighted = self.syllable_index == index
+                englishWasHighlighted = self.syllable_index >= index - 1
+                isHighlighted = self.syllable_index == index - 1
 
                 if isHighlighted:
                     fill_portion = self.fill_portion

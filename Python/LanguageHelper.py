@@ -64,7 +64,6 @@ def generate_ai_translations(
 
     # Skip particles
     romaji_words = [word for word in romaji_words if word not in particles]
-    # english_words = remove_nonletters(self.english).split()
     # english_words = [lemmatizer.lemmatize(word) for word in english_words]
 
     # Skip stopwords

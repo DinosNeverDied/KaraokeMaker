@@ -83,7 +83,7 @@ class KaraokeTimestamps:
         }
         with open(file_name, "w") as json_file:
             json.dump(data, json_file, indent=4)  # Set indent to format with 4 spaces
-        info("Saved timestamps to", file_name)
+        info(f"Saved timestamps to {file_name}")
 
     def time_exceeds_start_timestamp(self, current_time):
         for tone in self.tones:

@@ -36,7 +36,6 @@ class BilingualVerse:
         )
         self.japanese_syllable_count = len(self.japanese_syllables)
 
-        # self.remove_nonletters(word) for word in romaji.split(' ')]
         self.terms: list[JapaneseTerm] = [
             JapaneseTerm(translation) for translation in translations
         ]
@@ -44,7 +43,9 @@ class BilingualVerse:
         self.japanese_words: list[str] = sum((term.words for term in self.terms), [])
 
         splits = english.split(" ")
-        self.english_words: list[str] = [remove_nonletters(split) for split in splits]
+        self.english_words: list[str] = [
+            remove_nonletters(split, ["'"]) for split in splits
+        ]
         self.english_word_count = len(self.english_words)
         self.japanese_word_count = len(self.japanese_words)
 
