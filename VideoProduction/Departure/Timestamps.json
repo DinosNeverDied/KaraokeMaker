@@ -1,1037 +1,1037 @@
 {
     "tones": [
         {
-            "start": 6.027,
-            "end": 6.194,
+            "start": 6.103,
+            "end": 6.271,
             "verse_index": 0,
             "syllable_index": 0,
             "syllable": "Da"
         },
         {
-            "start": 6.328,
-            "end": 6.425,
+            "start": 6.3309999999999995,
+            "end": 6.4399999999999995,
             "verse_index": 0,
             "syllable_index": 1,
             "syllable": "i"
         },
         {
-            "start": 6.497,
-            "end": 6.567,
+            "start": 6.501,
+            "end": 6.609,
             "verse_index": 0,
             "syllable_index": 2,
             "syllable": "chi"
         },
         {
-            "start": 6.663,
-            "end": 6.734,
+            "start": 6.635,
+            "end": 6.741,
             "verse_index": 0,
             "syllable_index": 3,
             "syllable": "wo"
         },
         {
-            "start": 6.7940000000000005,
-            "end": 7.03,
+            "start": 6.802,
+            "end": 7.04,
             "verse_index": 0,
             "syllable_index": 4,
             "syllable": "fu"
         },
         {
-            "start": 7.125,
-            "end": 7.219,
+            "start": 7.136,
+            "end": 7.243,
             "verse_index": 0,
             "syllable_index": 5,
             "syllable": "mi"
         },
         {
-            "start": 7.292,
-            "end": 7.596,
+            "start": 7.304,
+            "end": 7.603,
             "verse_index": 0,
             "syllable_index": 6,
             "syllable": "shi"
         },
         {
-            "start": 7.667,
-            "end": 8.008000000000001,
+            "start": 7.713,
+            "end": 7.942,
             "verse_index": 0,
             "syllable_index": 7,
             "syllable": "me"
         },
         {
-            "start": 8.106,
-            "end": 8.747,
+            "start": 8.075,
+            "end": 8.707,
             "verse_index": 0,
             "syllable_index": 8,
             "syllable": "te"
         },
         {
-            "start": 9.016,
-            "end": 9.147,
+            "start": 9.042,
+            "end": 9.148,
             "verse_index": 0,
             "syllable_index": 9,
             "syllable": "ki"
         },
         {
-            "start": 9.22,
-            "end": 9.352,
+            "start": 9.208,
+            "end": 9.349,
             "verse_index": 0,
             "syllable_index": 10,
             "syllable": "mi"
         },
         {
-            "start": 9.459,
-            "end": 9.52,
+            "start": 9.41,
+            "end": 9.481,
             "verse_index": 0,
             "syllable_index": 11,
             "syllable": "wa"
         },
         {
-            "start": 9.615,
-            "end": 9.724,
+            "start": 9.577,
+            "end": 9.673,
             "verse_index": 0,
             "syllable_index": 12,
             "syllable": "me"
         },
         {
-            "start": 9.785,
-            "end": 10.058,
+            "start": 9.744,
+            "end": 10.044,
             "verse_index": 0,
             "syllable_index": 13,
             "syllable": "za"
         },
         {
-            "start": 10.154,
-            "end": 10.252,
+            "start": 10.143,
+            "end": 10.25,
             "verse_index": 0,
             "syllable_index": 14,
             "syllable": "me"
         },
         {
-            "start": 10.324,
-            "end": 10.662,
+            "start": 10.309000000000001,
+            "end": 10.582,
             "verse_index": 0,
             "syllable_index": 15,
             "syllable": "te"
         },
         {
-            "start": 10.733,
-            "end": 11.002,
+            "start": 10.677,
+            "end": 10.979,
             "verse_index": 0,
             "syllable_index": 16,
             "syllable": "i"
         },
         {
-            "start": 11.1,
-            "end": 11.642,
+            "start": 11.087,
+            "end": 11.722999999999999,
             "verse_index": 0,
             "syllable_index": 17,
             "syllable": "ku"
         },
         {
-            "start": 11.982000000000001,
-            "end": 12.286,
+            "start": 11.987,
+            "end": 12.327,
             "verse_index": 1,
             "syllable_index": 0,
             "syllable": "Ten"
         },
         {
-            "start": 12.383000000000001,
-            "end": 12.553,
+            "start": 12.388,
+            "end": 12.556000000000001,
             "verse_index": 1,
             "syllable_index": 1,
             "syllable": "shi"
         },
         {
-            "start": 12.651,
-            "end": 12.76,
+            "start": 12.697,
+            "end": 12.792,
             "verse_index": 1,
             "syllable_index": 2,
             "syllable": "no"
         },
         {
-            "start": 12.856,
-            "end": 13.135,
+            "start": 12.862,
+            "end": 12.922,
             "verse_index": 1,
             "syllable_index": 3,
             "syllable": "ho"
         },
         {
-            "start": 13.232000000000001,
-            "end": 13.328,
+            "start": 12.995000000000001,
+            "end": 13.191,
             "verse_index": 1,
             "syllable_index": 4,
             "syllable": "ho"
         },
         {
-            "start": 13.437000000000001,
-            "end": 13.739,
+            "start": 13.264,
+            "end": 13.67,
             "verse_index": 1,
             "syllable_index": 5,
             "syllable": "e"
         },
         {
-            "start": 13.8,
-            "end": 14.037,
+            "start": 13.768,
+            "end": 14.033,
             "verse_index": 1,
             "syllable_index": 6,
             "syllable": "mi"
         },
         {
-            "start": 14.134,
-            "end": 14.678,
+            "start": 14.141,
+            "end": 14.711,
             "verse_index": 1,
             "syllable_index": 7,
             "syllable": "de"
         },
         {
-            "start": 14.979000000000001,
-            "end": 15.245000000000001,
+            "start": 15.011000000000001,
+            "end": 15.31,
             "verse_index": 1,
             "syllable_index": 8,
             "syllable": "tsu"
         },
         {
-            "start": 15.414,
-            "end": 15.621,
+            "start": 15.441,
+            "end": 15.676,
             "verse_index": 1,
             "syllable_index": 9,
             "syllable": "re"
         },
         {
-            "start": 15.791,
-            "end": 16.263,
+            "start": 15.847,
+            "end": 16.279,
             "verse_index": 1,
             "syllable_index": 10,
             "syllable": "da"
         },
         {
-            "start": 16.396,
-            "end": 16.808,
+            "start": 16.411,
+            "end": 16.817,
             "verse_index": 1,
             "syllable_index": 11,
             "syllable": "shi"
         },
         {
-            "start": 16.905,
-            "end": 20.107,
+            "start": 16.915,
+            "end": 20.701,
             "verse_index": 1,
             "syllable_index": 12,
             "syllable": "te"
         },
         {
-            "start": 24.705000000000002,
-            "end": 25.007,
+            "start": 24.706,
+            "end": 25.038,
             "verse_index": 2,
             "syllable_index": 0,
             "syllable": "Ko"
         },
         {
-            "start": 25.139,
-            "end": 25.283,
+            "start": 25.144000000000002,
+            "end": 25.279,
             "verse_index": 2,
             "syllable_index": 1,
             "syllable": "do"
         },
         {
-            "start": 25.38,
-            "end": 25.646,
+            "start": 25.314,
+            "end": 25.648,
             "verse_index": 2,
             "syllable_index": 2,
             "syllable": "ku"
         },
         {
-            "start": 25.781,
-            "end": 26.060000000000002,
+            "start": 25.71,
+            "end": 26.007,
             "verse_index": 2,
             "syllable_index": 3,
             "syllable": "de"
         },
         {
-            "start": 26.158,
-            "end": 26.669,
+            "start": 26.113,
+            "end": 26.783,
             "verse_index": 2,
             "syllable_index": 4,
             "syllable": "mo"
         },
         {
-            "start": 27.011,
-            "end": 27.279,
+            "start": 26.942,
+            "end": 27.251,
             "verse_index": 2,
             "syllable_index": 5,
             "syllable": "hi"
         },
         {
-            "start": 27.377,
-            "end": 27.619,
+            "start": 27.349,
+            "end": 27.649,
             "verse_index": 2,
             "syllable_index": 6,
             "syllable": "to"
         },
         {
-            "start": 27.789,
-            "end": 28.056,
+            "start": 27.744,
+            "end": 28.052,
             "verse_index": 2,
             "syllable_index": 7,
             "syllable": "ri"
         },
         {
-            "start": 28.165,
-            "end": 28.299,
+            "start": 28.147000000000002,
+            "end": 28.315,
             "verse_index": 2,
             "syllable_index": 8,
             "syllable": "ja"
         },
         {
-            "start": 28.396,
-            "end": 28.696,
+            "start": 28.386,
+            "end": 28.747,
             "verse_index": 2,
             "syllable_index": 9,
             "syllable": "na"
         },
         {
-            "start": 28.768,
-            "end": 28.997,
+            "start": 28.782,
+            "end": 29.044,
             "verse_index": 2,
             "syllable_index": 10,
             "syllable": "i"
         },
         {
-            "start": 29.167,
-            "end": 30.492,
+            "start": 29.151,
+            "end": 30.283,
             "verse_index": 2,
             "syllable_index": 11,
             "syllable": "sa"
         },
         {
-            "start": 30.761,
-            "end": 30.894000000000002,
+            "start": 30.711000000000002,
+            "end": 30.881,
             "verse_index": 3,
             "syllable_index": 0,
             "syllable": "U"
         },
         {
-            "start": 31.002,
-            "end": 31.1,
+            "start": 30.979,
+            "end": 31.113,
             "verse_index": 3,
             "syllable_index": 1,
             "syllable": "ma"
         },
         {
-            "start": 31.209,
-            "end": 31.305,
+            "start": 31.149,
+            "end": 31.219,
             "verse_index": 3,
             "syllable_index": 2,
             "syllable": "re"
         },
         {
-            "start": 31.376,
-            "end": 31.704,
+            "start": 31.279,
+            "end": 31.650000000000002,
             "verse_index": 3,
             "syllable_index": 3,
             "syllable": "te"
         },
         {
-            "start": 31.813000000000002,
-            "end": 31.911,
+            "start": 31.748,
+            "end": 31.857,
             "verse_index": 3,
             "syllable_index": 4,
             "syllable": "ki"
         },
         {
-            "start": 31.983,
-            "end": 32.081,
+            "start": 31.919,
+            "end": 32.027,
             "verse_index": 3,
             "syllable_index": 5,
             "syllable": "ta"
         },
         {
-            "start": 32.154,
-            "end": 32.42,
+            "start": 32.088,
+            "end": 32.387,
             "verse_index": 3,
             "syllable_index": 6,
             "syllable": "ko"
         },
         {
-            "start": 32.515,
-            "end": 32.623,
+            "start": 32.46,
+            "end": 32.591,
             "verse_index": 3,
             "syllable_index": 7,
             "syllable": "to"
         },
         {
-            "start": 32.721000000000004,
-            "end": 33.358000000000004,
+            "start": 32.662,
+            "end": 33.397000000000006,
             "verse_index": 3,
             "syllable_index": 8,
             "syllable": "ni"
         },
         {
-            "start": 33.794000000000004,
-            "end": 33.902,
+            "start": 33.732,
+            "end": 33.867000000000004,
             "verse_index": 3,
             "syllable_index": 9,
             "syllable": "ka"
         },
         {
-            "start": 33.964,
-            "end": 34.098,
+            "start": 33.939,
+            "end": 34.037,
             "verse_index": 3,
             "syllable_index": 10,
             "syllable": "na"
         },
         {
-            "start": 34.209,
-            "end": 34.267,
+            "start": 34.11,
+            "end": 34.208,
             "verse_index": 3,
             "syllable_index": 11,
             "syllable": "ra"
         },
         {
-            "start": 34.377,
-            "end": 34.572,
+            "start": 34.243,
+            "end": 34.673,
             "verse_index": 3,
             "syllable_index": 12,
             "syllable": "zu"
         },
         {
-            "start": 34.778,
-            "end": 34.887,
+            "start": 34.781000000000006,
+            "end": 34.842,
             "verse_index": 3,
             "syllable_index": 13,
             "syllable": "i"
         },
         {
-            "start": 34.986000000000004,
-            "end": 35.083,
+            "start": 34.914,
+            "end": 35.012,
             "verse_index": 3,
             "syllable_index": 14,
             "syllable": "mi"
         },
         {
-            "start": 35.156,
-            "end": 35.364,
+            "start": 35.085,
+            "end": 35.347,
             "verse_index": 3,
             "syllable_index": 15,
             "syllable": "ga"
         },
         {
-            "start": 35.498,
-            "end": 35.596000000000004,
+            "start": 35.477000000000004,
+            "end": 35.774,
             "verse_index": 3,
             "syllable_index": 16,
             "syllable": "a"
         },
         {
-            "start": 35.668,
-            "end": 35.9,
+            "start": 35.809,
+            "end": 36.219,
             "verse_index": 3,
             "syllable_index": 17,
             "syllable": "ru"
         },
         {
-            "start": 36.034,
-            "end": 36.271,
+            "start": 36.245000000000005,
+            "end": 36.524,
             "verse_index": 4,
             "syllable_index": 0,
             "syllable": ""
         },
         {
-            "start": 36.403,
-            "end": 36.645,
+            "start": 36.548,
+            "end": 36.822,
             "verse_index": 4,
             "syllable_index": 1,
             "syllable": ""
         },
         {
-            "start": 36.814,
-            "end": 37.787,
+            "start": 36.882000000000005,
+            "end": 37.849000000000004,
             "verse_index": 4,
             "syllable_index": 2,
             "syllable": ""
         },
         {
-            "start": 37.932,
-            "end": 39.583,
+            "start": 37.955,
+            "end": 39.489,
             "verse_index": 4,
             "syllable_index": 3,
             "syllable": ""
         },
         {
-            "start": 39.754,
-            "end": 40.019,
+            "start": 39.624,
+            "end": 40.064,
             "verse_index": 5,
             "syllable_index": 0,
             "syllable": "Ta"
         },
         {
-            "start": 40.165,
-            "end": 40.298,
+            "start": 40.160000000000004,
+            "end": 40.256,
             "verse_index": 5,
             "syllable_index": 1,
             "syllable": "i"
         },
         {
-            "start": 40.396,
-            "end": 40.665,
+            "start": 40.327,
+            "end": 40.661,
             "verse_index": 5,
             "syllable_index": 2,
             "syllable": "y\u014d"
         },
         {
-            "start": 40.738,
-            "end": 40.871,
+            "start": 40.794000000000004,
+            "end": 40.891,
             "verse_index": 5,
             "syllable_index": 3,
             "syllable": "a"
         },
         {
-            "start": 40.977000000000004,
-            "end": 41.039,
+            "start": 40.963,
+            "end": 41.058,
             "verse_index": 5,
             "syllable_index": 4,
             "syllable": "bi"
         },
         {
-            "start": 41.135,
-            "end": 41.817,
+            "start": 41.13,
+            "end": 41.828,
             "verse_index": 5,
             "syllable_index": 5,
             "syllable": "te"
         },
         {
-            "start": 42.06,
-            "end": 42.328,
+            "start": 42.034,
+            "end": 42.309,
             "verse_index": 6,
             "syllable_index": 0,
             "syllable": ""
         },
         {
-            "start": 42.425000000000004,
-            "end": 42.668,
+            "start": 42.443,
+            "end": 42.705,
             "verse_index": 6,
             "syllable_index": 1,
             "syllable": ""
         },
         {
-            "start": 42.836,
-            "end": 43.78,
+            "start": 42.874,
+            "end": 43.806,
             "verse_index": 6,
             "syllable_index": 2,
             "syllable": ""
         },
         {
-            "start": 43.913000000000004,
-            "end": 45.503,
+            "start": 43.939,
+            "end": 45.448,
             "verse_index": 6,
             "syllable_index": 3,
             "syllable": ""
         },
         {
-            "start": 45.772,
-            "end": 45.881,
+            "start": 45.789,
+            "end": 45.886,
             "verse_index": 7,
             "syllable_index": 0,
             "syllable": "Se"
         },
         {
-            "start": 45.979,
-            "end": 46.088,
+            "start": 45.958,
+            "end": 46.056,
             "verse_index": 7,
             "syllable_index": 1,
             "syllable": "ka"
         },
         {
-            "start": 46.15,
-            "end": 46.258,
+            "start": 46.153,
+            "end": 46.223,
             "verse_index": 7,
             "syllable_index": 2,
             "syllable": "i"
         },
         {
             "start": 46.32,
-            "end": 46.626,
+            "end": 46.656,
             "verse_index": 7,
             "syllable_index": 3,
             "syllable": "wa"
         },
         {
-            "start": 46.76,
-            "end": 46.868,
+            "start": 46.765,
+            "end": 46.827,
             "verse_index": 7,
             "syllable_index": 4,
             "syllable": "ki"
         },
         {
-            "start": 46.967,
-            "end": 47.065,
+            "start": 46.934,
+            "end": 46.995,
             "verse_index": 7,
             "syllable_index": 5,
             "syllable": "mi"
         },
         {
-            "start": 47.138,
-            "end": 47.405,
+            "start": 47.102000000000004,
+            "end": 47.465,
             "verse_index": 7,
             "syllable_index": 6,
             "syllable": "no"
         },
         {
-            "start": 47.513,
-            "end": 47.647,
+            "start": 47.538000000000004,
+            "end": 47.599000000000004,
             "verse_index": 7,
             "syllable_index": 7,
             "syllable": "ka"
         },
         {
-            "start": 47.708,
-            "end": 47.816,
+            "start": 47.671,
+            "end": 47.807,
             "verse_index": 7,
             "syllable_index": 8,
             "syllable": "ga"
         },
         {
-            "start": 47.877,
-            "end": 48.08,
+            "start": 47.878,
+            "end": 48.143,
             "verse_index": 7,
             "syllable_index": 9,
             "syllable": "ya"
         },
         {
-            "start": 48.178000000000004,
-            "end": 48.287,
+            "start": 48.213,
+            "end": 48.38,
             "verse_index": 7,
             "syllable_index": 10,
             "syllable": "ki"
         },
         {
-            "start": 48.386,
-            "end": 48.494,
+            "start": 48.405,
+            "end": 48.511,
             "verse_index": 7,
             "syllable_index": 11,
             "syllable": "wo"
         },
         {
-            "start": 48.556000000000004,
-            "end": 48.861000000000004,
+            "start": 48.544000000000004,
+            "end": 48.848,
             "verse_index": 7,
             "syllable_index": 12,
             "syllable": "ma"
         },
         {
-            "start": 48.97,
-            "end": 49.068,
+            "start": 48.946,
+            "end": 49.041000000000004,
             "verse_index": 7,
             "syllable_index": 13,
             "syllable": "tte"
         },
         {
-            "start": 49.166000000000004,
-            "end": 49.239000000000004,
+            "start": 49.112,
+            "end": 50.581,
             "verse_index": 7,
             "syllable_index": 14,
             "syllable": "ru"
         },
         {
-            "start": 49.300000000000004,
-            "end": 51.134,
+            "start": 51.050000000000004,
+            "end": 51.253,
             "verse_index": 8,
             "syllable_index": 0,
             "syllable": "Da"
         },
         {
-            "start": 51.231,
-            "end": 51.376,
+            "start": 51.314,
+            "end": 51.419000000000004,
             "verse_index": 8,
             "syllable_index": 1,
             "syllable": "i"
         },
         {
-            "start": 51.402,
-            "end": 51.536,
+            "start": 51.480000000000004,
+            "end": 51.588,
             "verse_index": 8,
             "syllable_index": 2,
             "syllable": "chi"
         },
         {
-            "start": 51.572,
-            "end": 51.707,
+            "start": 51.65,
+            "end": 51.723,
             "verse_index": 8,
             "syllable_index": 3,
             "syllable": "wo"
         },
         {
-            "start": 51.78,
-            "end": 52.044000000000004,
+            "start": 51.782000000000004,
+            "end": 52.085,
             "verse_index": 8,
             "syllable_index": 4,
             "syllable": "fu"
         },
         {
-            "start": 52.152,
-            "end": 52.49,
+            "start": 52.156,
+            "end": 52.255,
             "verse_index": 8,
             "syllable_index": 5,
             "syllable": "mi"
         },
         {
-            "start": 52.588,
-            "end": 52.759,
+            "start": 52.29,
+            "end": 52.623,
             "verse_index": 8,
             "syllable_index": 6,
             "syllable": "shi"
         },
         {
-            "start": 52.82,
-            "end": 53.064,
+            "start": 52.695,
+            "end": 52.956,
             "verse_index": 8,
             "syllable_index": 7,
             "syllable": "me"
         },
         {
-            "start": 53.136,
-            "end": 53.78,
+            "start": 53.091,
+            "end": 53.822,
             "verse_index": 8,
             "syllable_index": 8,
             "syllable": "te"
         },
         {
-            "start": 53.976,
-            "end": 54.109,
+            "start": 54.059,
+            "end": 54.157000000000004,
             "verse_index": 8,
             "syllable_index": 9,
             "syllable": "ki"
         },
         {
-            "start": 54.182,
-            "end": 54.316,
+            "start": 54.227000000000004,
+            "end": 54.323,
             "verse_index": 8,
             "syllable_index": 10,
             "syllable": "mi"
         },
         {
-            "start": 54.388,
-            "end": 54.486000000000004,
+            "start": 54.394,
+            "end": 54.489000000000004,
             "verse_index": 8,
             "syllable_index": 11,
             "syllable": "wa"
         },
         {
-            "start": 54.556000000000004,
-            "end": 54.69,
+            "start": 54.56,
+            "end": 54.657000000000004,
             "verse_index": 8,
             "syllable_index": 12,
             "syllable": "me"
         },
         {
-            "start": 54.751,
-            "end": 54.991,
+            "start": 54.730000000000004,
+            "end": 55.032000000000004,
             "verse_index": 8,
             "syllable_index": 13,
             "syllable": "za"
         },
         {
-            "start": 55.088,
-            "end": 55.223,
+            "start": 55.128,
+            "end": 55.199,
             "verse_index": 8,
             "syllable_index": 14,
             "syllable": "me"
         },
         {
-            "start": 55.295,
-            "end": 55.632,
+            "start": 55.294000000000004,
+            "end": 55.566,
             "verse_index": 8,
             "syllable_index": 15,
             "syllable": "te"
         },
         {
-            "start": 55.729,
-            "end": 55.972,
+            "start": 55.661,
+            "end": 55.966,
             "verse_index": 8,
             "syllable_index": 16,
             "syllable": "i"
         },
         {
-            "start": 56.07,
-            "end": 56.748000000000005,
+            "start": 56.064,
+            "end": 56.848,
             "verse_index": 8,
             "syllable_index": 17,
             "syllable": "ku"
         },
         {
-            "start": 56.980000000000004,
-            "end": 57.26,
+            "start": 57.017,
+            "end": 57.282000000000004,
             "verse_index": 9,
             "syllable_index": 0,
             "syllable": "Ten"
         },
         {
-            "start": 57.358000000000004,
-            "end": 57.529,
+            "start": 57.379,
+            "end": 57.545,
             "verse_index": 9,
             "syllable_index": 1,
             "syllable": "shi"
         },
         {
-            "start": 57.627,
-            "end": 57.734,
+            "start": 57.616,
+            "end": 57.746,
             "verse_index": 9,
             "syllable_index": 2,
             "syllable": "no"
         },
         {
-            "start": 57.832,
-            "end": 58.075,
+            "start": 57.816,
+            "end": 58.084,
             "verse_index": 9,
             "syllable_index": 3,
             "syllable": "ho"
         },
         {
-            "start": 58.173,
-            "end": 58.271,
+            "start": 58.146,
+            "end": 58.349000000000004,
             "verse_index": 9,
             "syllable_index": 4,
             "syllable": "ho"
         },
         {
-            "start": 58.344,
-            "end": 58.612,
+            "start": 58.42,
+            "end": 58.685,
             "verse_index": 9,
             "syllable_index": 5,
             "syllable": "e"
         },
         {
-            "start": 58.746,
-            "end": 59.06,
+            "start": 58.757,
+            "end": 59.022,
             "verse_index": 9,
             "syllable_index": 6,
             "syllable": "mi"
         },
         {
-            "start": 59.122,
-            "end": 59.759,
+            "start": 59.119,
+            "end": 59.729,
             "verse_index": 9,
             "syllable_index": 7,
             "syllable": "de"
         },
         {
-            "start": 60.003,
-            "end": 60.235,
+            "start": 59.923,
+            "end": 60.197,
             "verse_index": 9,
             "syllable_index": 8,
             "syllable": "tsu"
         },
         {
-            "start": 60.369,
-            "end": 60.611000000000004,
+            "start": 60.295,
+            "end": 60.665,
             "verse_index": 9,
             "syllable_index": 9,
             "syllable": "re"
         },
         {
-            "start": 60.78,
-            "end": 61.183,
+            "start": 60.761,
+            "end": 61.227000000000004,
             "verse_index": 9,
             "syllable_index": 10,
             "syllable": "da"
         },
         {
-            "start": 61.318,
-            "end": 61.730000000000004,
+            "start": 61.335,
+            "end": 61.641,
             "verse_index": 9,
             "syllable_index": 11,
             "syllable": "shi"
         },
         {
-            "start": 61.864000000000004,
-            "end": 62.169000000000004,
+            "start": 61.773,
+            "end": 62.369,
             "verse_index": 9,
             "syllable_index": 12,
             "syllable": "te"
         },
         {
-            "start": 62.244,
-            "end": 62.548,
+            "start": 62.443,
+            "end": 62.673,
             "verse_index": 10,
             "syllable_index": 0,
             "syllable": ""
         },
         {
-            "start": 62.681000000000004,
-            "end": 62.983000000000004,
+            "start": 62.744,
+            "end": 62.97,
             "verse_index": 10,
             "syllable_index": 1,
             "syllable": ""
         },
         {
-            "start": 63.054,
-            "end": 63.283,
+            "start": 63.076,
+            "end": 63.373000000000005,
             "verse_index": 10,
             "syllable_index": 2,
             "syllable": ""
         },
         {
-            "start": 63.453,
-            "end": 63.588,
+            "start": 63.543,
+            "end": 63.604,
             "verse_index": 11,
             "syllable_index": 0,
             "syllable": "Ha"
         },
         {
-            "start": 63.694,
-            "end": 63.756,
+            "start": 63.712,
+            "end": 63.774,
             "verse_index": 11,
             "syllable_index": 1,
             "syllable": "ji"
         },
         {
-            "start": 63.853,
-            "end": 64.132,
+            "start": 63.846000000000004,
+            "end": 64.108,
             "verse_index": 11,
             "syllable_index": 2,
             "syllable": "ma"
         },
         {
-            "start": 64.194,
-            "end": 64.302,
+            "start": 64.178,
+            "end": 64.30799999999999,
             "verse_index": 11,
             "syllable_index": 3,
             "syllable": "ri"
         },
         {
-            "start": 64.397,
-            "end": 64.70100000000001,
+            "start": 64.343,
+            "end": 64.642,
             "verse_index": 11,
             "syllable_index": 4,
             "syllable": "wa"
         },
         {
-            "start": 64.81,
-            "end": 65.042,
+            "start": 64.773,
+            "end": 65.071,
             "verse_index": 11,
             "syllable_index": 5,
             "syllable": "i"
         },
         {
-            "start": 65.177,
-            "end": 65.456,
+            "start": 65.142,
+            "end": 65.40899999999999,
             "verse_index": 11,
             "syllable_index": 6,
             "syllable": "tsu"
         },
         {
-            "start": 65.59,
-            "end": 65.894,
+            "start": 65.578,
+            "end": 65.84,
             "verse_index": 11,
             "syllable_index": 7,
             "syllable": "de"
         },
         {
-            "start": 65.992,
-            "end": 66.259,
+            "start": 65.982,
+            "end": 66.212,
             "verse_index": 11,
             "syllable_index": 8,
             "syllable": "mo"
         },
         {
-            "start": 66.368,
-            "end": 66.6,
+            "start": 66.34700000000001,
+            "end": 66.549,
             "verse_index": 11,
             "syllable_index": 9,
             "syllable": "o"
         },
         {
-            "start": 66.77,
-            "end": 66.978,
+            "start": 66.718,
+            "end": 66.944,
             "verse_index": 11,
             "syllable_index": 10,
             "syllable": "so"
         },
         {
-            "start": 67.148,
-            "end": 67.245,
+            "start": 67.11,
+            "end": 67.253,
             "verse_index": 11,
             "syllable_index": 11,
             "syllable": "ku"
         },
         {
-            "start": 67.352,
-            "end": 67.619,
+            "start": 67.315,
+            "end": 67.614,
             "verse_index": 11,
             "syllable_index": 12,
             "syllable": "na"
         },
         {
-            "start": 67.717,
-            "end": 68.025,
+            "start": 67.72200000000001,
+            "end": 68.05600000000001,
             "verse_index": 11,
             "syllable_index": 13,
             "syllable": "i"
         },
         {
-            "start": 68.098,
-            "end": 69.593,
+            "start": 68.15100000000001,
+            "end": 69.551,
             "verse_index": 11,
             "syllable_index": 14,
             "syllable": "sa"
         },
         {
-            "start": 69.789,
-            "end": 70.13,
+            "start": 69.792,
+            "end": 70.191,
             "verse_index": 12,
             "syllable_index": 0,
             "syllable": "Nan"
         },
         {
-            "start": 70.24,
-            "end": 70.642,
+            "start": 70.297,
+            "end": 70.694,
             "verse_index": 12,
             "syllable_index": 1,
             "syllable": "do"
         },
         {
-            "start": 70.741,
-            "end": 71.054,
+            "start": 70.793,
+            "end": 71.034,
             "verse_index": 12,
             "syllable_index": 2,
             "syllable": "de"
         },
         {
-            "start": 71.116,
-            "end": 71.491,
+            "start": 71.131,
+            "end": 71.535,
             "verse_index": 12,
             "syllable_index": 3,
             "syllable": "mo"
         },
         {
-            "start": 71.58800000000001,
-            "end": 71.79,
+            "start": 71.667,
+            "end": 71.801,
             "verse_index": 12,
             "syllable_index": 4,
             "syllable": "ta"
         },
         {
-            "start": 71.886,
-            "end": 71.95700000000001,
+            "start": 71.874,
+            "end": 71.97,
             "verse_index": 12,
             "syllable_index": 5,
             "syllable": "chi"
         },
         {
-            "start": 72.053,
-            "end": 72.294,
+            "start": 72.042,
+            "end": 72.378,
             "verse_index": 12,
             "syllable_index": 6,
             "syllable": "a"
         },
         {
-            "start": 72.428,
-            "end": 72.526,
+            "start": 72.43900000000001,
+            "end": 72.546,
             "verse_index": 12,
             "syllable_index": 7,
             "syllable": "ga"
         },
         {
-            "start": 72.634,
-            "end": 75.977,
+            "start": 72.642,
+            "end": 75.81700000000001,
             "verse_index": 12,
             "syllable_index": 8,
             "syllable": "re"

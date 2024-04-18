@@ -243,7 +243,9 @@ class KaraokerMaker:
                 lambda: self.save_timestamps(),
             )
             self.button_speed = add_button("Speed (1x)", self.change_speed)
-            self.button_speed = add_button("Show ui", self.change_ui_visibility)
+            self.button_speed = add_button(
+                "Show ui (rightclick)", self.change_ui_visibility
+            )
 
         bring_pygame_window_to_foreground()
 
@@ -317,7 +319,7 @@ class KaraokerMaker:
 
     def update_volume(self):
         """Updates the pygame sound volume with the config sound settings."""
-        music.set_volume(self.config.volume if self.config.sound_enabled else 0)
+        music.set_volume(self.config.audio_volume if self.config.sound_enabled else 0)
 
     def check_for_config_change(self):
         """Checks if the change timestamp of the config.json changed, e.g. when self.config.save() was called."""
@@ -334,7 +336,7 @@ class KaraokerMaker:
         self.set_size_and_background()
         for display in self.displays:
             display.update_config(self.config)
-        music.set_volume(self.config.volume if self.config.sound_enabled else 0)
+        music.set_volume(self.config.audio_volume if self.config.sound_enabled else 0)
 
     @property
     def audio_time(self):

@@ -24,7 +24,7 @@ class Config:
         self.distance_between_lines_multiplier: float = 1.1
         self.lyrics_drawing_height_portion: float = 0.7
         self.sound_enabled: bool = True
-        self.volume: float = 0.5
+        self.audio_volume: float = 1.0
         self.audio_path: str = "The Cruel Angel's Thesis.mp3"
         self.current_project_folder: str = "CruelsAngleThesis"
         self.window_width: int = 1920
