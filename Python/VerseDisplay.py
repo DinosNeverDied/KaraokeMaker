@@ -36,7 +36,7 @@ class VerseDisplay(SurfaceObject):
         self.config: Config = config
 
         self.verse: BilingualVerse = verse
-        self.timestamps: [] = timestamps
+        self.timestamps: KaraokeTimestamps = timestamps
 
         self.default_font = pygame.font.Font(
             self.config.font_path, 50
@@ -44,6 +44,8 @@ class VerseDisplay(SurfaceObject):
         self.default_font_size = self.default_font.get_height()
 
         self.verse_index = verse_index  # -1 means no verse visible
+        """ The index of this verse in the whole song. """
+
         self.syllable_index = -1  # -1 means no syllable is highlighted
         """ The index of the current syllable. Means japanese syllable by default. If japanese syllables are missing, english must be used. """
 
@@ -58,7 +60,7 @@ class VerseDisplay(SurfaceObject):
         """ Fill portion of current japanese syllable. """
 
         self.fill_portion_starting_dash = 0
-
+        """ Fill portion of the dash at verse start. """
         self.highlighted_request_by_index = {}
 
         self.setup()
@@ -388,7 +390,7 @@ class VerseDisplay(SurfaceObject):
                 isinstance(request, VerseStartRequest)
                 and len(self.japanese_text_displays) > 0
             ):
-                color = self.japanese_text_displays[0].color
+                color = self.japanese_text_displays[0].filled_color
 
                 self.verse_start_display.draw_text(
                     False,
@@ -440,7 +442,7 @@ class VerseDisplay(SurfaceObject):
     def update(self, audio_time):
         super().update()
 
-        # Update fill portion
+        # Update fill portion in replay mode on each update
         if self.config.in_replay_mode:
 
             first_tone_of_verse = self.timestamps.get_tone_where(
@@ -448,16 +450,16 @@ class VerseDisplay(SurfaceObject):
             )
             verse_start_time = first_tone_of_verse.start
 
-            # Set fill portion for starting dash
-            time_delta_to_verse_start = audio_time - verse_start_time
+            timeUntilVerseStarts = audio_time - verse_start_time
             dash_fill_time = 0.75 * self.config.fade_in_time
-            if -dash_fill_time < time_delta_to_verse_start:
+            if -dash_fill_time < timeUntilVerseStarts:
+                # Set fill portion for starting dash
                 self.fill_portion_starting_dash = get_value_on_linear_function_clamped(
-                    time_delta_to_verse_start, (-dash_fill_time, 0), (0, 1), 0, 1
+                    timeUntilVerseStarts, (-dash_fill_time, 0), (0, 1), 0, 1
                 )
-                info(
-                    f"{str2(time_delta_to_verse_start)}:{str2(self.fill_portion_starting_dash)}"
-                )
+                # info(
+                #     f"{str2(timeUntilVerseStarts)}: {str2(self.fill_portion_starting_dash)}"
+                # )
                 self.request_draw()
 
             # Request redraw if fill portion changes
@@ -477,43 +479,58 @@ class VerseDisplay(SurfaceObject):
         # Iterate all english words indices and draw the word
         for index in range(self.verse.english_word_count):
 
-            alwaysHighlight = False
+            fill_portion = 0
+
+            isHighlighted = False
 
             if self.japanese_is_missing:
                 translation = None
                 is_index_highlighted = index == self.syllable_index
             else:
                 translation = self.get_fitting_translation(index)
-                highlighted1 = (
-                    translation is not None
-                    and self.syllable_index in translation.japanese_syllable_indices
-                )
-                highlighted2 = (
+
+                is_index_highlighted = (
                     self.highlighted_translation is not None
                     and self.highlighted_translation == translation
                 )
-                if highlighted1 != highlighted2:
-                    info("Highlighting missmatch!")
-                is_index_highlighted = highlighted1 or highlighted2
 
+                # use Japanese in order to determine highlighting
                 if translation:
-                    firstSyllableIndex = translation.japanese_syllable_indices[0]
-                    lastSyllableIndex = translation.japanese_syllable_indices[-1]
-                    if firstSyllableIndex <= self.syllable_index < lastSyllableIndex:
-                        alwaysHighlight = True
+                    firstIndex = translation.japanese_syllable_indices[0]
+                    lastIndex = translation.japanese_syllable_indices[-1]
+
+                    # Is or was the japanese translation to this english word already highlighted?
+                    japaneseWasHighlighted = firstIndex <= self.syllable_index
+                    isHighlighted = firstIndex <= self.syllable_index < lastIndex
+
+                    if japaneseWasHighlighted:
+                        fill_portion = 1
 
             # Draw english word
             display: TextDisplay = self.english_text_displays[index]
-            color = (
-                translation.color
-                if translation
-                else self.config.default_unhandled_color
+            filled_color = (
+                translation.color if translation else self.config.default_handled_color
             )
+
+            # When japanese is missing, the fill portion specifies the length of the english words.
+            # So we can use fill portion here.
+            if self.japanese_is_missing:
+                englishWasHighlighted = self.syllable_index >= index
+                isHighlighted = self.syllable_index == index
+
+                if isHighlighted:
+                    fill_portion = self.fill_portion
+                elif englishWasHighlighted:
+                    fill_portion = 1
+
+            # if not translation:
+            #     print(f"Missing translation for {self.verse.english_words[index]}")
             display.draw_text(
-                alwaysHighlight
+                isHighlighted
                 or (self.is_syllable_highlighted and is_index_highlighted),
-                color,
+                filled_color,
                 self.config.default_unhandled_color,
+                fill_portion,
             )
             display.draw_on_parent((center_x, 0))
 

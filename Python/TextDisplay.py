@@ -34,7 +34,7 @@ class TextDisplay(SurfaceObject):
         self.rect: Rect = None
         self.text: str = text
         self.font: Font = font
-        self.color: tuple = color
+        self.filled_color: tuple = color
         self.highlighted_font: Font = highlight_font
 
         (self.width, _) = font.size(text)
@@ -75,19 +75,21 @@ class TextDisplay(SurfaceObject):
     def draw_text(
         self,
         highlighted: bool,
-        color: Color,
-        unfill_color: Color,
+        filled_color: Color,
+        unfilled_color: Color,
         fill_portion: float = 1,
     ) -> Rect:
         """Draws a text at the specified position with the text as much colorized as fill_portion specifies it.
         Returns the size (of the non-highlighted font)."""
 
-        self.color = color
-        assert type(color) != Color
+        self.filled_color = filled_color
+        self.unfilled_color = unfilled_color
+
+        assert type(filled_color) != Color
 
         highlighting_changes = self.highlighted != highlighted
         fill_portion_changes = self.fill_portion != fill_portion
-        color_changes = self.color != color
+        color_changes = self.filled_color != filled_color
 
         # Logs progress change and more
         logging_text = ""
@@ -112,16 +114,16 @@ class TextDisplay(SurfaceObject):
         #     logging_text += f"{'◉' if highlighted else '⭘'} "
 
         if color_changes:
-            logging_text += f"| 🎨 {self.color} ➡ {color}"
+            logging_text += f"| 🎨 {self.filled_color} ➡ {filled_color}"
 
         if logging_text:
             info(f"{self.text}: {logging_text}")
 
         self.highlighted = highlighted
         self.fill_portion = fill_portion
-        self.color = color
+        self.filled_color = filled_color
 
-        assert type(color) != Color
+        assert type(filled_color) != Color
 
         # Redraw only if parameter changes
         if highlighting_changes or fill_portion_changes or color_changes:
@@ -140,26 +142,31 @@ class TextDisplay(SurfaceObject):
             self.blit(intent.surface, (x + outline, y - outline))
             self.blit(intent.surface, (x - outline, y + outline))
 
+            isFilledCompletely = fill_portion >= 1
+
+            # Draw first text
             # Use fill color if text is filled completely (>= 1)
-            fill_color = self.color if fill_portion >= 1 else unfill_color
-            intent = self.createDrawingIntent(highlighted, fill_color)
+            color = filled_color if isFilledCompletely else unfilled_color
+            intent = self.createDrawingIntent(highlighted, color)
             self.blit(intent.surface, intent.offset)
 
-            # Assign size
+            # Assign size by using the main intent (which is not cut off)
             (self.width, self.height) = intent.size
 
-            if fill_portion > 0 and fill_portion < 1:
+            if not isFilledCompletely:
+                # Draw second text which. This text be cut off as defined by fill_portion.
                 # Draw fill color (fill from left to right in Karaoke style)
-                intent = self.createDrawingIntent(highlighted, self.color)
+                intent = self.createDrawingIntent(highlighted, filled_color)
                 partial_width = fill_portion * intent.surface.get_width()
                 override_rect = Rect(0, 0, partial_width, intent.surface.get_height())
-                override_surface = intent.surface.subsurface(
-                    override_rect
-                )  # Get partial surface defined by the rect
+                # Get partial surface defined by the rect
+                override_surface = intent.surface.subsurface(override_rect)
 
                 self.blit(override_surface, intent.offset)
 
-            # info("Drawed", self.text, " with color", fill_color, " and fill portion", fill_portion)
+            info(
+                f"Drawed: {self.text} with color {filled_color} and fill portion {fill_portion}"
+            )
 
         return (self.width, self.height)
 

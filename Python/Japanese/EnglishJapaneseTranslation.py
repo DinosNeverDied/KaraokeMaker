@@ -85,8 +85,8 @@ class EnglishJapaneseTranslation:
             self.japanese in particles_connected_to_previous_term
             and previous_translation
         ):
-            self.color = average_color(previous_translation.color, White)
-            # self.color = change_saturation(change_brightness(previous_translation.color, 0.25), -0.25)
+            # Particles will be colorized like the term they belong to
+            self.color = average_color(previous_translation.color, White, 0.7)
             self.color_type = ColorType.Particle
         elif self.english == "":
             self.color = Gray
@@ -95,7 +95,7 @@ class EnglishJapaneseTranslation:
             self.color = color
             self.color_type = ColorType.OverrideColor
         else:
-            assert False
+            raise error("Unhandled case.")
 
         self.term = None
 

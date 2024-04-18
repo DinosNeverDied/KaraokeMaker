@@ -131,7 +131,7 @@ def save_verses_to_json(verses: list[BilingualVerse], filepath: str):
 
 def findColor(english, translations):
     """Find best color by comparing semantic distance from english term to the color palette."""
-    colorByName = Color.getColorsDict()
+    colorByName = Colors.getColorsDict()
 
     similarityByColor = {
         name: WordDistance.get_semantic_similarity(english, name)
@@ -147,7 +147,7 @@ def findColor(english, translations):
         if not any(translation.color == color for translation in translations):
             return color
 
-    return Color.Gray
+    return Colors.Gray
 
 
 def create_translations_from_entries(translation_entries):

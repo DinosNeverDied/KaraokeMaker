@@ -574,7 +574,9 @@ class KaraokerMaker:
         self.verse_index += 1
 
         if self.verse_display:
-            info(f"\nCurrent display = {self.verse_display.verse} ({self.verse_index})")
+            info(
+                f"\nCurrent VerseDisplay: {self.verse_display.verse} (index={self.verse_index})"
+            )
 
     def may_blend_verse_in(self):
         """May blends in the next verse display."""
@@ -589,7 +591,7 @@ class KaraokerMaker:
                 )
                 if tone:
                     if tone != self.last_tone:
-                        info("Next start: ", tone)
+                        info(f"Next start: {tone}")
                         self.last_tone = tone
                     time_to_next_verse = tone.start - self.audio_time
                     # info("time to next verse:", time_to_next_verse)x

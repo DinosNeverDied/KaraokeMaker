@@ -2,8 +2,8 @@
     {
         "source": "https://kantopia.wordpress.com/2014/12/14/hunter-x-hunter-2011-departure-lyrics-translation/",
         "kanji": "\u5927\u5730\u3092\u8e0f\u307f\u3057\u3081\u3066 \u541b\u306f\u76ee\u899a\u3081\u3066\u3044\u304f",
-        "japanese": "Daichi wo fumishimete kimi wa mezameteiku",
-        "english": "Awaken as you plant your foot on the ground",
+        "japanese": "Daichi wo fumi shimete kimi wa mezamete iku",
+        "english": "Awaken as you step firmly on the ground",
         "translations": [
             [
                 "Daichi",
@@ -14,8 +14,13 @@
                 "on"
             ],
             [
-                "fumishimete",
-                "plant your foot"
+                "fumi",
+                "step"
+            ],
+            [
+                "shimete",
+                "firmly",
+                "shimeru = close, shimete = Adjektiv von closed"
             ],
             [
                 "kimi",
@@ -23,7 +28,12 @@
             ],
             [
                 "mezameteiku",
-                "Awaken"
+                "Awaken",
+                "mezameru = to wake up"
+            ],
+            [
+                "iku",
+                "proceed"
             ]
         ]
     },

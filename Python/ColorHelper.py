@@ -43,12 +43,13 @@ def change_brightness(color, delta: float):
     return new_color
 
 
-def average_color(color1, color2):
+def average_color(firstColor, secondColor, firstColorPortion=0.5):
     """Calculate the average color by averaging the R, G, and B components"""
-    avg_r = (color1[0] + color2[0]) // 2
-    avg_g = (color1[1] + color2[1]) // 2
-    avg_b = (color1[2] + color2[2]) // 2
-    return (avg_r, avg_g, avg_b)
+    secondColorPortion = 1 - firstColorPortion
+    r = firstColorPortion * firstColor[0] + secondColorPortion * secondColor[0]
+    g = firstColorPortion * firstColor[1] + secondColorPortion * secondColor[1]
+    b = firstColorPortion * firstColor[2] + secondColorPortion * secondColor[2]
+    return (r, g, b)
 
 
 def get_distanced_color(word, color, color_to_dissociate, min_distance):

@@ -81,7 +81,7 @@ def get_value_on_linear_function_clamped(
     clamp_min: float,
     clamp_max: float,
 ):
-    # Get y value on linear function that is defined by point1 and point2 (maybe with clamping)
+    """Get y value on linear function that is defined by point1 and point2 (maybe with clamping)."""
     y = get_value_on_linear_function(x, point1, point2)
     y = clamp(y, clamp_min, clamp_max)
     return y

@@ -1,5 +1,5 @@
-class Color:
-    """List of all valid translation colors."""
+class Colors:
+    """List of all valid translation colors. Defined as (R, G, B) tuples."""
 
     Green = (50, 220, 50)
     Orange = (220, 140, 20)
@@ -23,10 +23,10 @@ class Color:
         """Gets color names and their RGB values as a dictionary."""
 
         color_data = {}
-        for attr in dir(Color):
-            if not callable(getattr(Color, attr)) and not attr.startswith("__"):
+        for attr in dir(Colors):
+            if not callable(getattr(Colors, attr)) and not attr.startswith("__"):
                 if not attr in ("__doc__", "__module__", "__weakref__"):
-                    color_data[attr] = getattr(Color, attr)
+                    color_data[attr] = getattr(Colors, attr)
 
         return color_data
 
