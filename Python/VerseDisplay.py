@@ -17,6 +17,7 @@ from logging import *
 
 
 class VerseDisplay(SurfaceObject):
+    """Displays a verse in Japanese and in English at once. Colorizes the words when the music progresses."""
 
     def __init__(
         self,
@@ -28,9 +29,6 @@ class VerseDisplay(SurfaceObject):
         timestamps: KaraokeTimestamps = None,
     ):
         super().__init__(screen, config.window_width, 0.4 * config.window_height, name)
-
-        if verse.romaji.startswith("[Saikou"):
-            pass
 
         self.is_syllable_highlighted = False
         """ This bool is true after advance_syllable was called but finish_syllable was not called yet. """
@@ -185,29 +183,35 @@ class VerseDisplay(SurfaceObject):
         )
 
         # Japanese font size
-        self.font_size = min(self.config.max_unhighlighted_font_size, int(scale * 50))
+        self.font_size_japanese = min(
+            self.config.max_unhighlighted_font_size, int(scale * 50)
+        )
 
         # English font size
         self.font_size_english = int(
-            self.font_size * self.config.font_size_english_multiplier
+            self.font_size_japanese * self.config.font_size_english_multiplier
         )
 
         # Create fonts
-        self.font_japanese = Font(self.config.font_path, self.font_size)
+        self.font_japanese = Font(self.config.font_path, self.font_size_japanese)
         self.font_english = Font(self.config.font_path, self.font_size_english)
         self.highlight_font_japanese = Font(
-            self.config.highlight_font_path, self.font_size
+            self.config.highlight_font_path,
+            int(self.font_size_japanese * self.config.font_size_highlight_multiplier),
         )
         self.highlight_font_english = Font(
-            self.config.highlight_font_path, self.font_size_english
+            self.config.highlight_font_path,
+            int(self.font_size_english * self.config.font_size_highlight_multiplier),
         )
 
         self.space_distance_romaji = (
-            self.config.space_distance_japanese_multiplier * self.font_size
+            self.config.space_distance_japanese_multiplier * self.font_size_japanese
         )
+        """ The distance (in pixels?) between to TextDisplays in this verse. """
         self.space_distance_english = (
-            self.config.space_distance_english_multiplier * self.font_size
+            self.config.space_distance_english_multiplier * self.font_size_japanese
         )
+        """ The distance (in pixels?) between to TextDisplays in this verse. """
 
         # Collect syllable requests
         self.requests = []
@@ -275,7 +279,7 @@ class VerseDisplay(SurfaceObject):
         """Measure total english width and create text displays"""
         self.english_text_displays = []
         self.english_width = 0
-        y = self.config.distance_between_lines_multiplier * self.font_size
+        y = self.config.distance_between_lines_multiplier * self.font_size_japanese
         for word in self.verse.english_words:
             # Create translation, create and add word display
             translation = next(
@@ -296,7 +300,9 @@ class VerseDisplay(SurfaceObject):
 
     def get_total_height(self):
         """Gets the total height in pixels of the two fonts and the space inbetween."""
-        return self.font_size * (1 + self.config.distance_between_lines_multiplier)
+        return self.font_size_japanese * (
+            1 + self.config.distance_between_lines_multiplier
+        )
 
     @property
     def japanese_is_missing(self):

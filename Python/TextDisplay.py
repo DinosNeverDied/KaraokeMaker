@@ -47,7 +47,7 @@ class TextDisplay(SurfaceObject):
         self.print_debug_output = False
         self.print_debug_output = True
 
-    def get_the_drawing_intent(self, is_highlighted: bool, color=Gray) -> DrawingIntent:
+    def createDrawingIntent(self, is_highlighted: bool, color=Gray) -> DrawingIntent:
         """Pretends to draw a text at the specified position. Returns the size of the non-highlighted font."""
 
         (x, y) = (0, 0)
@@ -62,7 +62,6 @@ class TextDisplay(SurfaceObject):
                 (width - big_rect.width) / 2.0,
                 (height - big_rect.height) / 1.6,
             )
-            self.scale = (1.2, 1.2)
         else:
             # Render the font normal
             surface = self.font.render(self.text, True, color)
@@ -129,7 +128,7 @@ class TextDisplay(SurfaceObject):
             self.clear()
 
             # Draw outline
-            intent = self.get_the_drawing_intent(highlighted, Black)
+            intent = self.createDrawingIntent(highlighted, Black)
             (x, y) = intent.offset
             outline = 2
             self.blit(intent.surface, (x + outline, y))
@@ -143,7 +142,7 @@ class TextDisplay(SurfaceObject):
 
             # Use fill color if text is filled completely (>= 1)
             fill_color = self.color if fill_portion >= 1 else unfill_color
-            intent = self.get_the_drawing_intent(highlighted, fill_color)
+            intent = self.createDrawingIntent(highlighted, fill_color)
             self.blit(intent.surface, intent.offset)
 
             # Assign size
@@ -151,7 +150,7 @@ class TextDisplay(SurfaceObject):
 
             if fill_portion > 0 and fill_portion < 1:
                 # Draw fill color (fill from left to right in Karaoke style)
-                intent = self.get_the_drawing_intent(highlighted, self.color)
+                intent = self.createDrawingIntent(highlighted, self.color)
                 partial_width = fill_portion * intent.surface.get_width()
                 override_rect = Rect(0, 0, partial_width, intent.surface.get_height())
                 override_surface = intent.surface.subsurface(
