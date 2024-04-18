@@ -126,10 +126,15 @@ class SurfaceObject:
     def blit(self, surface: Surface, position=(0, 0)):
         """Transfer a surface on this surface."""
         size = surface.get_size()
-        scaledSurface = pygame.transform.scale(
-            surface, (size[0] * self.scale[0], size[1] * self.scale[0])
-        )
-        self.surface.blit(scaledSurface, position)
+
+        # Scale the surface
+        if self.scale != (1, 1):
+            newSize = (size[0] * self.scale[0], size[1] * self.scale[0])
+            # TopLeft is the default anchor.
+            surface = pygame.transform.scale(surface, newSize)
+            position = (position[0] - 0.1 * newSize[0], position[1] - 0.1 * newSize[1])
+
+        self.surface.blit(surface, position)
 
     def clear(self):
         self.surface.fill(Transparent)
