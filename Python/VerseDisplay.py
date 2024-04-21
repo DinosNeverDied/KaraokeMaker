@@ -69,6 +69,8 @@ class VerseDisplay(SurfaceObject):
     def get_fitting_translation(self, english_word_index) -> EnglishJapaneseTranslation:
         """Gets the translation in the verse where the english word index matches."""
         for translation in self.verse.translations:
+            if not translation.english_word_indices:
+                warn("ENGLISH WORD INDICES ARE MISSING.")
             if (
                 english_word_index in translation.english_word_indices
                 and translation.japanese_syllable_indices[0] <= self.syllable_index
@@ -445,10 +447,13 @@ class VerseDisplay(SurfaceObject):
         # Update fill portion in replay mode on each update
         if self.config.in_replay_mode:
 
-            first_tone_of_verse = self.timestamps.get_tone_where(
+            # Get tones which is in the associated verse
+            tones_in_verse = self.timestamps.get_tones_where(
                 lambda tone: tone.verse_index == self.verse_index
             )
-            verse_start_time = first_tone_of_verse.start
+
+            verse_start_time = tones_in_verse[0].start
+            verse_end_time = tones_in_verse[-1].end
 
             timeUntilVerseStarts = audio_time - verse_start_time
             dash_fill_time = 0.75 * self.config.fade_in_time
@@ -462,10 +467,16 @@ class VerseDisplay(SurfaceObject):
                 # )
                 self.request_draw()
 
-            # Request redraw if fill portion changes
-            fill_portion = self.timestamps.get_playtime_portion(
-                audio_time, 1 if self.fill_portion > 0 else 0
-            )
+            if audio_time < verse_start_time:
+                fill_portion = 0
+            elif audio_time > verse_end_time:
+                fill_portion = 1
+            else:
+                # Request redraw if fill portion changes
+                fill_portion = self.timestamps.get_fill_portion(
+                    audio_time, 1 if self.fill_portion > 0 else 0
+                )
+
             if self.fill_portion != fill_portion:
                 self.fill_portion = fill_portion
                 self.request_draw()
@@ -476,9 +487,8 @@ class VerseDisplay(SurfaceObject):
 
         center_x = self.half_width - self.english_width / 2
 
-        # Iterate all english words indices and draw the word
-        for index in range(self.verse.english_word_count):
-
+        # Iterate all english words indices and draw the word (word variable is used for debugging)
+        for index, word in enumerate(self.verse.english_words):
             fill_portion = 0
 
             isHighlighted = False
@@ -515,8 +525,8 @@ class VerseDisplay(SurfaceObject):
             # When japanese is missing, the fill portion specifies the length of the english words.
             # So we can use fill portion here.
             if self.japanese_is_missing:
-                englishWasHighlighted = self.syllable_index >= index - 1
-                isHighlighted = self.syllable_index == index - 1
+                englishWasHighlighted = self.syllable_index >= index
+                isHighlighted = self.syllable_index == index
 
                 if isHighlighted:
                     fill_portion = self.fill_portion

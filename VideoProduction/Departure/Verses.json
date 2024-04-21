@@ -2,8 +2,8 @@
     {
         "source": "https://kantopia.wordpress.com/2014/12/14/hunter-x-hunter-2011-departure-lyrics-translation/",
         "kanji": "\u5927\u5730\u3092\u8e0f\u307f\u3057\u3081\u3066",
-        "japanese": "Daichi wo fumi shimete",
-        "english": "Step firmly on the ground",
+        "japanese": "Daichi wo fumi shimete !",
+        "english": "Step firmly on the ground !",
         "translations": [
             [
                 "Daichi",
@@ -244,9 +244,9 @@
     {
         "kanji": "\u201d\u59cb\u307e\u308a\u201d\u306f\u3044\u3064\u3067\u3082\u9045\u304f\u306a\u3044\u3055",
         "japanese": "Hajimari wa itsudemo osokunai sa",
-        "english": "Not too late for starting anytime",
+        "english": "Not too late to start anytime",
         "translations": [
-            [ "Hajimari", "starting"],
+            [ "Hajimari", "to start", [3, 4]],
             [ "itsudemo", "anytime"],
             [ "osokunai", "Not late", [0, 2]],
             [ "sa", "too"]
@@ -258,7 +258,7 @@
         "japanese": "Nandodemo tachiagare!",
         "english": "Stand up again and again!",
         "translations": [
-            [ "Nandodemo", "again and again"],
+            [ "Nandodemo", "again and again", [2, 3, 4]],
             [ "tachiagare", "Stand up"]
         ],
         "notes": "tatsu = to stand, agare = to rise"

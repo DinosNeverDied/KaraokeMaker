@@ -99,14 +99,13 @@ class KaraokeTimestamps:
                 return True
         return False
 
-    def get_playtime_portion(
+    def get_fill_portion(
         self, current_time: float, default: float
     ):  # , offset: float = 0):
         """Gets the portion which the tone of the current time is played."""
         for tone in self.tones:
-            end = tone.end  # - offset
-            if tone.start <= current_time <= end:
-                fill = (current_time - tone.start) / (end - tone.start)
+            if tone.start <= current_time <= tone.end:
+                fill = (current_time - tone.start) / (tone.end - tone.start)
                 return clamp(fill, 0, 1)
         return default
 
@@ -124,9 +123,18 @@ class KaraokeTimestamps:
             raise ValueError("Invalid")
 
     def get_tone_where(self, bool_by_tone) -> Tone:
+        """Finds the first tone which satisfies the given lambda."""
         for tone in self.tones:
             if bool_by_tone(tone):
                 return tone
+
+    def get_tones_where(self, bool_by_tone) -> list[Tone]:
+        """Finds the first tone which satisfies the given lambda."""
+        tones: list[Tone] = []
+        for tone in self.tones:
+            if bool_by_tone(tone):
+                tones.append(tone)
+        return tones
 
     def get_tone(self, time, index_offset) -> Tone:
         index = self.get_tone_index_by_time(time)
