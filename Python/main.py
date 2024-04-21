@@ -15,7 +15,7 @@ Add_Translations = True
 Add_Translations = False
 
 if Add_Translations:
-    load_verses_from_json(verses_path, True, None)
+    loadVersesFromJson(verses_path, True, None)
 else:
     # Run the application
     karaoker_maker = KaraokerMaker()

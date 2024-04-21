@@ -10,7 +10,7 @@ from logging import *
 from ColorHelper import *
 
 
-class TextDisplay(SurfaceObject):
+class WordRenderer(SurfaceObject):
     """Shows a text that can be filled from left to right in Karaoke stlye."""
 
     def __init__(

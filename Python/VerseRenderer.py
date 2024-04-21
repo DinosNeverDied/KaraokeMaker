@@ -1,7 +1,6 @@
 from Gui.SurfaceObject import *
 from Gui.SyllableRequest import *
 from Japanese.VerseState import *
-from pygame.rect import Rect
 from Config import *
 from Helper import *
 from Japanese.BilingualVerse import *
@@ -10,13 +9,13 @@ import pygame
 from pygame import *
 from Japanese.EnglishJapaneseTranslation import *
 from Gui.WhitespaceRequest import *
-from TextDisplay import *
+from WordRenderer import *
 from PygameHelper import *
 from KaraokeTimestamps import *
 from logging import *
 
 
-class VerseDisplay(SurfaceObject):
+class VerseRenderer(SurfaceObject):
     """Displays a verse in Japanese and in English at once. Colorizes the words when the music progresses."""
 
     def __init__(
@@ -24,13 +23,13 @@ class VerseDisplay(SurfaceObject):
         screen,
         config: Config,
         verse: BilingualVerse,
-        verse_index: int,
+        verseIndex: int,
         name: str,
         timestamps: KaraokeTimestamps = None,
     ):
-        super().__init__(screen, config.window_width, 0.4 * config.window_height, name)
+        super().__init__(screen, config.windowWidth, 0.4 * config.windoHeight, name)
 
-        self.is_syllable_highlighted = False
+        self.isSyllableHighlighted = False
         """ This bool is true after advance_syllable was called but finish_syllable was not called yet. """
 
         self.config: Config = config
@@ -39,20 +38,20 @@ class VerseDisplay(SurfaceObject):
         self.timestamps: KaraokeTimestamps = timestamps
 
         self.default_font = pygame.font.Font(
-            self.config.font_path, 50
+            self.config.fontPath, 50
         )  # Arbitrary starting font size
-        self.default_font_size = self.default_font.get_height()
+        self.defaultFontSize = self.default_font.get_height()
 
-        self.verse_index = verse_index  # -1 means no verse visible
+        self.verseIndex = verseIndex  # -1 means no verse visible
         """ The index of this verse in the whole song. """
 
-        self.syllable_index = -1  # -1 means no syllable is highlighted
+        self.syllableIndex = -1  # -1 means no syllable is highlighted
         """ The index of the current syllable. Means japanese syllable by default. If japanese syllables are missing, english must be used. """
 
         self.japanese_width = 0
         self.english_width = 0
 
-        self.highlighted_japanese_displays: set[TextDisplay] = set()
+        self.highlighted_japanese_displays: set[WordRenderer] = set()
         self.highlighted_translation = None
         """ The currently highlighted translation. This variable is set in draw_japanese_words(). """
 
@@ -73,32 +72,32 @@ class VerseDisplay(SurfaceObject):
                 warn("ENGLISH WORD INDICES ARE MISSING.")
             if (
                 english_word_index in translation.english_word_indices
-                and translation.japanese_syllable_indices[0] <= self.syllable_index
+                and translation.japanese_syllable_indices[0] <= self.syllableIndex
             ):
                 return translation
         else:
             return None
 
-    def blend_in(self, time_offset=0, callback=None):
+    def blendIn(self, time_offset=0, callback=None):
         info(f"Blending in: {self.verse}")
-        self.start_blending(0, 350, self.config.fade_in_time + time_offset, callback)
+        self.start_blending(0, 350, self.config.fadeInTime + time_offset, callback)
 
-    def blend_out(self, time_offset=0):
+    def blendOut(self, time_offset=0):
         info(f"Blending out: {self.verse}")
-        self.start_blending(350, 0, self.config.fade_out_time + time_offset)
+        self.start_blending(350, 0, self.config.fadeOutTime + time_offset)
 
     @property
     def max_width_using_default_font(self):
         """Estimate width of current verse with default font."""
         total_space_distance_japanese = (
             self.verse.japanese_word_count
-            * self.config.space_distance_japanese_multiplier
-            * self.default_font_size
+            * self.config.spaceDistanceJapaneseMultiplier
+            * self.defaultFontSize
         )
         total_space_distance_english = (
             self.verse.english_word_count
-            * self.config.space_distance_english_multiplier
-            * self.default_font_size
+            * self.config.spaceDistanceEnglishMultiplier
+            * self.defaultFontSize
         )
         romaji_width = (
             measure_text(self.verse.romaji, self.default_font).width
@@ -113,17 +112,17 @@ class VerseDisplay(SurfaceObject):
     @property
     def state(self) -> VerseState:
         """Gets the current state in the verse (in dependancy of syllable index and available words)."""
-        if self.syllable_index == -1:
-            return VerseState.Start_Of_Verse
+        if self.syllableIndex == -1:
+            return VerseState.AtVerseStart
         elif (
-            self.syllable_index == self.dependant_syllable_count - 1
-            and not self.is_syllable_highlighted
+            self.syllableIndex == self.dependant_syllable_count - 1
+            and not self.isSyllableHighlighted
         ):
-            return VerseState.End_Of_Verse
-        elif self.syllable_index < self.dependant_syllable_count:
+            return VerseState.AtVerseEnd
+        elif self.syllableIndex < self.dependant_syllable_count:
 
             if self.japanese_is_missing:
-                return VerseState.Between_Words
+                return VerseState.BetweenWords
 
             # Go through syllables and shorten the current word by each syllable
             word_index = 0
@@ -132,7 +131,7 @@ class VerseDisplay(SurfaceObject):
                 assert remaining_word.startswith(syllable)
                 remaining_word = remaining_word.removeprefix(syllable)
 
-                if index == self.syllable_index:
+                if index == self.syllableIndex:
                     break
 
                 # If current word is empty, go to next word
@@ -141,17 +140,17 @@ class VerseDisplay(SurfaceObject):
                     remaining_word = self.verse.japanese_words[word_index]
 
             if remaining_word == "":
-                return VerseState.Between_Words
+                return VerseState.BetweenWords
 
-            return VerseState.Within_Word
+            return VerseState.WithinWord
         else:
             info("Verse state is invalid!")
             return VerseState.Invalid
 
     @property
-    def remaining_verse_syllable_count(self):
+    def remainingVerseSyllableCount(self):
         """Gets the count of remaining syllables in the current verse."""
-        return self.verse.japanese_syllable_count - self.syllable_index
+        return self.verse.japanese_syllable_count - self.syllableIndex
 
     @property
     def japanese_syllable_count(self):
@@ -159,16 +158,16 @@ class VerseDisplay(SurfaceObject):
         return self.verse.japanese_syllable_count
 
     @property
-    def current_japanese_syllable(self):
-        if self.syllable_index >= self.verse.japanese_syllable_count:
+    def currentJapaneseSyllable(self):
+        if self.syllableIndex >= self.verse.japanese_syllable_count:
             info("No current japanese syllable available")
             return ""
 
-        return self.verse.japanese_syllables[self.syllable_index]
+        return self.verse.japanese_syllables[self.syllableIndex]
 
     def reset(self):
         """Go to start of verse."""
-        self.syllable_index = 0
+        self.syllableIndex = 0
 
     def update_config(self, config):
         self.config = config
@@ -181,39 +180,39 @@ class VerseDisplay(SurfaceObject):
 
         # Calculate scaling factor (to fill the screen nicely) and font sizes
         scale = (
-            self.config.lyrics_screen_width
-            * self.config.window_width
+            self.config.textScreenWidth
+            * self.config.windowWidth
             / self.max_width_using_default_font
         )
 
         # Japanese font size
         self.font_size_japanese = min(
-            self.config.max_unhighlighted_font_size, int(scale * 50)
+            self.config.maxUnhighlightedFontSize, int(scale * 50)
         )
 
         # English font size
         self.font_size_english = int(
-            self.font_size_japanese * self.config.font_size_english_multiplier
+            self.font_size_japanese * self.config.fontSizeEnglishMultiplier
         )
 
         # Create fonts
-        self.font_japanese = Font(self.config.font_path, self.font_size_japanese)
-        self.font_english = Font(self.config.font_path, self.font_size_english)
+        self.font_japanese = Font(self.config.fontPath, self.font_size_japanese)
+        self.font_english = Font(self.config.fontPath, self.font_size_english)
         self.highlight_font_japanese = Font(
-            self.config.highlight_font_path,
-            int(self.font_size_japanese * self.config.font_size_highlight_multiplier),
+            self.config.highlightFontPath,
+            int(self.font_size_japanese * self.config.fontSizeHighlightMultiplier),
         )
         self.highlight_font_english = Font(
-            self.config.highlight_font_path,
-            int(self.font_size_english * self.config.font_size_highlight_multiplier),
+            self.config.highlightFontPath,
+            int(self.font_size_english * self.config.fontSizeHighlightMultiplier),
         )
 
         self.space_distance_romaji = (
-            self.config.space_distance_japanese_multiplier * self.font_size_japanese
+            self.config.spaceDistanceJapaneseMultiplier * self.font_size_japanese
         )
         """ The distance (in pixels?) between to TextDisplays in this verse. """
         self.space_distance_english = (
-            self.config.space_distance_english_multiplier * self.font_size_japanese
+            self.config.spaceDistanceEnglishMultiplier * self.font_size_japanese
         )
         """ The distance (in pixels?) between to TextDisplays in this verse. """
 
@@ -221,7 +220,7 @@ class VerseDisplay(SurfaceObject):
         self.requests = []
 
         # Add - in replay mode
-        if self.config.in_replay_mode:
+        if self.config.inReplayMode:
             self.requests.append(VerseStartRequest())
 
         for translation in self.verse.translations:
@@ -244,14 +243,14 @@ class VerseDisplay(SurfaceObject):
 
     def create_japanese_text_displays(self):
         """Measure total japanese width and create text displays"""
-        self.japanese_text_displays: list[TextDisplay] = []
+        self.japanese_text_displays: list[WordRenderer] = []
         self.japanese_width = 0
         for request in self.requests:
             if isinstance(request, VerseStartRequest):
-                self.verse_start_display = TextDisplay(
+                self.verse_start_display = WordRenderer(
                     self.surface,
                     self.config,
-                    self.config.verse_starting_sign,
+                    self.config.verseStartSign,
                     Transparent,
                     self.font_japanese,
                     self.highlight_font_japanese,
@@ -263,7 +262,7 @@ class VerseDisplay(SurfaceObject):
                 )
             elif isinstance(request, SyllableRequest):
                 # Create and add display
-                display = TextDisplay(
+                display = WordRenderer(
                     self.surface,
                     self.config,
                     request.syllable,
@@ -283,17 +282,17 @@ class VerseDisplay(SurfaceObject):
         """Measure total english width and create text displays"""
         self.english_text_displays = []
         self.english_width = 0
-        y = self.config.distance_between_lines_multiplier * self.font_size_japanese
+        y = self.config.distanceBetweenLinesMultiplier * self.font_size_japanese
         for word in self.verse.english_words:
             # Create translation, create and add word display
             translation = next(
                 (it for it in self.verse.translations if it.english == word), None
             )
-            display = TextDisplay(
+            display = WordRenderer(
                 self.surface,
                 self.config,
                 word,
-                translation.color if translation else self.config.default_handled_color,
+                translation.color if translation else self.config.defaultHandledColor,
                 self.font_english,
                 self.highlight_font_english,
             )
@@ -302,10 +301,10 @@ class VerseDisplay(SurfaceObject):
             # Increment width
             self.english_width += self.space_distance_english + display.width
 
-    def get_total_height(self):
+    def getTotalHeight(self):
         """Gets the total height in pixels of the two fonts and the space inbetween."""
         return self.font_size_japanese * (
-            1 + self.config.distance_between_lines_multiplier
+            1 + self.config.distanceBetweenLinesMultiplier
         )
 
     @property
@@ -315,7 +314,7 @@ class VerseDisplay(SurfaceObject):
     @property
     def syllable_index_exceeded_count(self):
         """Checks if the syllable index is at least as big as the word count. Japanese or (if missing) english word count can be used."""
-        return self.syllable_index >= self.dependant_syllable_count
+        return self.syllableIndex >= self.dependant_syllable_count
 
     @property
     def dependant_syllable_count(self):
@@ -333,31 +332,31 @@ class VerseDisplay(SurfaceObject):
             info("Verse is already finished")
             return
 
-        if self.is_syllable_highlighted:
+        if self.isSyllableHighlighted:
             info(
-                f"Syllable {self.current_japanese_syllable} is highlighted already. Quitting."
+                f"Syllable {self.currentJapaneseSyllable} is highlighted already. Quitting."
             )
             # self.finish_syllable()
             return
 
         # Increment syllable
-        self.syllable_index += 1
+        self.syllableIndex += 1
 
         self.fill_portion = 0
-        self.is_syllable_highlighted = True
+        self.isSyllableHighlighted = True
         self.request_draw()
 
-        info(f"Highlighting syllable: {self.current_japanese_syllable}")
+        info(f"Highlighting syllable: {self.currentJapaneseSyllable}")
 
-    def finish_syllable(self):
+    def finishSyllable(self):
         """Unhighlights the current syllable if unhighlighting is enabled."""
 
-        self.is_syllable_highlighted = False
+        self.isSyllableHighlighted = False
         self.highlighted_translation = None
 
         self.request_draw()
 
-        info(f"Finishing syllable: {self.current_japanese_syllable}")
+        info(f"Finishing syllable: {self.currentJapaneseSyllable}")
 
     def draw(self):
         """Resets the surface and draws japanese and english lyrics to it."""
@@ -397,38 +396,38 @@ class VerseDisplay(SurfaceObject):
                 self.verse_start_display.draw_text(
                     False,
                     color,
-                    self.config.default_unhandled_color,
+                    self.config.defaultUnhandledColor,
                     self.fill_portion_starting_dash,
                 )
-                self.verse_start_display.draw_on_parent((center_x, 0))
+                self.verse_start_display.drawOnParent((center_x, 0))
 
             # Draw syllable
             elif isinstance(request, SyllableRequest):
 
                 # Check if highlighted
-                if syllable_index == self.syllable_index:
+                if syllable_index == self.syllableIndex:
                     highlighted_request = self.syllable_requests[syllable_index]
 
                 # Get highlighted flag and fill portion
                 is_highlighted = (
-                    self.is_syllable_highlighted and request == highlighted_request
+                    self.isSyllableHighlighted and request == highlighted_request
                 )
-                if is_highlighted and self.config.in_replay_mode:
+                if is_highlighted and self.config.inReplayMode:
                     # Fill portion is between 0 and 1
                     fill_portion = self.fill_portion
                 else:
                     # Fill portion is 0 or 1 based on current index
-                    fill_portion = 1 if syllable_index <= self.syllable_index else 0
+                    fill_portion = 1 if syllable_index <= self.syllableIndex else 0
 
                 # Get display and draw
-                display: TextDisplay = self.japanese_text_displays[syllable_index]
+                display: WordRenderer = self.japanese_text_displays[syllable_index]
                 display.draw_text(
                     is_highlighted,
                     request.translation.color,
-                    self.config.default_unhandled_color,
+                    self.config.defaultUnhandledColor,
                     fill_portion,
                 )
-                display.draw_on_parent((center_x, 0))
+                display.drawOnParent((center_x, 0))
 
                 if is_highlighted:
                     self.highlighted_japanese_displays.add(display)
@@ -445,18 +444,18 @@ class VerseDisplay(SurfaceObject):
         super().update()
 
         # Update fill portion in replay mode on each update
-        if self.config.in_replay_mode:
+        if self.config.inReplayMode:
 
             # Get tones which is in the associated verse
             tones_in_verse = self.timestamps.get_tones_where(
-                lambda tone: tone.verse_index == self.verse_index
+                lambda tone: tone.verseIndex == self.verseIndex
             )
 
             verse_start_time = tones_in_verse[0].start
             verse_end_time = tones_in_verse[-1].end
 
             timeUntilVerseStarts = audio_time - verse_start_time
-            dash_fill_time = 0.75 * self.config.fade_in_time
+            dash_fill_time = 0.75 * self.config.fadeInTime
             if -dash_fill_time < timeUntilVerseStarts:
                 # Set fill portion for starting dash
                 self.fill_portion_starting_dash = get_value_on_linear_function_clamped(
@@ -495,7 +494,7 @@ class VerseDisplay(SurfaceObject):
 
             if self.japanese_is_missing:
                 translation = None
-                is_index_highlighted = index == self.syllable_index
+                is_index_highlighted = index == self.syllableIndex
             else:
                 translation = self.get_fitting_translation(index)
 
@@ -510,23 +509,23 @@ class VerseDisplay(SurfaceObject):
                     lastIndex = translation.japanese_syllable_indices[-1]
 
                     # Is or was the japanese translation to this english word already highlighted?
-                    japaneseWasHighlighted = firstIndex <= self.syllable_index
-                    isHighlighted = firstIndex <= self.syllable_index < lastIndex
+                    japaneseWasHighlighted = firstIndex <= self.syllableIndex
+                    isHighlighted = firstIndex <= self.syllableIndex < lastIndex
 
                     if japaneseWasHighlighted:
                         fill_portion = 1
 
             # Draw english word
-            display: TextDisplay = self.english_text_displays[index]
+            display: WordRenderer = self.english_text_displays[index]
             filled_color = (
-                translation.color if translation else self.config.default_handled_color
+                translation.color if translation else self.config.defaultHandledColor
             )
 
             # When japanese is missing, the fill portion specifies the length of the english words.
             # So we can use fill portion here.
             if self.japanese_is_missing:
-                englishWasHighlighted = self.syllable_index >= index
-                isHighlighted = self.syllable_index == index
+                englishWasHighlighted = self.syllableIndex >= index
+                isHighlighted = self.syllableIndex == index
 
                 if isHighlighted:
                     fill_portion = self.fill_portion
@@ -536,13 +535,12 @@ class VerseDisplay(SurfaceObject):
             # if not translation:
             #     print(f"Missing translation for {self.verse.english_words[index]}")
             display.draw_text(
-                isHighlighted
-                or (self.is_syllable_highlighted and is_index_highlighted),
+                isHighlighted or (self.isSyllableHighlighted and is_index_highlighted),
                 filled_color,
-                self.config.default_unhandled_color,
+                self.config.defaultUnhandledColor,
                 fill_portion,
             )
-            display.draw_on_parent((center_x, 0))
+            display.drawOnParent((center_x, 0))
 
     def __repr__(self):
-        return f"VerseDisplay {self.verse_index}: {self.verse}"
+        return f"VerseDisplay {self.verseIndex}: {self.verse}"

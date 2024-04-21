@@ -104,7 +104,7 @@ class SurfaceObject:
         """Sets self.was_draw_requested to true and causes draw() to be called in the next frame."""
         self.was_draw_requested = True
 
-    def draw_if_requested(self):
+    def drawIfRequested(self):
         """Draws the surface objects if self.need_to_redraw is true.
         Extend this to surfaces on self.surface?"""
         if self.was_draw_requested:
@@ -116,7 +116,7 @@ class SurfaceObject:
         Extend this to surfaces on self.surface?"""
         pass
 
-    def draw_on_parent(self, position=(0, 0)):
+    def drawOnParent(self, position=(0, 0)):
         """Call this to draw self.surface on the parent."""
         if self.visible and self.alpha > 0:
             self.parent_surface.blit(

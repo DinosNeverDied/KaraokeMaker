@@ -48,7 +48,7 @@ def get_reversed_list(original_list):
     return original_list[::-1]
 
 
-def get_absolute_path(relative_path: str):
+def getAbsolutePath(relative_path: str):
     """Gets the path where the current file directory is joined with the relative path."""
     file_directory = path.dirname(path.abspath(__file__))
     return path.join(file_directory, relative_path)

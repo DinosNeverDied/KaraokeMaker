@@ -4,10 +4,10 @@ import os
 from os import path
 from Gui.Button import Button
 from Config import Config
-from PygameHelper import bring_pygame_window_to_foreground
+from PygameHelper import bringWindowToForeground
 from Japanese.VerseState import VerseState
 from Gui.Waveform import Waveform
-from VerseDisplay import *
+from VerseRenderer import *
 from Helper import *
 from pygame.font import Font
 from AudioHelper import *
@@ -32,38 +32,38 @@ class KaraokerMaker:
         self.clock = pygame.time.Clock()
 
         # Get the root directory and config
-        script_directory = os.path.dirname(os.path.abspath(__file__))
-        self.root_directory = Path(script_directory).parent.absolute()
+        scriptDirectory = os.path.dirname(os.path.abspath(__file__))
+        self.rootDirectory = Path(scriptDirectory).parent.absolute()
 
-        self.config_path = path.join(self.root_directory, "config.json")
-        self.config = Config(self.config_path)
-        self.project_directory = path.join(
-            self.root_directory, "VideoProduction", self.config.current_project_folder
+        self.configPath = path.join(self.rootDirectory, "config.json")
+        self.config = Config(self.configPath)
+        self.projectDirectory = path.join(
+            self.rootDirectory, "VideoProduction", self.config.currentProjectFolder
         )
 
-        self.keys_down = []
+        self.keysDown = []
 
         Stopwatch.Info("INFOTIME: started")
 
         # Load verses
-        self.verses = load_verses_from_json(
-            path.join(self.project_directory, "Verses.json"), False, self.config
+        self.verses = loadVersesFromJson(
+            path.join(self.projectDirectory, "Verses.json"), False, self.config
         )
 
         Stopwatch.Info("INFOTIME: loaded verses")
 
-        self.last_tone = None
-        self.is_f_key_down = False
+        self.lastTone = None
+        self.isFKeyDown = False
         """ Keeping f pressed will advance through syllable in high tempo. """
         """ The current time in the audio file in seconds. """
-        self.highlighted_translation = None
+        self.highlightedTranslation = None
         self.buttons: list[Button] = []
 
-        self.audio_start_time = 0
+        self.audioStartTime = 0
 
         # Setup filewatcher
-        self.config_change_timestamp = os.stat(self.config_path).st_mtime
-        self.shall_check_for_config_change = True
+        self.configChangeTimestamp = os.stat(self.configPath).st_mtime
+        self.configChangeCheckingEnabled = True
 
         # Reset origin state
         self.reset()
@@ -73,97 +73,97 @@ class KaraokerMaker:
         # Start pygame loop
         self.running = True
         while self.running:
-            self.handle_events()
+            self.handleEvents()
             self.update()
             self.draw()
             pygame.display.update()
             self.clock.tick(30)  # Adjust the fps for playback speed
 
     @property
-    def previous_verse_display(self):
+    def previousVerseRenderer(self):
         return (
-            self.displays[self.verse_index - 1] if self.verse_index - 1 >= 0 else None
-        )
-
-    @property
-    def verse_display(self):
-        return (
-            self.displays[self.verse_index]
-            if self.verse_index < len(self.displays)
+            self.verseRenderers[self.verseIndex - 1]
+            if self.verseIndex - 1 >= 0
             else None
         )
 
     @property
-    def next_verse_display(self):
+    def verseRenderer(self):
         return (
-            self.displays[self.verse_index + 1]
-            if self.verse_index + 1 < len(self.displays)
+            self.verseRenderers[self.verseIndex]
+            if self.verseIndex < len(self.verseRenderers)
             else None
         )
 
     @property
-    def display_to_blend_in(self):
+    def nextVerseRenderer(self):
         return (
-            self.displays[self.verse_index_to_blend_in]
-            if self.verse_index_to_blend_in < len(self.displays)
+            self.verseRenderers[self.verseIndex + 1]
+            if self.verseIndex + 1 < len(self.verseRenderers)
             else None
         )
 
     @property
-    def in_replay_mode(self):
-        return self.config.in_replay_mode
+    def verseToBlendIn(self):
+        return (
+            self.verseRenderers[self.verseIndexToBlendeIn]
+            if self.verseIndexToBlendeIn < len(self.verseRenderers)
+            else None
+        )
 
     @property
-    def in_record_mode(self):
-        return not self.config.in_replay_mode
+    def inReplayMode(self):
+        return self.config.inReplayMode
 
-    @in_replay_mode.setter
-    def in_replay_mode(self, value):
-        self.config.in_replay_mode = value
+    @property
+    def inRecordMode(self):
+        return not self.config.inReplayMode
 
-    def reset(self, reload_config=True):
+    @inReplayMode.setter
+    def inReplayMode(self, value):
+        self.config.inReplayMode = value
+
+    def reset(self, reloadConfig=True):
         """Initializes or resets almost anything. Needed for the "restart" button."""
         # Load config
-        if reload_config:
-            self.config = Config(self.config_path)
-            info(f"Reloaded config with replay mode = {self.config.in_replay_mode}")
+        if reloadConfig:
+            self.config = Config(self.configPath)
+            info(f"Reloaded config with replay mode = {self.config.inReplayMode}")
 
         # Get the paths
-        audio_path = path.join(self.project_directory, "Audio.mp3")
-        self.timestamp_path = path.join(self.project_directory, "Timestamps.json")
+        audioPath = path.join(self.projectDirectory, "Audio.mp3")
+        self.timestampPath = path.join(self.projectDirectory, "Timestamps.json")
 
-        if self.config.audio_speed != 1:
-            audio_path = return_mp3_with_changed_tempo(
-                audio_path, self.config.audio_speed
-            )
+        if self.config.audioSpeed != 1:
+            audioPath = returnMp3WithChangedTempo(audioPath, self.config.audioSpeed)
 
-        self.set_size_and_background()
+        self.setSizeAndBackground()
 
         # Initialize audio
-        self.audio_start_time = 0
+        self.audioStartTime = 0
 
         # Load audio
-        music.load(audio_path)
-        self.audio_length = pygame.mixer.Sound(audio_path).get_length()
-        if self.config.sound_enabled:
+        music.load(audioPath)
+        self.audioLength = pygame.mixer.Sound(audioPath).get_length()
+        if self.config.soundEnabled:
             music.play()
-        self.update_volume()
-        self.forward_or_rewind_music(self.config.audio_starting_time)
+        self.updateVolume()
+        self.forwardOrRewindMusic(self.config.audioStartingTime)
 
         # Setup waveform
-        if self.config.waveform_enabled:
-            self.waveform = Waveform(self.screen, self.config, audio_path, 5)
+        if self.config.waveformEnabled:
+            self.waveform = Waveform(self.screen, self.config, audioPath, 5)
 
-        self.verse_index = 0
-        self.verse_index_to_blend_in = 1
+        self.verseIndex = 0
+        self.verseIndexToBlendeIn = 1
 
         # Load or create timestamps
-        if self.in_replay_mode:
+        if self.inReplayMode:
             self.timestamps = KaraokeTimestamps.load(
-                get_absolute_path(self.timestamp_path)
+                getAbsolutePath(self.timestampPath)
             )
             if self.timestamps.tone_count == 0:
-                self.config.in_replay_mode = False
+                self.config.inReplayMode = False
                 self.config.save()
             else:
                 self.timestamps.improve(self.verses)
@@ -171,12 +171,12 @@ class KaraokerMaker:
             self.timestamps = KaraokeTimestamps()
 
         # Create verse displays
-        self.displays: list[VerseDisplay] = []
+        self.verseRenderers: list[VerseRenderer] = []
         for index, verse in enumerate(self.verses):
-            if index < self.config.starting_verse_index:
+            if index < self.config.startingVerseIndex:
                 continue
 
-            display = VerseDisplay(
+            verseRenderer = VerseRenderer(
                 self.screen,
                 self.config,
                 verse,
@@ -184,191 +184,190 @@ class KaraokerMaker:
                 "Verse" + str(index),
                 self.timestamps,
             )
-            display.offset = (
+            verseRenderer.offset = (
                 0,
                 (
-                    self.config.window_height
-                    - self.config.text_distance_from_border
-                    - display.get_total_height()  # Bottom
+                    self.config.windoHeight
+                    - self.config.textDistanceFromBorder
+                    - verseRenderer.getTotalHeight()  # Bottom
                     if index % 2 == 0
-                    else self.config.text_distance_from_border
+                    else self.config.textDistanceFromBorder
                 ),
             )  # Top
             # To do: set pos in config
-            display.visible = False
-            self.displays.append(display)
-        self.displays[0].visible = True
+            verseRenderer.visible = False
+            self.verseRenderers.append(verseRenderer)
+        self.verseRenderers[0].visible = True
 
         # Reset buttons
         self.buttons.clear()
-        if self.config.show_buttons:
-            button_font = Font(self.config.font_path, 16)
-            button_width = 140
+        if self.config.showButtons:
+            buttonFont = Font(self.config.fontPath, 16)
+            buttonWidth = 140
             x = 0
 
-            def add_button(text, on_click) -> Button:
+            def addButton(text, on_click) -> Button:
                 nonlocal x
                 button = Button(
                     text,
-                    button_font,
+                    buttonFont,
                     on_click,
                     position=(x, 0),
-                    size=(button_width, 30),
+                    size=(buttonWidth, 30),
                 )
                 self.buttons.append(button)
-                x += button_width + 10
+                x += buttonWidth + 10
 
-                button.visible = self.config.show_ui
+                button.visible = self.config.showUi
 
                 return button
 
-            self.button_restart = add_button("Restart", self.reset)
-            self.button_config = add_button(
-                "Open config", lambda: os.startfile(self.config_path)
+            self.buttonToRestart = addButton("Restart", self.reset)
+            self.buttonOpeningConfig = addButton(
+                "Open config", lambda: os.startfile(self.configPath)
             )
-            self.button_play = add_button("Pause", self.play_or_pause)
-            self.button_mute = add_button(
-                "Mute" if self.config.sound_enabled else "Unmute", self.mute_or_unmute
+            self.buttonToPlay = addButton("Pause", self.playOrPause)
+            self.buttonToMute = addButton(
+                "Mute" if self.config.soundEnabled else "Unmute", self.muteOrUnmute
             )
-            self.button_mode = add_button(
+            self.buttonToChangeMode = addButton(
                 (
                     "Go to record mode"
-                    if self.config.in_replay_mode
+                    if self.config.inReplayMode
                     else "Go to replay mode"
                 ),
-                self.change_play_record_mode,
+                self.toggleMode,
             )
-            self.button_save_timestamps = add_button(
+            self.buttonToSaveTimestamps = addButton(
                 "Save timestamps",
-                lambda: self.save_timestamps(),
+                lambda: self.saveTimestamps(),
             )
-            self.button_speed = add_button("Speed (1x)", self.change_speed)
-            self.button_speed = add_button(
-                "Show ui (rightclick)", self.change_ui_visibility
+            self.buttonToChangeSpeed = addButton("Speed (1x)", self.changeSpeed)
+            self.buttonToShowUi = addButton(
+                "Show ui (rightclick)", self.changeUiVisivility
             )
 
-        bring_pygame_window_to_foreground()
+        bringWindowToForeground()
 
-    def save_timestamps(self):
-        self.timestamps.save(self.timestamp_path)
+    def saveTimestamps(self):
+        self.timestamps.save(self.timestampPath)
 
-    def play_or_pause(self):
-        if self.button_play.text == "Play":
+    def playOrPause(self):
+        if self.buttonToPlay.text == "Play":
             music.unpause()
-            self.button_play.text = "Pause"
+            self.buttonToPlay.text = "Pause"
         else:
             music.pause()
-            self.button_play.text = "Play"
+            self.buttonToPlay.text = "Play"
 
-    def change_play_record_mode(self):
-        self.shall_check_for_config_change = False
+    def toggleMode(self):
+        """Change between replay and record mode."""
+        self.configChangeCheckingEnabled = False
 
-        if self.config.in_replay_mode:
-            self.config.in_replay_mode = False
-            self.button_mode.text = "Go to replay mode"
+        if self.config.inReplayMode:
+            self.config.inReplayMode = False
+            self.buttonToChangeMode.text = "Go to replay mode"
         else:
-            self.config.in_replay_mode = True
-            self.button_mode.text = "Go to record mode"
+            self.config.inReplayMode = True
+            self.buttonToChangeMode.text = "Go to record mode"
 
         self.config.save()
         self.reset()
 
-        self.shall_check_for_config_change = True
+        self.configChangeCheckingEnabled = True
 
-    def mute_or_unmute(self):
-        if self.button_mute.text == "Unmute":
+    def muteOrUnmute(self):
+        if self.buttonToMute.text == "Unmute":
             # Start playing if not started yet
             if music.get_pos() == -1:
                 music.play()
-            self.config.sound_enabled = True
-            self.button_mute.text = "Mute"
+            self.config.soundEnabled = True
+            self.buttonToMute.text = "Mute"
         else:
-            self.config.sound_enabled = False
-            self.button_mute.text = "Unmute"
+            self.config.soundEnabled = False
+            self.buttonToMute.text = "Unmute"
         self.config.save()
-        self.update_volume()
+        self.updateVolume()
 
-    def change_speed(self):
-        if self.button_speed == "Speed (1x)":
-            self.button_speed = "Speed (2x)"
-            self.config.audio_speed = 2
+    def changeSpeed(self):
+        if self.buttonSpeedText == "Speed (1x)":
+            self.buttonSpeedText = "Speed (2x)"
+            self.config.audioSpeed = 2
         else:
-            self.button_speed = "Speed (1x)"
-            self.config.audio_speed = 1
+            self.buttonSpeedText = "Speed (1x)"
+            self.config.audioSpeed = 1
         self.config.save()
 
-    def change_ui_visibility(self):
-        self.config.show_ui = not self.config.show_ui
+    def changeUiVisivility(self):
+        self.config.showUi = not self.config.showUi
 
         self.config.save()
         self.reset()
 
-    def set_size_and_background(self):
+    def setSizeAndBackground(self):
         """Set the size of the applciation and the background."""
-        self.window_size = (self.config.window_width, self.config.window_height)
+        self.windowSize = (self.config.windowWidth, self.config.windoHeight)
         self.screen = pygame.display.set_mode(
-            self.window_size
+            self.windowSize
         )  # Set the window dimensions
-        image_path = path.join(self.project_directory, "Background.png")
-        if not os.path.exists(image_path):
-            image_path = path.join(self.project_directory, "Background.jpg")
-        self.background_image = pygame.transform.scale(
-            pygame.image.load(image_path), self.window_size
+        imagePath = path.join(self.projectDirectory, "Background.png")
+        if not os.path.exists(imagePath):
+            imagePath = path.join(self.projectDirectory, "Background.jpg")
+        self.backgroundImage = pygame.transform.scale(
+            pygame.image.load(imagePath), self.windowSize
         )
-        self.background_image.set_alpha(self.config.background_alpha)
+        self.backgroundImage.set_alpha(self.config.backgroundAlpha)
 
-    def update_volume(self):
+    def updateVolume(self):
         """Updates the pygame sound volume with the config sound settings."""
-        music.set_volume(self.config.audio_volume if self.config.sound_enabled else 0)
+        music.set_volume(self.config.audioVolume if self.config.soundEnabled else 0)
 
-    def check_for_config_change(self):
+    def checkForConfigChange(self):
         """Checks if the change timestamp of the config.json changed, e.g. when self.config.save() was called."""
-        stamp = os.stat(self.config_path).st_mtime
-        if self.shall_check_for_config_change and stamp != self.config_change_timestamp:
-            self.config_change_timestamp = stamp
+        stamp = os.stat(self.configPath).st_mtime
+        if self.configChangeCheckingEnabled and stamp != self.configChangeTimestamp:
+            self.configChangeTimestamp = stamp
 
             info("Config changed. Reloading config.")
-            self.reload_config()
+            self.reloadConfig()
 
-    def reload_config(self):
+    def reloadConfig(self):
         """Reloads the config from the path and applies it (soft reset)."""
-        self.config = Config(self.config_path)
-        self.set_size_and_background()
-        for display in self.displays:
+        self.config = Config(self.configPath)
+        self.setSizeAndBackground()
+        for display in self.verseRenderers:
             display.update_config(self.config)
-        music.set_volume(self.config.audio_volume if self.config.sound_enabled else 0)
+        music.set_volume(self.config.audioVolume if self.config.soundEnabled else 0)
 
     @property
-    def audio_time(self):
-        return self.audio_start_time + self.seconds_since_music_playing
+    def audioTime(self):
+        return self.audioStartTime + self.secondsSinceMusicPlaying
 
     def update(self):
         """All logic before drawing here"""
-        pygame.display.set_caption(f"Karaoke Maker {str3(self.audio_time)}")
+        pygame.display.set_caption(f"Karaoke Maker {str3(self.audioTime)}")
 
-        if self.in_replay_mode:
-            time = (
-                self.audio_time + self.config.replay_delay
-            ) * self.config.audio_speed
-            if self.timestamps.time_exceeds_start_timestamp(time):
-                self.advance_syllable()
-            if self.timestamps.time_exceeds_end_timestamp(time):
-                self.unhighlight_syllable()
+        if self.inReplayMode:
+            time = (self.audioTime + self.config.replayDelay) * self.config.audioSpeed
+            if self.timestamps.timeExceedsStartTimestamp(time):
+                self.advanceSyllable()
+            if self.timestamps.timeExceedsEndTimestamp(time):
+                self.unhighlightSyllable()
 
-        self.check_for_config_change()
+        self.checkForConfigChange()
 
-        self.may_blend_verse_in()
+        self.mayBlendVerseIn()
 
-        if self.previous_verse_display:
-            self.previous_verse_display.update(self.audio_time)
-        if self.verse_display:
-            self.verse_display.update(self.audio_time)
-        if self.next_verse_display:
-            self.next_verse_display.update(self.audio_time)
+        if self.previousVerseRenderer:
+            self.previousVerseRenderer.update(self.audioTime)
+        if self.verseRenderer:
+            self.verseRenderer.update(self.audioTime)
+        if self.nextVerseRenderer:
+            self.nextVerseRenderer.update(self.audioTime)
 
-        if self.is_f_key_down and self.in_record_mode:
-            self.advance_syllable()
-            self.unhighlight_syllable()
+        if self.isFKeyDown and self.inRecordMode:
+            self.advanceSyllable()
+            self.unhighlightSyllable()
 
     def draw(self):
         """All drawing here."""
@@ -377,7 +376,7 @@ class KaraokerMaker:
 
         # Draw background
         self.screen.blit(
-            self.background_image, (0, 0)
+            self.backgroundImage, (0, 0)
         )  # Use (0, 0) to position it at the top-left corner
 
         # Draw buttons
@@ -385,53 +384,53 @@ class KaraokerMaker:
             button.draw(self.screen)
 
         # Draw the waveform
-        if self.config.waveform_enabled:
-            self.waveform.draw(self.audio_time)
-            self.waveform.draw_on_parent(
-                (0, self.config.window_height - self.waveform.height)
+        if self.config.waveformEnabled:
+            self.waveform.draw(self.audioTime)
+            self.waveform.drawOnParent(
+                (0, self.config.windoHeight - self.waveform.height)
             )
 
         # Draw verses
-        if self.previous_verse_display and self.previous_verse_display.visible:
-            self.previous_verse_display.draw()
-        if self.verse_display:
-            self.verse_display.draw_if_requested()
-        if self.next_verse_display:
-            self.next_verse_display.draw_if_requested()
+        if self.previousVerseRenderer and self.previousVerseRenderer.visible:
+            self.previousVerseRenderer.draw()
+        if self.verseRenderer:
+            self.verseRenderer.drawIfRequested()
+        if self.nextVerseRenderer:
+            self.nextVerseRenderer.drawIfRequested()
 
         # Draw verses on parent
-        if self.previous_verse_display:
-            self.previous_verse_display.draw_on_parent()
-        if self.verse_display:
-            self.verse_display.draw_on_parent()
-        if self.next_verse_display:
-            self.next_verse_display.draw_on_parent()
+        if self.previousVerseRenderer:
+            self.previousVerseRenderer.drawOnParent()
+        if self.verseRenderer:
+            self.verseRenderer.drawOnParent()
+        if self.nextVerseRenderer:
+            self.nextVerseRenderer.drawOnParent()
 
-    def handle_events(self):
+    def handleEvents(self):
         """Handle events/input."""
         for event in pygame.event.get():
             if event.type == QUIT:
                 self.running = False
             elif event.type in [MOUSEBUTTONDOWN, MOUSEBUTTONUP]:
-                self.process_mouse_input(event.button, event.type, event.pos)
+                self.processMouseInput(event.button, event.type, event.pos)
             elif event.type in [KEYDOWN, KEYUP]:
-                self.process_key_input(event.key, event.type)
+                self.processKeyInput(event.key, event.type)
 
-    def process_mouse_input(self, button, type, position):
+    def processMouseInput(self, button, type, position):
         # Mouse down
         if type == MOUSEBUTTONDOWN:
             if button == 1:  # Leftclick
                 # Check if button was clicked and return
                 for button in self.buttons:
-                    if button.check_click(position):
+                    if button.checkClick(position):
                         return
 
-                if self.in_record_mode:
+                if self.inRecordMode:
                     # Clicking highlights syllable..
-                    self.advance_syllable()
+                    self.advanceSyllable()
                 else:
                     # .. or it toggles pause
-                    self.play_or_pause()
+                    self.playOrPause()
 
             elif button == 2:
                 # Middle mouse click resets
@@ -439,76 +438,76 @@ class KaraokerMaker:
 
             elif button == 3:
                 # Rightclick hides ui
-                self.change_ui_visibility()
+                self.changeUiVisivility()
 
             # elif button == 4: # Mouse scroll up
             elif button == 5:
                 # Mouse scroll down
-                if self.in_record_mode:
-                    self.advance_syllable()
+                if self.inRecordMode:
+                    self.advanceSyllable()
         # Mouse up
         elif type == MOUSEBUTTONUP:
             if button == 1:  # Leftclick up
                 # Return when button was clicked
                 for button in self.buttons:
-                    if button.check_collission(position):
+                    if button.checkCollission(position):
                         return
-                if self.in_record_mode:
-                    self.unhighlight_syllable()
+                if self.inRecordMode:
+                    self.unhighlightSyllable()
 
     @property
-    def seconds_since_music_playing(self):
+    def secondsSinceMusicPlaying(self):
         return 0.001 * music.get_pos()
 
-    def forward_or_rewind_music(self, delta_seconds):
+    def forwardOrRewindMusic(self, delta_seconds):
         """Jumps the given time delta in the music."""
         # All times are given in seconds
-        old_position = self.audio_time
-        new_position = max(0, old_position + delta_seconds)
+        oldPosition = self.audioTime
+        newPosition = max(0, oldPosition + delta_seconds)
         music.rewind()
-        music.play(0, new_position)
-        self.audio_start_time = new_position
-        info(f"Jumped in music from {old_position} to {new_position}")
+        music.play(0, newPosition)
+        self.audioStartTime = newPosition
+        info(f"Jumped in music from {oldPosition} to {newPosition}")
 
         # music.rewind()
 
-    def process_key_input(self, key, type):
+    def processKeyInput(self, key, type):
         # Key down
         if type == KEYDOWN:
-            self.keys_down.append(key)
+            self.keysDown.append(key)
             if key == K_r:
                 # R = Record mode will be enabled
-                self.config.in_replay_mode = True
-                self.config.show_buttons = False
-                self.shall_check_for_config_change = False
+                self.config.inReplayMode = True
+                self.config.showButtons = False
+                self.configChangeCheckingEnabled = False
                 self.config.save()
-                self.shall_check_for_config_change = True
+                self.configChangeCheckingEnabled = True
                 self.reset()
             if key == K_ESCAPE:
                 # Escape = Close application
                 self.running = False
             if key == K_SPACE:
-                self.play_or_pause()
+                self.playOrPause()
             if key in [K_y, K_x]:
                 # if K_y not in self.keys_down and K_x not in self.keys_down:
                 # X or y will advance the syllable
-                if self.in_record_mode:
-                    if self.verse_display.is_syllable_highlighted:
-                        self.unhighlight_syllable()
-                    self.advance_syllable()
+                if self.inRecordMode:
+                    if self.verseRenderer.isSyllableHighlighted:
+                        self.unhighlightSyllable()
+                    self.advanceSyllable()
             if key == K_LEFT:
-                self.forward_or_rewind_music(-2)
+                self.forwardOrRewindMusic(-2)
             if key == K_RIGHT:
-                self.forward_or_rewind_music(2)
+                self.forwardOrRewindMusic(2)
 
             if key == K_r:
                 self.reset()
 
             if key == K_s:
-                self.save_timestamps()
+                self.saveTimestamps()
 
             if key == K_f:
-                self.is_f_key_down = True
+                self.isFKeyDown = True
             #     if self.in_record_mode:
             #         current_display = self.current_display
             #         while current_display == self.current_display and self.current_display.remaining_verse_syllable_count > 1:
@@ -517,104 +516,103 @@ class KaraokerMaker:
             #                 self.unhighlight_syllable()
         # Key up
         if type == KEYUP:
-            self.keys_down.remove(key)
+            self.keysDown.remove(key)
             if key in [K_y, K_x]:
-                if self.in_record_mode:
-                    self.unhighlight_syllable()
+                if self.inRecordMode:
+                    self.unhighlightSyllable()
             if key == K_f:
-                self.is_f_key_down = False
+                self.isFKeyDown = False
 
-    def advance_syllable(self):
+    def advanceSyllable(self):
         """Highlights the next syllable."""
 
-        if not self.verse_display:
+        if not self.verseRenderer:
             return
 
-        if self.verse_display.is_syllable_highlighted:
+        if self.verseRenderer.isSyllableHighlighted:
             info("Syllable is highlighted already. Unhighlighting.")
-            self.unhighlight_syllable()
+            self.unhighlightSyllable()
 
-        if self.verse_display.state == VerseState.End_Of_Verse:
-            self.advance_verse()
+        if self.verseRenderer.state == VerseState.AtVerseEnd:
+            self.advanceVerse()
 
-        self.last_highlight_time = self.audio_time
+        self.lastHighlightTime = self.audioTime
 
-        self.verse_display.advance_syllable()
+        self.verseRenderer.advance_syllable()
 
-        if self.config.waveform_enabled:
-            self.waveform.marker_times.append(self.audio_time)
+        if self.config.waveformEnabled:
+            self.waveform.markerTimes.append(self.audioTime)
 
-    def unhighlight_syllable(self):
+    def unhighlightSyllable(self):
         """Unhighlights the current syllable."""
 
-        if not self.verse_display:
+        if not self.verseRenderer:
             return
 
         # Append timestamp in record mode
-        if not self.config.in_replay_mode:
+        if not self.config.inReplayMode:
             self.timestamps.append(
-                self.last_highlight_time,
-                self.audio_time,
-                self.verse_display.verse_index,
-                self.verse_display.syllable_index,
-                self.verse_display.current_japanese_syllable,
+                self.lastHighlightTime,
+                self.audioTime,
+                self.verseRenderer.verseIndex,
+                self.verseRenderer.syllableIndex,
+                self.verseRenderer.currentJapaneseSyllable,
             )
 
-        self.verse_display.finish_syllable()
+        self.verseRenderer.finishSyllable()
 
-        info(f"State: {self.verse_display.state}")
+        info(f"State: {self.verseRenderer.state}")
         # When reached end of verse, blend out current verse and set visible next verse
-        if self.verse_display.state == VerseState.End_Of_Verse:
-            self.advance_verse()
+        if self.verseRenderer.state == VerseState.AtVerseEnd:
+            self.advanceVerse()
 
-    def advance_verse(self):
+    def advanceVerse(self):
         """Blends out the current verse and increments the verse index."""
-        self.verse_display.blend_out(self.verse_display.verse.longer_fade_out_seconds)
+        self.verseRenderer.blendOut(self.verseRenderer.verse.longerFadeOutSeconds)
 
-        self.verse_index += 1
+        self.verseIndex += 1
 
-        if self.verse_display:
+        if self.verseRenderer:
             info(
-                f"\nCurrent VerseDisplay: {self.verse_display.verse} (index={self.verse_index})"
+                f"\nCurrent VerseDisplay: {self.verseRenderer.verse} (index={self.verseIndex})"
             )
 
-    def may_blend_verse_in(self):
+    def mayBlendVerseIn(self):
         """May blends in the next verse display."""
 
         # Make next display visible if its verse starts soon
-        if self.display_to_blend_in:
-            if self.in_replay_mode:
+        if self.verseToBlendIn:
+            if self.inReplayMode:
                 # Replay mode: Advance short time before next verse starts
-                tone = self.timestamps.get_tone_where(
-                    lambda tone: tone.verse_index
-                    == self.display_to_blend_in.verse_index
+                tone = self.timestamps.getToneWhere(
+                    lambda tone: tone.verseIndex == self.verseToBlendIn.verseIndex
                 )
                 if tone:
-                    if tone != self.last_tone:
+                    if tone != self.lastTone:
                         info(f"Next start: {tone}")
-                        self.last_tone = tone
-                    time_to_next_verse = tone.start - self.audio_time
+                        self.lastTone = tone
+                    timeToNextVerse = tone.start - self.audioTime
                     # info("time to next verse:", time_to_next_verse)x
-                    if time_to_next_verse < self.config.fade_in_time:
-                        print_blending(
-                            "Blending in: " + str(self.next_verse_display.verse)
+                    if timeToNextVerse < self.config.fadeInTime:
+                        printBlending(
+                            "Blending in: " + str(self.nextVerseRenderer.verse)
                         )
-                        self.display_to_blend_in.blend_in()
-                        self.verse_index_to_blend_in += 1
+                        self.verseToBlendIn.blendIn()
+                        self.verseIndexToBlendeIn += 1
             else:
                 # Record mode: Advance at third last syllable
                 if (
-                    self.verse_display
-                    and self.verse_display.remaining_verse_syllable_count <= 3
-                    and self.next_verse_display
+                    self.verseRenderer
+                    and self.verseRenderer.remainingVerseSyllableCount <= 3
+                    and self.nextVerseRenderer
                 ):
-                    if not self.next_verse_display.visible:
-                        print_blending(
-                            "Blending in: " + str(self.next_verse_display.verse)
+                    if not self.nextVerseRenderer.visible:
+                        printBlending(
+                            "Blending in: " + str(self.nextVerseRenderer.verse)
                         )
-                        self.next_verse_display.blend_in()
+                        self.nextVerseRenderer.blendIn()
 
 
-def print_blending(text):
+def printBlending(text):
     if False:
         info(text)

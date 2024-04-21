@@ -12,7 +12,7 @@ from logging import *
 from scipy.signal import lfilter
 
 
-def return_mp3_with_changed_tempo(path, speed=2, appendix="_changed_tempo"):
+def returnMp3WithChangedTempo(path, speed=2, appendix="_changed_tempo"):
     """Returns new path"""
     sound = AudioSegment.from_file(path)
     half_speed_sound = sound._spawn(

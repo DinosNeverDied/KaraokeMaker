@@ -50,14 +50,14 @@ class Button:
         text_rect = text_surface.get_rect(center=self.rect.center)
         screen.blit(text_surface, text_rect)
 
-    def check_click(self, position):
+    def checkClick(self, position):
         """Invokes on_click if the position collides with this button and returns true."""
-        collides = self.check_collission(position)
+        collides = self.checkCollission(position)
         if collides:
             self.on_click()
         return collides
 
-    def check_collission(self, position):
+    def checkCollission(self, position):
         """Invokes on_click if the position collides with this button and returns true."""
         return self.rect.collidepoint(position)
 

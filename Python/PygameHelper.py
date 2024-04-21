@@ -15,7 +15,7 @@ def sum(position, other_position):
     return (position[0] + other_position[0], position[1] + other_position[1])
 
 
-def bring_pygame_window_to_foreground():
+def bringWindowToForeground():
     handle = pygame.display.get_wm_info()["window"]
     ctypes.windll.user32.ShowWindow(handle, 9)  # SW_RESTORE
     ctypes.windll.user32.SetForegroundWindow(handle)

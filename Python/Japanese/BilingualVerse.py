@@ -29,7 +29,7 @@ class BilingualVerse:
         self.english = english
         self.translations = translations
 
-        self.longer_fade_out_seconds = longer_fade_out_seconds
+        self.longerFadeOutSeconds = longer_fade_out_seconds
 
         self.japanese_syllables: list[str] = sum(
             (translation.japanese_syllables for translation in translations), []
@@ -181,17 +181,17 @@ def create_translations_from_entries(translation_entries):
 
 
 @staticmethod
-def load_verses_from_json(filepath: str, add_translations, config: Config):
+def loadVersesFromJson(filepath: str, add_translations, config: Config):
     """Load verses from a json file."""
     with open(filepath, "r", encoding="utf-8") as file:
         verse_entries = json.load(file)
 
     if config:
-        if config.starting_verse_index > 0:
-            verse_entries = verse_entries[config.starting_verse_index :]
+        if config.startingVerseIndex > 0:
+            verse_entries = verse_entries[config.startingVerseIndex :]
 
-        if config.max_verse_count >= 1:
-            verse_entries = verse_entries[: config.max_verse_count]
+        if config.maxVerseCount >= 1:
+            verse_entries = verse_entries[: config.maxVerseCount]
 
     verses = []
 

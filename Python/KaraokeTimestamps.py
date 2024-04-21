@@ -6,17 +6,17 @@ from logging import *
 
 
 class Tone:
-    def __init__(self, start, end, verse_index, syllable_index, syllable):
+    def __init__(self, start, end, verseIndex, syllable_index, syllable):
         self.start = start
         self.end = end
-        self.verse_index = verse_index
+        self.verseIndex = verseIndex
         self.syllable_index = syllable_index
         self.syllable = syllable
 
     def __str__(self) -> str:
         return (
             "Verse "
-            + str(self.verse_index)
+            + str(self.verseIndex)
             + ": "
             + self.syllable
             + " ("
@@ -48,7 +48,7 @@ class KaraokeTimestamps:
         self,
         start_time: float,
         end_time: float,
-        verse_index: int,
+        verseIndex: int,
         syllable_index: int,
         syllable: str,
     ):
@@ -60,7 +60,7 @@ class KaraokeTimestamps:
 
         if start_time <= end_time:
             # Create a new Tone object and add it to the list
-            tone = Tone(start_time, end_time, verse_index, syllable_index, syllable)
+            tone = Tone(start_time, end_time, verseIndex, syllable_index, syllable)
             self.tones.append(tone)
         else:
             raise ValueError(
@@ -74,7 +74,7 @@ class KaraokeTimestamps:
                 {
                     "start": tone.start,
                     "end": tone.end,
-                    "verse_index": tone.verse_index,
+                    "verseIndex": tone.verseIndex,
                     "syllable_index": tone.syllable_index,
                     "syllable": tone.syllable,
                 }
@@ -85,14 +85,14 @@ class KaraokeTimestamps:
             json.dump(data, json_file, indent=4)  # Set indent to format with 4 spaces
         info(f"Saved timestamps to {file_name}")
 
-    def time_exceeds_start_timestamp(self, current_time):
+    def timeExceedsStartTimestamp(self, current_time):
         for tone in self.tones:
             if current_time > tone.start and tone.start > self.last_start_timestamp:
                 self.last_start_timestamp = tone.start
                 return True
         return False
 
-    def time_exceeds_end_timestamp(self, current_time):
+    def timeExceedsEndTimestamp(self, current_time):
         for tone in self.tones:
             if current_time > tone.end and tone.end > self.last_end_timestamp:
                 self.last_end_timestamp = tone.end
@@ -122,7 +122,7 @@ class KaraokeTimestamps:
         else:
             raise ValueError("Invalid")
 
-    def get_tone_where(self, bool_by_tone) -> Tone:
+    def getToneWhere(self, bool_by_tone) -> Tone:
         """Finds the first tone which satisfies the given lambda."""
         for tone in self.tones:
             if bool_by_tone(tone):
@@ -201,7 +201,7 @@ class KaraokeTimestamps:
                     Tone(
                         tone_data["start"],
                         tone_data["end"],
-                        tone_data["verse_index"],
+                        tone_data["verseIndex"],
                         tone_data["syllable_index"],
                         tone_data["syllable"],
                     )

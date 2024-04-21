@@ -13,7 +13,7 @@ class Waveform(SurfaceObject):
         self.height = 0.25 * config.window_height
         super().__init__(screen, self.width, self.height)
 
-        self.marker_times = []
+        self.markerTimes = []
 
         self.config = config
         self.amplitudes, self.sample_rate = librosa.load(audio_path)
@@ -70,7 +70,7 @@ class Waveform(SurfaceObject):
         # Redraw the cursor
         self.blit_line(current_time, self.cursor_width, self.color_cursor)
 
-        for time in self.marker_times:
+        for time in self.markerTimes:
             self.blit_line(time, self.marker_width, self.color_marker)
 
         self.blit(self.surface_waveform)
