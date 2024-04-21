@@ -26,7 +26,7 @@ class SurfaceObject:
         self.width = surface_width
         self.height = surface_height
         self.name = name if name else str(type(self))
-        self.half_width = surface_width // 2
+        self.halfWidth = surface_width // 2
         self.half_height = surface_height // 2
         self.visible = True
         self.surface = Surface(
@@ -46,7 +46,7 @@ class SurfaceObject:
         """Returns true when visible states changed."""
         if self.visible != visible:
             self.visible = visible
-            self.request_draw()
+            self.requestDraw()
 
     @property
     def alpha(self):
@@ -56,7 +56,7 @@ class SurfaceObject:
     def alpha(self, value):
         self.surface.set_alpha(value)
 
-    def start_blending(
+    def startBlending(
         self, start_alpha, target_alpha, time_seconds, action_on_finished=None
     ):
         """Moves the alpha value from start to target in the given time.
@@ -100,7 +100,7 @@ class SurfaceObject:
                 if self.action_on_finished_blending:
                     self.action_on_finished_blending()
 
-    def request_draw(self):
+    def requestDraw(self):
         """Sets self.was_draw_requested to true and causes draw() to be called in the next frame."""
         self.was_draw_requested = True
 

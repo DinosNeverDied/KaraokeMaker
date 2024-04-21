@@ -74,7 +74,7 @@ def get_value_on_linear_function(
     return y
 
 
-def get_value_on_linear_function_clamped(
+def getLinearValue(
     x,
     point1: tuple[float, float],
     point2: tuple[float, float],

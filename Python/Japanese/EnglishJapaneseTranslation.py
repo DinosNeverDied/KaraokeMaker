@@ -48,13 +48,13 @@ class EnglishJapaneseTranslation:
         self.japanese_words_plain = self.japanese_plain.split(" ")
         """ Without symbols and choonpu. """
 
-        self.syllable_lists = [
+        self.syllableLists = [
             split_romaji_into_syllables_with_chōonpu(word)
             for word in self.japanese_words_plain
         ]
         """ Given in choonpu. """
 
-        self.japanese_words = ["".join(it) for it in self.syllable_lists if it]
+        self.japanese_words = ["".join(it) for it in self.syllableLists if it]
         """ Given in choonpu. """
 
         self.japanese_words_count: int = len(self.japanese_words)
@@ -66,12 +66,12 @@ class EnglishJapaneseTranslation:
         """ Given in choonpu. """
 
         # For manually assigning multiple english words to the japanese term. This will be assigned
-        self.english_word_indices: list[int] = english_word_indices
+        self.englishWordIndices: list[int] = english_word_indices
         # TESTE ES IN JAPANISCH (weiß nicht obs funzt)
         self.japanese_word_indices: list[int] = japanese_word_indices
-        self.japanese_syllable_indices: list[int] = japanese_syllable_indices
+        self.japaneseSyllableIndices: list[int] = japanese_syllable_indices
 
-        for syllable_list in self.syllable_lists:
+        for syllable_list in self.syllableLists:
             self.japanese_syllables.extend(syllable_list)
         self.japanese_syllable_count: int = len(self.japanese_syllables)
 
@@ -109,9 +109,9 @@ class EnglishJapaneseTranslation:
     ) -> None:
         """Determines the indices at which position the given english/japanese words and japanese syllables occure in the sentence."""
         # Set english_word_indices
-        if self.english != "" and self.english_word_indices == []:
+        if self.english != "" and self.englishWordIndices == []:
             if self.english_words_count >= 1:
-                self.english_word_indices = find_substring_indices(
+                self.englishWordIndices = find_substring_indices(
                     [it.lower() for it in english_words],
                     [it.lower() for it in self.english_words],
                 )
@@ -131,9 +131,9 @@ class EnglishJapaneseTranslation:
                 # )
 
         # Set japanese_syllable_indices
-        if self.japanese != "" and self.japanese_syllable_indices == []:
+        if self.japanese != "" and self.japaneseSyllableIndices == []:
             if self.japanese_syllable_count >= 1:
-                self.japanese_syllable_indices = find_substring_indices(
+                self.japaneseSyllableIndices = find_substring_indices(
                     [it.lower() for it in japanese_syllables],
                     [it.lower() for it in self.japanese_syllables],
                 )
@@ -151,9 +151,9 @@ class EnglishJapaneseTranslation:
         return EnglishJapaneseTranslation(
             self.japanese_punctuated,
             self.english_punctuated,
-            self.english_word_indices,
+            self.englishWordIndices,
             self.japanese_word_indices,
-            self.japanese_syllable_indices,
+            self.japaneseSyllableIndices,
         )
 
 

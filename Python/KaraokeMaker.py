@@ -170,7 +170,7 @@ class KaraokerMaker:
         else:
             self.timestamps = KaraokeTimestamps()
 
-        # Create verse displays
+        # Create verse renderers
         self.verseRenderers: list[VerseRenderer] = []
         for index, verse in enumerate(self.verses):
             if index < self.config.startingVerseIndex:
@@ -335,8 +335,8 @@ class KaraokerMaker:
         """Reloads the config from the path and applies it (soft reset)."""
         self.config = Config(self.configPath)
         self.setSizeAndBackground()
-        for display in self.verseRenderers:
-            display.update_config(self.config)
+        for renderer in self.verseRenderers:
+            renderer.updateConfig(self.config)
         music.set_volume(self.config.audioVolume if self.config.soundEnabled else 0)
 
     @property
@@ -509,10 +509,10 @@ class KaraokerMaker:
             if key == K_f:
                 self.isFKeyDown = True
             #     if self.in_record_mode:
-            #         current_display = self.current_display
-            #         while current_display == self.current_display and self.current_display.remaining_verse_syllable_count > 1:
+            #         current_renderer = self.current_renderer
+            #         while current_renderer == self.current_renderer and self.current_renderer.remaining_verse_syllable_count > 1:
             #             self.highlight_syllable()
-            #             if self.current_display:
+            #             if self.current_renderer:
             #                 self.unhighlight_syllable()
         # Key up
         if type == KEYUP:
@@ -538,7 +538,7 @@ class KaraokerMaker:
 
         self.lastHighlightTime = self.audioTime
 
-        self.verseRenderer.advance_syllable()
+        self.verseRenderer.advanceSyllable()
 
         if self.config.waveformEnabled:
             self.waveform.markerTimes.append(self.audioTime)
@@ -578,9 +578,9 @@ class KaraokerMaker:
             )
 
     def mayBlendVerseIn(self):
-        """May blends in the next verse display."""
+        """May blends in the next verse renderer."""
 
-        # Make next display visible if its verse starts soon
+        # Make next renderer visible if its verse starts soon
         if self.verseToBlendIn:
             if self.inReplayMode:
                 # Replay mode: Advance short time before next verse starts

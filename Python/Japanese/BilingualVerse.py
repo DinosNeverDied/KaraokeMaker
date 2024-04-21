@@ -31,32 +31,32 @@ class BilingualVerse:
 
         self.longerFadeOutSeconds = longer_fade_out_seconds
 
-        self.japanese_syllables: list[str] = sum(
+        self.japaneseSyllables: list[str] = sum(
             (translation.japanese_syllables for translation in translations), []
         )
-        self.japanese_syllable_count = len(self.japanese_syllables)
+        self.japaneseSyllableCount = len(self.japaneseSyllables)
 
         self.terms: list[JapaneseTerm] = [
             JapaneseTerm(translation) for translation in translations
         ]
         self.word_count = len(self.terms)
-        self.japanese_words: list[str] = sum((term.words for term in self.terms), [])
+        self.japaneseWords: list[str] = sum((term.words for term in self.terms), [])
 
         splits = english.split(" ")
-        self.english_words: list[str] = [
+        self.englishWords: list[str] = [
             remove_nonletters(split, ["'"]) for split in splits
         ]
-        self.english_word_count = len(self.english_words)
-        self.japanese_word_count = len(self.japanese_words)
+        self.englishWordCount = len(self.englishWords)
+        self.japaneseWordCount = len(self.japaneseWords)
 
-        self.japanese_syllables: list[str] = []
+        self.japaneseSyllables: list[str] = []
         for translation in translations:
-            self.japanese_syllables.extend(translation.japanese_syllables)
+            self.japaneseSyllables.extend(translation.japanese_syllables)
 
         # Create indices of english words and japanese syllables
         for translation in translations:
             translation.set_indices(
-                self.english_words, self.japanese_words, self.japanese_syllables
+                self.englishWords, self.japaneseWords, self.japaneseSyllables
             )
 
     def to_json_dict(self):

@@ -99,7 +99,7 @@ class KaraokeTimestamps:
                 return True
         return False
 
-    def get_fill_portion(
+    def getFillPortion(
         self, current_time: float, default: float
     ):  # , offset: float = 0):
         """Gets the portion which the tone of the current time is played."""
@@ -128,7 +128,7 @@ class KaraokeTimestamps:
             if bool_by_tone(tone):
                 return tone
 
-    def get_tones_where(self, bool_by_tone) -> list[Tone]:
+    def getTonesWhere(self, bool_by_tone) -> list[Tone]:
         """Finds the first tone which satisfies the given lambda."""
         tones: list[Tone] = []
         for tone in self.tones:
@@ -155,15 +155,15 @@ class KaraokeTimestamps:
         self.old_tones = list(self.tones)
         syllable_count = 0
         for verse in verses:
-            syllable_count += verse.japanese_syllable_count
+            syllable_count += verse.japaneseSyllableCount
         if syllable_count != len(self.tones):
             info("There need to be exactly as much timestamps as syllables.")
             return
         total_index = 0
         for verse in verses:
             info("Verse:", verse.romaji)
-            for index, syllable in enumerate(verse.japanese_syllables):
-                if index < verse.japanese_syllable_count - 1:
+            for index, syllable in enumerate(verse.japaneseSyllables):
+                if index < verse.japaneseSyllableCount - 1:
                     tone = self.tones[total_index]
                     next_tone = self.tones[total_index + 1]
                     tone.end = (

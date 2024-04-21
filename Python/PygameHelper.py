@@ -6,7 +6,7 @@ from pygame import *
 from Helper import *
 
 
-def measure_text(text: str, font: Font) -> Rect:
+def measureText(text: str, font: Font) -> Rect:
     surface = font.render(text, True, Transparent)
     return surface.get_rect()
 
