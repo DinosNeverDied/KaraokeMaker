@@ -6,6 +6,7 @@
     "audioVolume": 0.4,
     "backgroundAlpha": 70,
     "colorDistanceFromWhite": true,
+    "color_distance_from_white": true,
     "currentProjectFolder": "Departure",
     "currentProjectFolders": "SekaiNoOwari CruelAngelsThesis Departure",
     "defaultHandledColor": [
@@ -27,7 +28,7 @@
     "fontSizeHighlightMultiplier": 1.01,
     "highlightFontPath": "Font/NotoSans-Regular.ttf",
     "immediatelyHighlightFirstSyllable": true,
-    "inReplayMode": false,
+    "inReplayMode": true,
     "lyricsDrawingHeightPortion": 0.7,
     "lyricsScreenWidth": 0.88,
     "maxUnhighlightedFontSize": 110,
@@ -40,9 +41,13 @@
     "spaceDistanceJapaneseMultiplier": 0.17,
     "startingVerseIndex": 0,
     "textDistanceFromBorder": 100,
+    "textDrawingHeightPortion": 0.7,
+    "textScreenWidth": 0.7,
+    "verseStartSign": "\u2014",
     "verseStartingSign": "\u2014",
     "videoOutputPath": "Output.mp4",
     "waveformEnabled": false,
+    "windoHeight": 1080,
     "windowHeight": 1080,
     "windowWidth": 1920
 }

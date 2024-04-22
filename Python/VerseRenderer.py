@@ -14,6 +14,8 @@ from PygameHelper import *
 from KaraokeTimestamps import *
 from logging import *
 
+allowedSpecialCharacters = [",", "!", "?", "'s"]
+
 
 class VerseRenderer(SurfaceObject):
     """Displays a verse in Japanese and in English at once. Colorizes the words when the music progresses."""
@@ -218,6 +220,7 @@ class VerseRenderer(SurfaceObject):
 
         # Collect syllable requests
         self.requests = []
+        """ The list of requests to draw syllables. """
 
         # Add - in replay mode
         if self.config.inReplayMode:
@@ -280,7 +283,7 @@ class VerseRenderer(SurfaceObject):
         self.englishWordRenderers = []
         self.englishWidth = 0
         y = self.config.distanceBetweenLinesMultiplier * self.fontSizeJapanese
-        for word in self.verse.englishWords:
+        for index, word in enumerate(self.verse.englishWords):
             # Create translation, create and add word renderer
             translation = next(
                 (it for it in self.verse.translations if it.english == word), None
@@ -295,8 +298,14 @@ class VerseRenderer(SurfaceObject):
             )
             renderer.offset = (self.englishWidth, y)
             self.englishWordRenderers.append(renderer)
+
             # Increment width
             self.englishWidth += self.spaceDistanceEnglish + renderer.width
+
+            if index + 1 < len(self.verse.englishWords):
+                nextWord = self.verse.englishWords[index + 1]
+                if nextWord in allowedSpecialCharacters:
+                    self.englishWidth -= self.spaceDistanceEnglish
 
     def getTotalHeight(self):
         """Gets the total height in pixels of the two fonts and the space inbetween."""
