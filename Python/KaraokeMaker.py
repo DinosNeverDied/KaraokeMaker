@@ -343,12 +343,16 @@ class KaraokerMaker:
     def audioTime(self):
         return self.audioStartTime + self.secondsSinceMusicPlaying
 
+    @property
+    def audioTimeWithDelay(self):
+        return self.audioTime + (self.config.replayDelay if self.inReplayMode else 0)
+
     def update(self):
         """All logic before drawing here"""
         pygame.display.set_caption(f"Karaoke Maker {str3(self.audioTime)}")
 
         if self.inReplayMode:
-            time = (self.audioTime + self.config.replayDelay) * self.config.audioSpeed
+            time = self.audioTimeWithDelay * self.config.audioSpeed
             if self.timestamps.timeExceedsStartTimestamp(time):
                 self.advanceSyllable()
             if self.timestamps.timeExceedsEndTimestamp(time):
@@ -359,11 +363,11 @@ class KaraokerMaker:
         self.mayBlendVerseIn()
 
         if self.previousVerseRenderer:
-            self.previousVerseRenderer.update(self.audioTime)
+            self.previousVerseRenderer.update(self.audioTimeWithDelay)
         if self.verseRenderer:
-            self.verseRenderer.update(self.audioTime)
+            self.verseRenderer.update(self.audioTimeWithDelay)
         if self.nextVerseRenderer:
-            self.nextVerseRenderer.update(self.audioTime)
+            self.nextVerseRenderer.update(self.audioTimeWithDelay)
 
         if self.isFKeyDown and self.inRecordMode:
             self.advanceSyllable()
@@ -536,7 +540,7 @@ class KaraokerMaker:
         if self.verseRenderer.state == VerseState.AtVerseEnd:
             self.advanceVerse()
 
-        self.lastHighlightTime = self.audioTime
+        self.lastHighlightTime = self.audioTimeWithDelay
 
         self.verseRenderer.advanceSyllable()
 
@@ -591,7 +595,7 @@ class KaraokerMaker:
                     if tone != self.lastTone:
                         info(f"Next start: {tone}")
                         self.lastTone = tone
-                    timeToNextVerse = tone.start - self.audioTime
+                    timeToNextVerse = tone.start - self.audioTimeWithDelay
                     # info("time to next verse:", time_to_next_verse)x
                     if timeToNextVerse < self.config.fadeInTime:
                         printBlending(

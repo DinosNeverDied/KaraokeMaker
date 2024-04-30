@@ -102,9 +102,9 @@
         ]
     },
     {
-        "kanji": "\u5fc5\u305a\u610f\u5473\u304c\u3042\u308b",
-        "japanese": "Umaretekita koto ni",
-        "english": "Being born (noun)",
+        "kanji": "\u5fc5\u305a\u610f\u5473\u304c\u3042\u308b \u5fc5\u305a\u610f\u5473\u304c\u3042\u308b",
+        "japanese": "Umaretekita koto ni kanarazu imi ga aru",
+        "english": "Being born (noun) certainly has meaning",
         "translations": [
             [
                 "Umaretekita",
@@ -113,15 +113,7 @@
             [
                 "koto",
                 "(noun)"
-            ]
-        ],
-        "notes": "umareru = to be born; kimasu = come/arrive"
-    },
-    {
-        "kanji": "\u5fc5\u305a\u610f\u5473\u304c\u3042\u308b",
-        "japanese": "kanarazu imi ga aru",
-        "english": "certainly has meaning",
-        "translations": [
+            ],
             [
                 "kanarazu",
                 "certainly"
@@ -131,7 +123,8 @@
                 "meaning"
             ],
             [ "aru", "has"]
-        ]
+        ],
+        "notes": "umareru = to be born; kimasu = come/arrive"
     },
     {
         "english": "You can smile again",

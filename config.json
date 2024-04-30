@@ -25,7 +25,7 @@
     "fontPath": "Font/NotoSans-Regular.ttf",
     "fontSize": 40,
     "fontSizeEnglishMultiplier": 0.8,
-    "fontSizeHighlightMultiplier": 1.01,
+    "fontSizeHighlightMultiplier": 1.00,
     "highlightFontPath": "Font/NotoSans-Regular.ttf",
     "immediatelyHighlightFirstSyllable": true,
     "inReplayMode": true,
