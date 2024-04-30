@@ -67,10 +67,12 @@ class VerseRenderer(SurfaceObject):
         self.setup()
         self.requestDraw()
 
+        self.lastAudioTime = None
+
     def getFittingTranslation(self, englishWordIndex) -> EnglishJapaneseTranslation:
         """Gets the translation in the verse where the english word index matches."""
         for translation in self.verse.translations:
-            if not translation.englishWordIndices:
+            if translation.english and not translation.englishWordIndices:
                 warn("ENGLISH WORD INDICES ARE MISSING.")
             if (
                 englishWordIndex in translation.englishWordIndices
@@ -450,7 +452,8 @@ class VerseRenderer(SurfaceObject):
         super().update()
 
         # Update fill portion in replay mode on each update
-        if self.config.inReplayMode:
+        if self.config.inReplayMode and self.lastAudioTime != audioTime:
+            self.lastAudioTime = audioTime
 
             # Get tones which is in the associated verse
             tonesInVerse = self.timestamps.getTonesWhere(
@@ -461,11 +464,11 @@ class VerseRenderer(SurfaceObject):
             verseEndTime = tonesInVerse[-1].end
 
             timeUntilVerseStarts = audioTime - verseStartTime
-            fashFillTime = 0.75 * self.config.fadeInTime
-            if -fashFillTime < timeUntilVerseStarts:
+            dashFillTime = 0.75 * self.config.fadeInTime
+            if -dashFillTime < timeUntilVerseStarts:
                 # Set fill portion for starting dash
                 self.fillPortionStartingDash = getLinearValue(
-                    timeUntilVerseStarts, (-fashFillTime, 0), (0, 1), 0, 1
+                    timeUntilVerseStarts, (-dashFillTime, 0), (0, 1), 0, 1
                 )
                 self.requestDraw()
 

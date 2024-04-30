@@ -44,6 +44,7 @@ class Config:
         self.audioSpeed: float = 1
         self.audioStartingTime: float = 0
         self.fadeInTime: int = 2
+        """ The time it needs until a verse becomes fully opaque. """
         self.fadeOutTime: int = 2
         self.maxVerseCount: int = 1
         self.defaultHandledColor: tuple = Gray

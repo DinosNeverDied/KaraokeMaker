@@ -164,9 +164,12 @@ class WordRenderer(SurfaceObject):
 
                 self.blit(override_surface, intent.offset)
 
-            info(
-                f"Drawed: {self.text} with color {filled_color} and fill portion {fillPortion}"
-            )
+            info(f"Drawed: {self.text} | fill = {str2(fillPortion)} {filled_color}")
+
+            if 0.9612 < fillPortion < 0.9614:
+                pass
+            if self.text == "—" and filled_color == (220, 140, 20):
+                pass
 
         return (self.width, self.height)
 
