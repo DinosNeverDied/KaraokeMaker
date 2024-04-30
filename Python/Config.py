@@ -20,6 +20,7 @@ class Config:
         self.textScreenWidth: float = 0.7  # 1 = full width
         self.maxUnhighlightedFontSize: int = 100
         self.spaceDistanceJapaneseMultiplier: float = 0.15
+        self.spaceDistanceJapaneseWordMultiplier: float = 0.22
         self.spaceDistanceEnglishMultiplier: float = 0.2
         self.distanceBetweenLinesMultiplier: float = 1.1
         self.textDrawingHeightPortion: float = 0.7

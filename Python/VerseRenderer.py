@@ -212,6 +212,9 @@ class VerseRenderer(SurfaceObject):
         self.spaceDistanceRomaji = (
             self.config.spaceDistanceJapaneseMultiplier * self.fontSizeJapanese
         )
+        self.spaceDistanceRomajiBetweenWords = (
+            self.config.spaceDistanceJapaneseWordMultiplier * self.fontSizeJapanese
+        )
         """ The distance (in pixels?) between to TextDisplays in this verse. """
         self.spaceDistanceEnglish = (
             self.config.spaceDistanceEnglishMultiplier * self.fontSizeJapanese
@@ -276,7 +279,7 @@ class VerseRenderer(SurfaceObject):
                 self.japaneseWidth += self.spaceDistanceRomaji + renderer.width
             elif isinstance(request, WhitespaceRequest):
                 # Increment width
-                self.japaneseWidth += self.spaceDistanceRomaji
+                self.japaneseWidth += self.spaceDistanceRomajiBetweenWords
 
     def createEnglishWordRenderers(self):
         """Measure total english width and create text renderers"""

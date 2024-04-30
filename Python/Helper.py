@@ -110,7 +110,7 @@ def calculate_average(float_list):
 
 
 def remove_nonletters(
-    text, allow_whitespace=True, allowed_nonletters=["'", ",", "!", "?"]
+    text, allow_whitespace=True, allowed_nonletters=["'", ",", "!", "?", "(", ")"]
 ):
     if allow_whitespace:
         return "".join(
