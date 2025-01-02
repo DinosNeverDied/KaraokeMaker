@@ -1,3 +1,5 @@
+import threading
+import threading
 import pygame
 from pygame.locals import *
 import os
@@ -15,10 +17,23 @@ from KaraokeTimestamps import *
 from logging import *
 from pathlib import Path
 
-music = pygame.mixer.music
+audioTrack = pygame.mixer.music
 
 
 class KaraokerMaker:
+
+    def monitor_audio(self):
+        """Thread function to monitor and pause audio if it runs ahead of game time."""
+        while self.running:
+            # Get current audio playback position (in milliseconds)
+            audio_time = audioTrack.get_pos() / 1000  # Convert to seconds
+
+            # If audio time exceeds game time by a threshold, pause the music
+            if audio_time > self.gameTime + 0.150:  # Allow a slight tolerance
+                print(f"PAUSE: {audio_time} > {self.gameTime} + 0.150")
+                self.pause()
+
+            time.sleep(0.01)  # Small delay to reduce CPU usage
 
     def __init__(self):
 
@@ -27,7 +42,6 @@ class KaraokerMaker:
         # Setup pygame
         pygame.init()
         pygame.mixer.init()
-        pygame.display.set_caption("Karaoke Maker")
         pygame.display.set_icon(pygame.image.load("ChannelIcon/Karaoke-32x32.png"))
         self.clock = pygame.time.Clock()
 
@@ -72,12 +86,14 @@ class KaraokerMaker:
 
         # Start pygame loop
         self.running = True
+        threading.Thread(target=self.monitor_audio, daemon=True).start()
         while self.running:
             self.handleEvents()
             self.update()
             self.draw()
             pygame.display.update()
-            self.clock.tick(30)  # Adjust the fps for playback speed
+            self.clock.tick(30)  # Adjust the fps to 30 fps
+            self.gameTime += 0.0333
 
     @property
     def previousVerseRenderer(self) -> VerseRenderer:
@@ -143,12 +159,12 @@ class KaraokerMaker:
         self.audioStartTime = 0
 
         # Load audio
-        music.load(audioPath)
+        audioTrack.load(audioPath)
         self.audioLength = pygame.mixer.Sound(audioPath).get_length()
-        if self.config.soundEnabled:
-            music.play()
+
         self.updateVolume()
         self.forwardOrRewindMusic(self.config.audioStartingTime)
+        self.gameTime = self.config.audioStartingTime
 
         # Setup waveform
         if self.config.waveformEnabled:
@@ -248,17 +264,27 @@ class KaraokerMaker:
             )
 
         bringWindowToForeground()
+        self.set_window_caption()
+
+        if self.config.soundEnabled:
+            audioTrack.play()
 
     def saveTimestamps(self):
         self.timestamps.save(self.timestampPath)
 
     def playOrPause(self):
         if self.buttonToPlay.text == "Play":
-            music.unpause()
-            self.buttonToPlay.text = "Pause"
+            self.play()
         else:
-            music.pause()
-            self.buttonToPlay.text = "Play"
+            self.pause()
+
+    def play(self):
+        audioTrack.unpause()
+        self.buttonToPlay.text = "Pause"
+
+    def pause(self):
+        audioTrack.pause()
+        self.buttonToPlay.text = "Play"
 
     def toggleMode(self):
         """Change between replay and record mode."""
@@ -279,8 +305,8 @@ class KaraokerMaker:
     def muteOrUnmute(self):
         if self.buttonToMute.text == "Unmute":
             # Start playing if not started yet
-            if music.get_pos() == -1:
-                music.play()
+            if audioTrack.get_pos() == -1:
+                audioTrack.play()
             self.config.soundEnabled = True
             self.buttonToMute.text = "Mute"
         else:
@@ -320,7 +346,9 @@ class KaraokerMaker:
 
     def updateVolume(self):
         """Updates the pygame sound volume with the config sound settings."""
-        music.set_volume(self.config.audioVolume if self.config.soundEnabled else 0)
+        audioTrack.set_volume(
+            self.config.audioVolume if self.config.soundEnabled else 0
+        )
 
     def checkForConfigChange(self):
         """Checks if the change timestamp of the config.json changed, e.g. when self.config.save() was called."""
@@ -337,19 +365,26 @@ class KaraokerMaker:
         self.setSizeAndBackground()
         for renderer in self.verseRenderers:
             renderer.updateConfig(self.config)
-        music.set_volume(self.config.audioVolume if self.config.soundEnabled else 0)
+        audioTrack.set_volume(
+            self.config.audioVolume if self.config.soundEnabled else 0
+        )
 
     @property
     def audioTime(self):
-        return self.audioStartTime + self.secondsSinceMusicPlaying
+        return self.audioStartTime + self.secondsInAudioTrack
 
     @property
     def audioTimeWithDelay(self):
         return self.audioTime + (self.config.replayDelay if self.inReplayMode else 0)
 
+    def set_window_caption(self):
+        pygame.display.set_caption(
+            f"Karaoke Maker {str3(self.audioTime)} / {str3(self.gameTime)}"
+        )
+
     def update(self):
         """All logic before drawing here"""
-        pygame.display.set_caption(f"Karaoke Maker {str3(self.audioTime)}")
+        self.set_window_caption()
 
         if self.inReplayMode:
             time = self.audioTimeWithDelay * self.config.audioSpeed
@@ -460,16 +495,16 @@ class KaraokerMaker:
                     self.unhighlightSyllable()
 
     @property
-    def secondsSinceMusicPlaying(self):
-        return 0.001 * music.get_pos()
+    def secondsInAudioTrack(self):
+        return 0.001 * audioTrack.get_pos()
 
-    def forwardOrRewindMusic(self, delta_seconds):
+    def forwardOrRewindMusic(self, delta_seconds: float):
         """Jumps the given time delta in the music."""
         # All times are given in seconds
         oldPosition = self.audioTime
         newPosition = max(0, oldPosition + delta_seconds)
-        music.rewind()
-        music.play(0, newPosition)
+        audioTrack.rewind()
+        audioTrack.play(0, newPosition)
         self.audioStartTime = newPosition
         info(f"Jumped in music from {oldPosition} to {newPosition}")
 
