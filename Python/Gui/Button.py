@@ -52,6 +52,9 @@ class Button:
 
     def checkClick(self, position):
         """Invokes on_click if the position collides with this button and returns true."""
+        if not self.visible:
+            return
+
         collides = self.checkCollission(position)
         if collides:
             self.on_click()
