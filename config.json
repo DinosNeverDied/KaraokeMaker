@@ -2,7 +2,7 @@
     "MINUS SIGNS: - \u2212 \u2013 \u2014 (last doesnt work)": "",
     "audioPath": "The Cruel Angel's Thesis.mp3",
     "audioSpeed": 1,
-    "audioStartingTime": 30,
+    "audioStartingTime": 0,
     "audioVolume": 0.4,
     "backgroundAlpha": 70,
     "colorDistanceFromWhite": true,

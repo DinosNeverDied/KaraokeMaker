@@ -12,13 +12,15 @@ from RomajiToHiragana import romajiToJapanese
 from Stopwatch import Stopwatch
 import spacy
 
-# This may be neccessary if wordnet is not downloaded on this device
-# if True:
-#     nltk.download("stopwords")
-#     nltk.download("wordnet")
+try:
+    stopwords = stopwords.words("english")
+except LookupError:
+    # This may be neccessary if wordnet is not downloaded on this device
+    nltk.download("stopwords")
+    nltk.download("wordnet")
+    stopwords = stopwords.words("english")
 
 jam = Jamdict("jamdict.db")  # pip install --upgrade jamdict jamdict-data
-stopwords = stopwords.words("english")
 particles = ["no", "wa"]
 
 lemmatizer = nltk.WordNetLemmatizer()
