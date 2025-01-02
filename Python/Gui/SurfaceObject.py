@@ -57,7 +57,12 @@ class SurfaceObject:
         self.surface.set_alpha(value)
 
     def startBlending(
-        self, start_alpha, target_alpha, time_seconds, action_on_finished=None
+        self,
+        start_alpha,
+        target_alpha,
+        blending_seconds,
+        action_on_finished=None,
+        currentTime=None,
     ):
         """Moves the alpha value from start to target in the given time.
         Can use target values outside of 0..255 in order to stay at 100 % before fading out.
@@ -65,17 +70,17 @@ class SurfaceObject:
         self.blending = True
         self.start_alpha = start_alpha
         self.target_alpha = target_alpha
-        self.blending_start_time = time.time()
-        self.blending_duration = time_seconds
+        self.blending_start_time = currentTime
+        self.blending_duration = blending_seconds
         self.action_on_finished_blending = action_on_finished
 
         if target_alpha != 0:
             self.visible = True
 
-    def update(self):
+    def update(self, currentTime=None):
         """Do logic here."""
         if self.blending:
-            current_blending_duration = time.time() - self.blending_start_time
+            current_blending_duration = currentTime - self.blending_start_time
             blending_progress = min(
                 1, current_blending_duration / self.blending_duration
             )

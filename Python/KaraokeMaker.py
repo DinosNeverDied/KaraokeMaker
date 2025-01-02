@@ -360,7 +360,7 @@ class KaraokerMaker:
 
         self.checkForConfigChange()
 
-        self.mayBlendVerseIn()
+        self.checkBlendVerseIn()
 
         if self.previousVerseRenderer:
             self.previousVerseRenderer.update(self.audioTimeWithDelay)
@@ -572,7 +572,9 @@ class KaraokerMaker:
 
     def advanceVerse(self):
         """Blends out the current verse and increments the verse index."""
-        self.verseRenderer.blendOut(self.verseRenderer.verse.longerFadeOutSeconds)
+        self.verseRenderer.blendOut(
+            self.audioTime, self.verseRenderer.verse.longerFadeOutSeconds
+        )
 
         self.verseIndex += 1
 
@@ -581,8 +583,8 @@ class KaraokerMaker:
                 f"\nCurrent VerseDisplay: {self.verseRenderer.verse} (index={self.verseIndex})"
             )
 
-    def mayBlendVerseIn(self):
-        """May blends in the next verse renderer."""
+    def checkBlendVerseIn(self):
+        """May blend in the next verse if its available."""
 
         # Make next renderer visible if its verse starts soon
         if self.verseToBlendIn:
@@ -601,7 +603,7 @@ class KaraokerMaker:
                         printBlending(
                             "Blending in: " + str(self.nextVerseRenderer.verse)
                         )
-                        self.verseToBlendIn.blendIn()
+                        self.verseToBlendIn.blendIn(self.audioTime)
                         self.verseIndexToBlendeIn += 1
             else:
                 # Record mode: Advance at third last syllable
@@ -614,9 +616,9 @@ class KaraokerMaker:
                         printBlending(
                             "Blending in: " + str(self.nextVerseRenderer.verse)
                         )
-                        self.nextVerseRenderer.blendIn()
+                        self.nextVerseRenderer.blendIn(self.audioTime)
 
 
 def printBlending(text):
-    if False:
+    if True:
         info(text)

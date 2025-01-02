@@ -82,13 +82,23 @@ class VerseRenderer(SurfaceObject):
         else:
             return None
 
-    def blendIn(self, timeOffset=0, callback=None):
+    def blendIn(self, currentTime, timeOffset=0, callback=None):
         info(f"Blending in: {self.verse}")
-        self.startBlending(0, 350, self.config.fadeInTime + timeOffset, callback)
 
-    def blendOut(self, timeOffset=0):
+        if "Taiyou" in self.verse.japaneseWords:
+            pass
+        for word in self.verse.japaneseWords:
+            if "taiy" in word:
+                pass
+        self.startBlending(
+            0, 350, self.config.fadeInTime + timeOffset, callback, currentTime
+        )
+
+    def blendOut(self, currentTime, timeOffset=0):
         info(f"Blending out: {self.verse}")
-        self.startBlending(350, 0, self.config.fadeOutTime + timeOffset)
+        self.startBlending(
+            350, 0, self.config.fadeOutTime + timeOffset, currentTime=currentTime
+        )
 
     @property
     def maxWidthUsingDefaultFont(self):
@@ -449,7 +459,7 @@ class VerseRenderer(SurfaceObject):
         )
 
     def update(self, audioTime):
-        super().update()
+        super().update(audioTime)
 
         # Update fill portion in replay mode on each update
         if self.config.inReplayMode and self.lastAudioTime != audioTime:
