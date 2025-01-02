@@ -77,33 +77,33 @@ class SurfaceObject:
         if target_alpha != 0:
             self.visible = True
 
-    def update(self, currentTime=None):
-        """Do logic here."""
-        if self.blending:
-            current_blending_duration = currentTime - self.blending_start_time
-            blending_progress = min(
-                1, current_blending_duration / self.blending_duration
-            )
+    def process_blending(self, currentTime=None):
+        """Does the blending logic."""
+        if not self.blending:
+            return
 
-            # self.info("alpha:" + str(self.alpha))
-            new_alpha = clamp(
-                int(
-                    self.start_alpha
-                    + (self.target_alpha - self.start_alpha) * blending_progress
-                ),
-                0,
-                255,
-            )
-            if self.alpha != new_alpha:
-                self.alpha = new_alpha
-                self.was_draw_requested = True
+        current_blending_duration = currentTime - self.blending_start_time
+        blending_progress = min(1, current_blending_duration / self.blending_duration)
 
-            if blending_progress == 1:
-                self.blending = False
-                if self.alpha == 0:
-                    self.visible = False
-                if self.action_on_finished_blending:
-                    self.action_on_finished_blending()
+        # self.info("alpha:" + str(self.alpha))
+        new_alpha = clamp(
+            int(
+                self.start_alpha
+                + (self.target_alpha - self.start_alpha) * blending_progress
+            ),
+            0,
+            255,
+        )
+        if self.alpha != new_alpha:
+            self.alpha = new_alpha
+            self.was_draw_requested = True
+
+        if blending_progress == 1:
+            self.blending = False
+            if self.alpha == 0:
+                self.visible = False
+            if self.action_on_finished_blending:
+                self.action_on_finished_blending()
 
     def requestDraw(self):
         """Sets self.was_draw_requested to true and causes draw() to be called in the next frame."""

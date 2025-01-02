@@ -20,8 +20,10 @@ class BilingualVerse:
         english: str,
         translations: list[EnglishJapaneseTranslation],
         longer_fade_out_seconds=0,
+        add_empty_translations: bool = True,
     ):
-        self.add_empty_translations(romaji, translations)
+        if add_empty_translations:
+            self.add_empty_translations(romaji, translations)
 
         self.romaji = romaji
         self.kana = romajiToJapanese(romaji)

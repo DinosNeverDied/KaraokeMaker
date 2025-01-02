@@ -80,7 +80,7 @@ class KaraokerMaker:
             self.clock.tick(30)  # Adjust the fps for playback speed
 
     @property
-    def previousVerseRenderer(self):
+    def previousVerseRenderer(self) -> VerseRenderer:
         return (
             self.verseRenderers[self.verseIndex - 1]
             if self.verseIndex - 1 >= 0
@@ -88,7 +88,7 @@ class KaraokerMaker:
         )
 
     @property
-    def verseRenderer(self):
+    def verseRenderer(self) -> VerseRenderer:
         return (
             self.verseRenderers[self.verseIndex]
             if self.verseIndex < len(self.verseRenderers)
@@ -96,7 +96,7 @@ class KaraokerMaker:
         )
 
     @property
-    def nextVerseRenderer(self):
+    def nextVerseRenderer(self) -> VerseRenderer:
         return (
             self.verseRenderers[self.verseIndex + 1]
             if self.verseIndex + 1 < len(self.verseRenderers)
@@ -104,7 +104,7 @@ class KaraokerMaker:
         )
 
     @property
-    def verseToBlendIn(self):
+    def verseToBlendIn(self) -> VerseRenderer:
         return (
             self.verseRenderers[self.verseIndexToBlendeIn]
             if self.verseIndexToBlendeIn < len(self.verseRenderers)
@@ -112,11 +112,11 @@ class KaraokerMaker:
         )
 
     @property
-    def inReplayMode(self):
+    def inReplayMode(self) -> bool:
         return self.config.inReplayMode
 
     @property
-    def inRecordMode(self):
+    def inRecordMode(self) -> bool:
         return not self.config.inReplayMode
 
     @inReplayMode.setter

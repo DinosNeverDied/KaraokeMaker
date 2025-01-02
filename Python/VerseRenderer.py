@@ -88,7 +88,7 @@ class VerseRenderer(SurfaceObject):
         if "Taiyou" in self.verse.japaneseWords:
             pass
         for word in self.verse.japaneseWords:
-            if "taiy" in word:
+            if "Taiy" in word:
                 pass
         self.startBlending(
             0, 350, self.config.fadeInTime + timeOffset, callback, currentTime
@@ -458,44 +458,47 @@ class VerseRenderer(SurfaceObject):
             else self.highlightedTranslation
         )
 
-    def update(self, audioTime):
-        super().update(audioTime)
+    def update(self, audioTime: float):
+        """Sets the highlighting of the words in correspondance to the audio time."""
+        self.process_blending(audioTime)
 
         # Update fill portion in replay mode on each update
-        if self.config.inReplayMode and self.lastAudioTime != audioTime:
-            self.lastAudioTime = audioTime
+        if not self.config.inReplayMode or not self.lastAudioTime != audioTime:
+            return
 
-            # Get tones which is in the associated verse
-            tonesInVerse = self.timestamps.getTonesWhere(
-                lambda tone: tone.verseIndex == self.verseIndex
+        self.lastAudioTime = audioTime
+
+        # Get tones which is in the associated verse
+        tonesInVerse = self.timestamps.getTonesWhere(
+            lambda tone: tone.verseIndex == self.verseIndex
+        )
+
+        verseStartTime = tonesInVerse[0].start
+        verseEndTime = tonesInVerse[-1].end
+
+        timeUntilVerseStarts = audioTime - verseStartTime
+        dashFillTime = 0.75 * self.config.fadeInTime
+        if -dashFillTime < timeUntilVerseStarts:
+            # Set fill portion for starting dash
+            self.fillPortionStartingDash = getLinearValue(
+                timeUntilVerseStarts, (-dashFillTime, 0), (0, 1), 0, 1
+            )
+            self.requestDraw()
+
+        if audioTime < verseStartTime:
+            fillPortion = 0
+        elif audioTime > verseEndTime:
+            fillPortion = 1
+        else:
+            # Request redraw if fill portion changes
+            fillPortion = self.timestamps.getFillPortion(
+                audioTime, 1 if self.fillPortion > 0 else 0
             )
 
-            verseStartTime = tonesInVerse[0].start
-            verseEndTime = tonesInVerse[-1].end
-
-            timeUntilVerseStarts = audioTime - verseStartTime
-            dashFillTime = 0.75 * self.config.fadeInTime
-            if -dashFillTime < timeUntilVerseStarts:
-                # Set fill portion for starting dash
-                self.fillPortionStartingDash = getLinearValue(
-                    timeUntilVerseStarts, (-dashFillTime, 0), (0, 1), 0, 1
-                )
-                self.requestDraw()
-
-            if audioTime < verseStartTime:
-                fillPortion = 0
-            elif audioTime > verseEndTime:
-                fillPortion = 1
-            else:
-                # Request redraw if fill portion changes
-                fillPortion = self.timestamps.getFillPortion(
-                    audioTime, 1 if self.fillPortion > 0 else 0
-                )
-
-            if self.fillPortion != fillPortion:
-                self.fillPortion = fillPortion
-                self.requestDraw()
-                # info("Fill:", str2(self.fill))
+        if self.fillPortion != fillPortion:
+            self.fillPortion = fillPortion
+            self.requestDraw()
+            # info("Fill:", str2(self.fill))
 
     def drawEnglish(self):
         """Draw all english words."""
