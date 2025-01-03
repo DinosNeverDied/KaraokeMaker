@@ -9,6 +9,8 @@ from pygame.mask import *
 from logging import *
 from ColorHelper import *
 
+loggingEnabled = False
+
 
 class WordRenderer(SurfaceObject):
     """Shows a text that can be filled from left to right in Karaoke stlye."""
@@ -116,7 +118,7 @@ class WordRenderer(SurfaceObject):
         if color_changes:
             logging_text += f"| 🎨 {self.filledColor} ➡ {filled_color}"
 
-        if logging_text:
+        if logging_text and loggingEnabled:
             info(f"{self.text}: {logging_text}")
 
         self.highlighted = highlighted
@@ -164,7 +166,8 @@ class WordRenderer(SurfaceObject):
 
                 self.blit(override_surface, intent.offset)
 
-            info(f"Drawed: {self.text} | fill = {str2(fillPortion)} {filled_color}")
+            if loggingEnabled:
+                info(f"Drawed: {self.text} | fill = {str2(fillPortion)} {filled_color}")
 
             if 0.9612 < fillPortion < 0.9614:
                 pass

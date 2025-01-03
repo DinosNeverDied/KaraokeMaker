@@ -22,20 +22,38 @@ audioTrack = pygame.mixer.music
 
 class KaraokerMaker:
 
-    def monitor_audio(self):
-        """Thread function to monitor and pause audio if it runs ahead of game time."""
-        while self.running:
-            # Get current audio playback position (in milliseconds)
-            audio_time = audioTrack.get_pos() / 1000  # Convert to seconds
+    @property
+    def timePlayingSinceLastJump(self):
+        return time.time() - self.timeAudioTrackPositionGotSet
 
-            # If audio time exceeds game time by a threshold, pause the music
-            if audio_time > self.gameTime + 0.150:  # Allow a slight tolerance
-                print(f"PAUSE: {audio_time} > {self.gameTime} + 0.150")
-                self.pause()
+    @property
+    def audioTime(self):
+        return self.lastAudioJumpPosition + self.timePlayingSinceLastJump
 
-            time.sleep(0.01)  # Small delay to reduce CPU usage
+    def forwardOrRewindAudio(self, deltaSeconds: float):
+        """Jumps the given time delta in the music."""
+        # All times are given in seconds
+        newPosition = max(0, self.audioTime + deltaSeconds)
+        self.jumpToAudioPosition(newPosition)
+        # music.rewind()
+
+    def jumpToAudioPosition(self, newPosition: float):
+        # If playing
+        if pygame.mixer.music.get_busy():
+            oldPosition = self.audioTime
+            audioTrack.set_pos(newPosition)
+            self.lastAudioJumpPosition = newPosition
+            self.timeAudioTrackPositionGotSet = time.time()
+            info(
+                f"Jumped in music from {str3(oldPosition)} to {str3(newPosition)} EIG {str3(self.audioTime)}"
+            )
+        else:
+            audioTrack.rewind()
+            audioTrack.play(0, newPosition)
 
     def __init__(self):
+        self.timeAudioTrackPositionGotSet = 0
+        self.lastAudioJumpPosition = 0
 
         Stopwatch.Start()
 
@@ -73,8 +91,6 @@ class KaraokerMaker:
         self.highlightedTranslation = None
         self.buttons: list[Button] = []
 
-        self.audioStartTime = 0
-
         # Setup filewatcher
         self.configChangeTimestamp = os.stat(self.configPath).st_mtime
         self.configChangeCheckingEnabled = True
@@ -84,9 +100,11 @@ class KaraokerMaker:
 
         Stopwatch.Info("INFOTIME: resetted")
 
+        self.play()
+        self.jumpToAudioPosition(0)
+
         # Start pygame loop
         self.running = True
-        threading.Thread(target=self.monitor_audio, daemon=True).start()
         while self.running:
             self.handleEvents()
             self.update()
@@ -94,6 +112,11 @@ class KaraokerMaker:
             pygame.display.update()
             self.clock.tick(30)  # Adjust the fps to 30 fps
             self.gameTime += 0.0333
+
+            info(f"{self.timePlayingSinceLastJump} vs {audioTrack.get_pos() / 0.001}")
+            if abs(self.gameTime - self.audioTime) > 0.100:
+                self.jumpToAudioPosition(self.gameTime)
+                print("JUMP")
 
     @property
     def previousVerseRenderer(self) -> VerseRenderer:
@@ -155,15 +178,12 @@ class KaraokerMaker:
 
         self.setSizeAndBackground()
 
-        # Initialize audio
-        self.audioStartTime = 0
-
         # Load audio
         audioTrack.load(audioPath)
         self.audioLength = pygame.mixer.Sound(audioPath).get_length()
 
         self.updateVolume()
-        self.forwardOrRewindMusic(self.config.audioStartingTime)
+        self.forwardOrRewindAudio(self.config.audioStartingTime)
         self.gameTime = self.config.audioStartingTime
 
         # Setup waveform
@@ -370,11 +390,8 @@ class KaraokerMaker:
         )
 
     @property
-    def audioTime(self):
-        return self.audioStartTime + self.secondsInAudioTrack
-
-    @property
     def audioTimeWithDelay(self):
+        """Add small offset for more perfect alignment due to human reaction time of annotator."""
         return self.audioTime + (self.config.replayDelay if self.inReplayMode else 0)
 
     def set_window_caption(self):
@@ -494,22 +511,6 @@ class KaraokerMaker:
                 if self.inRecordMode:
                     self.unhighlightSyllable()
 
-    @property
-    def secondsInAudioTrack(self):
-        return 0.001 * audioTrack.get_pos()
-
-    def forwardOrRewindMusic(self, delta_seconds: float):
-        """Jumps the given time delta in the music."""
-        # All times are given in seconds
-        oldPosition = self.audioTime
-        newPosition = max(0, oldPosition + delta_seconds)
-        audioTrack.rewind()
-        audioTrack.play(0, newPosition)
-        self.audioStartTime = newPosition
-        info(f"Jumped in music from {oldPosition} to {newPosition}")
-
-        # music.rewind()
-
     def processKeyInput(self, key, type):
         # Key down
         if type == KEYDOWN:
@@ -535,9 +536,9 @@ class KaraokerMaker:
                         self.unhighlightSyllable()
                     self.advanceSyllable()
             if key == K_LEFT:
-                self.forwardOrRewindMusic(-2)
+                self.forwardOrRewindAudio(-2)
             if key == K_RIGHT:
-                self.forwardOrRewindMusic(2)
+                self.forwardOrRewindAudio(2)
 
             if key == K_r:
                 self.reset()
