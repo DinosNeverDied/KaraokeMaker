@@ -16,6 +16,8 @@ from logging import *
 
 allowedSpecialCharacters = [",", "!", "?", "'s"]
 
+infoLoggingEnabled = False
+
 
 class VerseRenderer(SurfaceObject):
     """Displays a verse in Japanese and in English at once. Colorizes the words when the music progresses."""
@@ -83,7 +85,7 @@ class VerseRenderer(SurfaceObject):
             return None
 
     def blendIn(self, currentTime, timeOffset=0, callback=None):
-        info(f"Blending in: {self.verse}")
+        self.info(f"Blending in: {self.verse}")
 
         if "Taiyou" in self.verse.japaneseWords:
             pass
@@ -95,7 +97,7 @@ class VerseRenderer(SurfaceObject):
         )
 
     def blendOut(self, currentTime, timeOffset=0):
-        info(f"Blending out: {self.verse}")
+        self.info(f"Blending out: {self.verse}")
         self.startBlending(
             350, 0, self.config.fadeOutTime + timeOffset, currentTime=currentTime
         )
@@ -158,7 +160,7 @@ class VerseRenderer(SurfaceObject):
 
             return VerseState.WithinWord
         else:
-            info("Verse state is invalid!")
+            self.info("Verse state is invalid!")
             return VerseState.Invalid
 
     @property
@@ -174,7 +176,7 @@ class VerseRenderer(SurfaceObject):
     @property
     def currentJapaneseSyllable(self):
         if self.syllableIndex >= self.verse.japaneseSyllableCount:
-            info("No current japanese syllable available")
+            self.info("No current japanese syllable available")
             return ""
 
         return self.verse.japaneseSyllables[self.syllableIndex]
@@ -190,7 +192,7 @@ class VerseRenderer(SurfaceObject):
 
     def setup(self):
         """Sets up all configuration (scaling, spacing) for the current verse."""
-        info("Setting up verse renderer")
+        self.info("Setting up verse renderer")
 
         # Calculate scaling factor (to fill the screen nicely) and font sizes
         scale = (
@@ -348,11 +350,11 @@ class VerseRenderer(SurfaceObject):
         """Goes to the next syllable or word. Returns true when end is reached."""
 
         if self.syllableIndexExceededCount:
-            info("Verse is already finished")
+            self.info("Verse is already finished")
             return
 
         if self.isSyllableHighlighted:
-            info(
+            self.info(
                 f"Syllable {self.currentJapaneseSyllable} is highlighted already. Quitting."
             )
             return
@@ -364,7 +366,7 @@ class VerseRenderer(SurfaceObject):
         self.isSyllableHighlighted = True
         self.requestDraw()
 
-        info(f"Highlighting syllable: {self.currentJapaneseSyllable}")
+        self.info(f"Highlighting syllable: {self.currentJapaneseSyllable}")
 
     def finishSyllable(self):
         """Unhighlights the current syllable if unhighlighting is enabled."""
@@ -374,7 +376,7 @@ class VerseRenderer(SurfaceObject):
 
         self.requestDraw()
 
-        info(f"Finishing syllable: {self.currentJapaneseSyllable}")
+        self.info(f"Finishing syllable: {self.currentJapaneseSyllable}")
 
     def draw(self):
         """Resets the surface and draws japanese and english lyrics to it."""
@@ -561,3 +563,7 @@ class VerseRenderer(SurfaceObject):
 
     def __repr__(self):
         return f"VerseDisplay {self.verseIndex}: {self.verse}"
+
+    def info(self, text):
+        if infoLoggingEnabled:
+            info(text)

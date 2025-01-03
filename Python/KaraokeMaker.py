@@ -19,16 +19,31 @@ from pathlib import Path
 
 audioTrack = pygame.mixer.music
 
+infoLoggingEnabled = False
+
 
 class KaraokerMaker:
 
-    @property
-    def timePlayingSinceLastJump(self):
-        return time.time() - self.timeAudioTrackPositionGotSet
+    def monitor_audio(self):
+        """Thread function to monitor and pause audio if it runs ahead of game time."""
+        while self.running:
+            startTime = time.time()
 
-    @property
-    def audioTime(self):
-        return self.lastAudioJumpPosition + self.timePlayingSinceLastJump
+            time.sleep(0.5 / self.fps)  # Small delay to reduce CPU usage
+
+            internalAudioPos = 0.001 * audioTrack.get_pos()
+            distance = abs(self.internalAudioPos - internalAudioPos)
+            if distance > 2 / self.fps:
+                print(
+                    f"There is a jump of {str3(distance)}. Jumping back to {str3(self.referenceTime)}"
+                )
+                self.jumpToAudioPosition(self.referenceTime)
+            self.internalAudioPos = internalAudioPos
+
+            # Add time of playing
+            if pygame.mixer.music.get_busy():
+                self.audioTime += time.time() - startTime
+                # print(f"self.audioTime  = {self.audioTime }")
 
     def forwardOrRewindAudio(self, deltaSeconds: float):
         """Jumps the given time delta in the music."""
@@ -42,9 +57,9 @@ class KaraokerMaker:
         if pygame.mixer.music.get_busy():
             oldPosition = self.audioTime
             audioTrack.set_pos(newPosition)
-            self.lastAudioJumpPosition = newPosition
-            self.timeAudioTrackPositionGotSet = time.time()
-            info(
+            self.audioTime = newPosition
+
+            self.info(
                 f"Jumped in music from {str3(oldPosition)} to {str3(newPosition)} EIG {str3(self.audioTime)}"
             )
         else:
@@ -52,8 +67,9 @@ class KaraokerMaker:
             audioTrack.play(0, newPosition)
 
     def __init__(self):
-        self.timeAudioTrackPositionGotSet = 0
-        self.lastAudioJumpPosition = 0
+        self.fps = 30
+        self.audioTime = 0
+        self.internalAudioPos = 0
 
         Stopwatch.Start()
 
@@ -105,19 +121,24 @@ class KaraokerMaker:
 
         # Start pygame loop
         self.running = True
+        threading.Thread(target=self.monitor_audio, daemon=True).start()
         while self.running:
             timeAtLoopStart = time.time()
             self.handleEvents()
             self.update()
             self.draw()
             pygame.display.update()
-            self.clock.tick(30)  # Adjust the fps to 30 fps
-            self.gameTime += time.time() - timeAtLoopStart
+            self.clock.tick(self.fps)
+            if pygame.mixer.music.get_busy():
+                self.referenceTime += 1 / self.fps
+                # self.referenceTime += time.time() - timeAtLoopStart
+                # print(f"self.referenceTime  = {self.referenceTime }")
 
-            # info(f"{self.timePlayingSinceLastJump} vs {audioTrack.get_pos() / 1000}")
-            if abs(self.gameTime - self.audioTime) > 0.100:
-                self.jumpToAudioPosition(self.gameTime)
-                print("JUMP")
+            # # # self.info(f"{self.timePlayingSinceLastJump} vs {audioTrack.get_pos() / 1000}")
+            # # If audio time does not match reference time, jump to reference time
+            # if abs(self.referenceTime - self.audioTime) > 0.100:
+            #     self.jumpToAudioPosition(self.referenceTime)
+            #     print("JUMP")
 
     @property
     def previousVerseRenderer(self) -> VerseRenderer:
@@ -168,7 +189,7 @@ class KaraokerMaker:
         # Load config
         if reloadConfig:
             self.config = Config(self.configPath)
-            info(f"Reloaded config with replay mode = {self.config.inReplayMode}")
+            self.info(f"Reloaded config with replay mode = {self.config.inReplayMode}")
 
         # Get the paths
         audioPath = path.join(self.projectDirectory, "Audio.mp3")
@@ -184,8 +205,10 @@ class KaraokerMaker:
         self.audioLength = pygame.mixer.Sound(audioPath).get_length()
 
         self.updateVolume()
-        self.forwardOrRewindAudio(self.config.audioStartingTime)
-        self.gameTime = self.config.audioStartingTime
+        self.jumpToAudioPosition(self.config.audioStartingTime)
+
+        self.referenceTime = self.config.audioStartingTime
+        """ This time runs continuously while the main loop is running. This is used to detects when the application enters break mode. """
 
         # Setup waveform
         if self.config.waveformEnabled:
@@ -377,7 +400,7 @@ class KaraokerMaker:
         if self.configChangeCheckingEnabled and stamp != self.configChangeTimestamp:
             self.configChangeTimestamp = stamp
 
-            info("Config changed. Reloading config.")
+            self.info("Config changed. Reloading config.")
             self.reloadConfig()
 
     def reloadConfig(self):
@@ -397,7 +420,7 @@ class KaraokerMaker:
 
     def set_window_caption(self):
         pygame.display.set_caption(
-            f"Karaoke Maker {str3(self.audioTime)} / {str3(self.gameTime)}"
+            f"Karaoke Maker {str3(self.audioTime)} / {str3(self.referenceTime)}"
         )
 
     def update(self):
@@ -571,7 +594,7 @@ class KaraokerMaker:
             return
 
         if self.verseRenderer.isSyllableHighlighted:
-            info("Syllable is highlighted already. Unhighlighting.")
+            self.info("Syllable is highlighted already. Unhighlighting.")
             self.unhighlightSyllable()
 
         if self.verseRenderer.state == VerseState.AtVerseEnd:
@@ -602,7 +625,7 @@ class KaraokerMaker:
 
         self.verseRenderer.finishSyllable()
 
-        info(f"State: {self.verseRenderer.state}")
+        self.info(f"State: {self.verseRenderer.state}")
         # When reached end of verse, blend out current verse and set visible next verse
         if self.verseRenderer.state == VerseState.AtVerseEnd:
             self.advanceVerse()
@@ -616,7 +639,7 @@ class KaraokerMaker:
         self.verseIndex += 1
 
         if self.verseRenderer:
-            info(
+            self.info(
                 f"\nCurrent VerseDisplay: {self.verseRenderer.verse} (index={self.verseIndex})"
             )
 
@@ -632,14 +655,12 @@ class KaraokerMaker:
                 )
                 if tone:
                     if tone != self.lastTone:
-                        info(f"Next start: {tone}")
+                        self.info(f"Next start: {tone}")
                         self.lastTone = tone
                     timeToNextVerse = tone.start - self.audioTimeWithDelay
-                    # info("time to next verse:", time_to_next_verse)x
+                    # self.info("time to next verse:", time_to_next_verse)x
                     if timeToNextVerse < self.config.fadeInTime:
-                        printBlending(
-                            "Blending in: " + str(self.nextVerseRenderer.verse)
-                        )
+                        self.info("Blending in: " + str(self.nextVerseRenderer.verse))
                         self.verseToBlendIn.blendIn(self.audioTime)
                         self.verseIndexToBlendeIn += 1
             else:
@@ -650,12 +671,9 @@ class KaraokerMaker:
                     and self.nextVerseRenderer
                 ):
                     if not self.nextVerseRenderer.visible:
-                        printBlending(
-                            "Blending in: " + str(self.nextVerseRenderer.verse)
-                        )
+                        self.info("Blending in: " + str(self.nextVerseRenderer.verse))
                         self.nextVerseRenderer.blendIn(self.audioTime)
 
-
-def printBlending(text):
-    if True:
-        info(text)
+    def info(self, text):
+        if infoLoggingEnabled:
+            info(text)

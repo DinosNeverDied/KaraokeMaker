@@ -9,7 +9,7 @@ from pygame.mask import *
 from logging import *
 from ColorHelper import *
 
-loggingEnabled = False
+infoLoggingEnabled = False
 
 
 class WordRenderer(SurfaceObject):
@@ -118,8 +118,8 @@ class WordRenderer(SurfaceObject):
         if color_changes:
             logging_text += f"| 🎨 {self.filledColor} ➡ {filled_color}"
 
-        if logging_text and loggingEnabled:
-            info(f"{self.text}: {logging_text}")
+        if logging_text:
+            self.info(f"{self.text}: {logging_text}")
 
         self.highlighted = highlighted
         self.fillPortion = fillPortion
@@ -166,8 +166,9 @@ class WordRenderer(SurfaceObject):
 
                 self.blit(override_surface, intent.offset)
 
-            if loggingEnabled:
-                info(f"Drawed: {self.text} | fill = {str2(fillPortion)} {filled_color}")
+            self.info(
+                f"Drawed: {self.text} | fill = {str2(fillPortion)} {filled_color}"
+            )
 
             if 0.9612 < fillPortion < 0.9614:
                 pass
@@ -181,3 +182,7 @@ class WordRenderer(SurfaceObject):
 
     def __repr__(self) -> str:
         return self.__str__()
+
+    def info(self, text):
+        if infoLoggingEnabled:
+            info(text)
