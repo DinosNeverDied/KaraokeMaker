@@ -106,14 +106,15 @@ class KaraokerMaker:
         # Start pygame loop
         self.running = True
         while self.running:
+            timeAtLoopStart = time.time()
             self.handleEvents()
             self.update()
             self.draw()
             pygame.display.update()
             self.clock.tick(30)  # Adjust the fps to 30 fps
-            self.gameTime += 0.0333
+            self.gameTime += time.time() - timeAtLoopStart
 
-            info(f"{self.timePlayingSinceLastJump} vs {audioTrack.get_pos() / 0.001}")
+            # info(f"{self.timePlayingSinceLastJump} vs {audioTrack.get_pos() / 1000}")
             if abs(self.gameTime - self.audioTime) > 0.100:
                 self.jumpToAudioPosition(self.gameTime)
                 print("JUMP")
