@@ -11,6 +11,7 @@ class Config:
         self.jsonPath = jsonPath
         """ The path of the json when save() is called."""
 
+        self.fps: float = 30
         self.videoOutputPath: str = "Output.mp4"
         self.fontPath: str = "Font/NotoSans-Light.ttf"
         self.highlightFontPath: str = "Font/NotoSans-Bold.ttf"
